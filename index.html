@@ -178,6 +178,201 @@
       });
     }
 
+
+    // 14. SIMPLE NAMAZ & TAHAJJUD TRACKER
+    const TRACKER_KEY = 'noorquiz_namaz_tracker_v1';
+    const TRACKER_ITEMS = [
+      { id: 'fajr', label: 'Fajr' },
+      { id: 'dhuhr', label: 'Dhuhr' },
+      { id: 'asr', label: 'Asr' },
+      { id: 'maghrib', label: 'Maghrib' },
+      { id: 'isha', label: 'Isha' },
+      { id: 'tahajjud', label: 'Tahajjud', isExtra: true }
+    ];
+    const FARDH_IDS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+
+    function formatDateKey(dateObj) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+    }
+
+    let trackerState = {
+      year: new Date().getFullYear(),
+      month: new Date().getMonth(),
+      selectedKey: formatDateKey(new Date())
+    };
+
+    function loadTrackerData() {
+      try {
+        return JSON.parse(localStorage.getItem(TRACKER_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveTrackerData(data) {
+      localStorage.setItem(TRACKER_KEY, JSON.stringify(data));
+    }
+
+    function openTrackerScreen() {
+      stopTimer();
+      const now = new Date();
+      trackerState.year = now.getFullYear();
+      trackerState.month = now.getMonth();
+      trackerState.selectedKey = formatDateKey(now);
+      renderTracker();
+      switchScreen('trackerScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeTrackerMonth(delta) {
+      const d = new Date(trackerState.year, trackerState.month + delta, 1);
+      trackerState.year = d.getFullYear();
+      trackerState.month = d.getMonth();
+      renderTracker();
+    }
+
+    function selectTrackerDay(key) {
+      trackerState.selectedKey = key;
+      renderTracker();
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getTrackerDayMode(key) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = parseDateKey(key);
+      const diffDays = Math.round((today - target) / 86400000);
+      if (diffDays < 0) return 'future';
+      if (diffDays <= 3) return 'editable';
+      return 'frozen';
+    }
+
+    function toggleTrackerPrayer(prayerId) {
+      if (getTrackerDayMode(trackerState.selectedKey) !== 'editable') return;
+      const data = loadTrackerData();
+      const day = data[trackerState.selectedKey] || {};
+      day[prayerId] = !day[prayerId];
+      data[trackerState.selectedKey] = day;
+      saveTrackerData(data);
+      renderTracker();
+    }
+
+    function renderTracker() {
+      const data = loadTrackerData();
+      const { year, month, selectedKey } = trackerState;
+      const monthStart = new Date(year, month, 1);
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const startWeekday = monthStart.getDay();
+      const todayKey = formatDateKey(new Date());
+
+      document.getElementById('trackerMonthLabel').textContent = monthStart.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      let fardhDays = 0;
+      let tahajjudNights = 0;
+      const grid = document.getElementById('trackerCalendarGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < startWeekday; i++) {
+        const blank = document.createElement('div');
+        grid.appendChild(blank);
+      }
+
+      for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+        const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+        const entry = data[key] || {};
+        const fardhDone = FARDH_IDS.every(id => Boolean(entry[id]));
+        const hasTahajjud = Boolean(entry.tahajjud);
+        if (fardhDone) fardhDays++;
+        if (hasTahajjud) tahajjudNights++;
+
+        const mode = getTrackerDayMode(key);
+        const isFuture = mode === 'future';
+        const isFrozen = mode === 'frozen';
+        const isSelected = key === selectedKey;
+        const isToday = key === todayKey;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isFuture;
+        if (!isFuture) btn.onclick = () => selectTrackerDay(key);
+        btn.className = isFuture
+          ? 'h-12 sm:h-14 rounded-2xl border border-stone-100 bg-stone-50/70 text-stone-300 cursor-not-allowed flex flex-col items-center justify-center gap-0.5 text-sm font-medium'
+          : `h-12 sm:h-14 rounded-2xl border flex flex-col items-center justify-center gap-0.5 transition-all text-sm font-semibold ${
+              isSelected
+                ? 'bg-emeraldDeep text-white border-emeraldDeep shadow-sm'
+                : isToday
+                  ? 'bg-emeraldSoft/70 text-emeraldDeep border-emeraldDeep/40 hover:border-emeraldDeep'
+                  : isFrozen
+                    ? 'bg-stone-100/90 text-stone-500 border-stone-200 hover:border-stone-300'
+                    : 'bg-ivoryBg/60 text-stone-800 border-stone-200 hover:border-emeraldDeep/40'
+            }`;
+        btn.innerHTML = `
+          <span class="leading-none">${dayNum}</span>
+          <span class="flex items-center gap-1 h-3">
+            ${fardhDone ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-emeraldDeep'}"></span>` : ''}
+            ${hasTahajjud ? `<span class="text-[10px] leading-none ${isSelected ? 'text-goldLight' : 'text-goldWarm'}">★</span>` : ''}
+            ${isFrozen && !fardhDone && !hasTahajjud ? '<span class="text-[9px] leading-none opacity-60">🔒</span>' : ''}
+          </span>
+        `;
+        grid.appendChild(btn);
+      }
+
+      document.getElementById('trackerFardCount').textContent = String(fardhDays);
+      document.getElementById('trackerTahajjudCount').textContent = String(tahajjudNights);
+
+      // Selected day checklist
+      const selDate = parseDateKey(selectedKey);
+      document.getElementById('trackerSelectedDateLabel').textContent = selDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+
+      const selMode = getTrackerDayMode(selectedKey);
+      const isEditable = selMode === 'editable';
+      const selEntry = data[selectedKey] || {};
+      const selFardhCount = FARDH_IDS.filter(id => Boolean(selEntry[id])).length;
+      const statusBadge = document.getElementById('trackerDayStatus');
+      statusBadge.textContent = isEditable
+        ? `${selFardhCount} / 5 Fardh · Editable`
+        : `${selFardhCount} / 5 Fardh · Frozen`;
+      statusBadge.className = isEditable
+        ? (selFardhCount === 5
+            ? 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emeraldSoft text-emeraldDeep'
+            : 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200')
+        : 'text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-200 text-stone-600';
+
+      const list = document.getElementById('trackerChecklist');
+      list.innerHTML = '';
+      TRACKER_ITEMS.forEach(item => {
+        const checked = Boolean(selEntry[item.id]);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = !isEditable;
+        if (isEditable) btn.onclick = () => toggleTrackerPrayer(item.id);
+        btn.className = !isEditable
+          ? `p-3.5 rounded-2xl border text-sm flex items-center justify-between cursor-not-allowed opacity-75 ${
+              checked
+                ? (item.isExtra ? 'border-goldWarm/50 bg-goldLight/60 text-amber-950 font-semibold' : 'border-emeraldDeep/30 bg-emeraldSoft/60 text-emeraldDeep font-semibold')
+                : 'border-stone-200 bg-stone-50 text-stone-500 font-medium'
+            }`
+          : checked
+            ? (item.isExtra
+                ? 'p-3.5 rounded-2xl border-2 border-goldWarm bg-goldLight text-amber-950 font-semibold text-sm flex items-center justify-between transition-all'
+                : 'p-3.5 rounded-2xl border-2 border-emeraldDeep bg-emeraldSoft text-emeraldDeep font-semibold text-sm flex items-center justify-between transition-all')
+            : 'p-3.5 rounded-2xl border border-stone-200 bg-white text-stone-700 hover:border-emeraldDeep/40 font-medium text-sm flex items-center justify-between transition-all';
+        btn.innerHTML = `
+          <span>${item.isExtra ? '★ ' : ''}${item.label}</span>
+          <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs font-bold ${
+            checked
+              ? (item.isExtra ? 'bg-goldWarm border-goldWarm text-white' : 'bg-emeraldDeep border-emeraldDeep text-white')
+              : 'border-stone-300 bg-white text-transparent'
+          }">✓</span>
+        `;
+        list.appendChild(btn);
+      });
+    }
+
   </script>
 
   <style>
@@ -376,6 +571,10 @@
 
       <button type="button" onclick="openNamesScreen()" class="w-full max-w-4xl mx-auto mb-8 text-left glass-card border border-emeraldDeep/25 rounded-3xl p-5 sm:p-6 shadow-soft hover:shadow-md hover:border-emeraldDeep/60 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-4">
         <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-goldLight border border-goldWarm/40 text-amber-900 flex items-center justify-center text-2xl shrink-0 shadow-sm">✨</div><span><strong class="block font-serifDisplay text-2xl font-bold text-emeraldDeep leading-tight">99 Names of Allah (Asma-ul-Husna)</strong><span class="text-xs sm:text-sm text-stone-600">Read all 99 beautiful names in Arabic, transliteration, English, and Urdu meanings with search.</span></span></div><span class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldSoft text-emeraldDeep font-semibold text-xs sm:text-sm">Explore →</span>
+      </button>
+
+      <button type="button" onclick="openTrackerScreen()" class="w-full max-w-4xl mx-auto mb-8 text-left glass-card border border-goldWarm/40 rounded-3xl p-5 sm:p-6 shadow-soft hover:shadow-md hover:border-goldWarm transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-goldLight flex items-center justify-center text-2xl shrink-0 shadow-sm">📅</div><span><strong class="block font-serifDisplay text-2xl font-bold text-emeraldDeep leading-tight">Namaz &amp; Tahajjud Tracker</strong><span class="text-xs sm:text-sm text-stone-600">Simple monthly calendar to check off your 5 daily prayers and Tahajjud nights.</span></span></div><span class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-goldLight text-amber-950 font-semibold text-xs sm:text-sm border border-goldWarm/30">Open →</span>
       </button>
 
       <!-- Category Cards Grid -->
@@ -653,6 +852,60 @@
       </div>
 
       <div id="namesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== 8. NAMAZ & TAHAJJUD TRACKER SCREEN ==================== -->
+    <section id="trackerScreen" class="hidden max-w-3xl mx-auto fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-emeraldDeep transition-colors px-2.5 py-1.5 rounded-lg hover:bg-white border border-transparent hover:border-stone-200">
+          <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span>Back to Home</span>
+        </button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center gap-1.5 bg-emeraldSoft border border-emeraldDeep/20 px-3 py-1.5 rounded-full text-xs font-semibold text-emeraldDeep">
+            <span class="w-2 h-2 rounded-full bg-emeraldDeep"></span>
+            <span id="trackerFardCount">0</span> 5/5 days
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-goldLight border border-goldWarm/40 px-3 py-1.5 rounded-full text-xs font-semibold text-amber-950">
+            <span>★</span>
+            <span id="trackerTahajjudCount">0</span> Tahajjud
+          </span>
+        </div>
+      </div>
+
+      <div class="text-center max-w-xl mx-auto mb-6">
+        <h2 class="font-serifDisplay text-3xl sm:text-5xl font-bold text-stone-900 mb-2">Namaz &amp; Tahajjud Tracker</h2>
+        <p class="text-sm sm:text-base text-stone-600">Future dates are disabled. Today and the previous 3 days can be updated; older days are frozen.</p>
+      </div>
+
+      <!-- Month Calendar Card -->
+      <div class="bg-white border border-stone-200 rounded-3xl p-4 sm:p-6 shadow-sm mb-5">
+        <div class="flex items-center justify-between mb-4">
+          <button type="button" onclick="changeTrackerMonth(-1)" class="px-3.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-xs sm:text-sm transition-colors">← Prev</button>
+          <h3 id="trackerMonthLabel" class="font-serifDisplay text-2xl font-bold text-emeraldDeep">Month Year</h3>
+          <button type="button" onclick="changeTrackerMonth(1)" class="px-3.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-xs sm:text-sm transition-colors">Next →</button>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-stone-400 uppercase mb-2">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div id="trackerCalendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+        <div class="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium text-stone-500">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emeraldDeep"></span> All 5 Fardh</span>
+          <span class="inline-flex items-center gap-1.5"><span class="text-goldWarm text-xs leading-none">★</span> Tahajjud</span>
+          <span class="inline-flex items-center gap-1.5">🔒 Frozen (&gt;3d ago)</span>
+        </div>
+      </div>
+
+      <!-- Selected Day Checklist -->
+      <div class="bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-stone-100">
+          <h3 id="trackerSelectedDateLabel" class="font-serifDisplay text-2xl font-bold text-emeraldDeep">Selected Day</h3>
+          <span id="trackerDayStatus" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">0 / 5</span>
+        </div>
+        <div id="trackerChecklist" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+      </div>
     </section>
 
   </main>
@@ -2878,7 +3131,7 @@ function applyTranslations() {
 
     function switchScreen(screenId) {
       state.currentScreen = screenId;
-      ['homeScreen', 'quizScreen', 'resultsScreen', 'dailyReciteScreen', 'quranSimpleScreen', 'namesScreen'].forEach((id) => {
+      ['homeScreen', 'quizScreen', 'resultsScreen', 'dailyReciteScreen', 'quranSimpleScreen', 'namesScreen', 'trackerScreen'].forEach((id) => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById(screenId).classList.remove('hidden');
