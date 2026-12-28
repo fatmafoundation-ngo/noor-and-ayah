@@ -34,6 +34,253 @@
         },
       },
     };
+
+    // 12. NAMAZ PRAYERS (STARTING FROM SANA) & SURAHS
+    const NAMAZ_PRAYERS = [
+      {
+        step: "1. Qiyam (Opening)",
+        title: "Sana (Subhanaka)",
+        when: "Recited silently after Takbeer-e-Tahreema in the first rak‘ah",
+        ar: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ وَلَا إِلَٰهَ غَيْرُكَ",
+        en: "Glory be to You, O Allah, and praise be to You. Blessed is Your Name, exalted is Your Majesty, and there is no deity worthy of worship other than You.",
+        roman: "Subhanaka Allahumma wa bihamdika wa tabarakasmuka wa ta‘ala jadduka wa la ilaha ghayruk.",
+        ur: "اے اللہ! تو پاک ہے اور تیری ہی تعریف ہے، تیرا نام برکت والا ہے، تیری شان بلند ہے اور تیرے سوا کوئی معبود نہیں۔"
+      },
+      {
+        step: "2. Seeking Refuge",
+        title: "Ta‘awwudh (A‘udhu billah)",
+        when: "Before reciting Surah Al-Fatihah in the first rak‘ah",
+        ar: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+        en: "I seek refuge in Allah from Satan, the accursed (outcast).",
+        roman: "A‘udhu billahi minash-shaytanir-rajeem.",
+        ur: "میں شیطان مردود سے اللہ کی پناہ مانگتا ہوں۔"
+      },
+      {
+        step: "3. Basmalah",
+        title: "Bismillah",
+        when: "Before Surah Al-Fatihah and before the accompanying Surah",
+        ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        en: "In the name of Allah, the Most Gracious, the Most Merciful.",
+        roman: "Bismillahir-Rahmanir-Raheem.",
+        ur: "شروع اللہ کے نام سے جو بڑا مہربان، نہایت رحم والا ہے۔"
+      },
+      {
+        step: "4. Ruku (Bowing)",
+        title: "Tasbeeh-e-Ruku",
+        when: "While bowing with hands on knees (at least 3 times)",
+        ar: "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+        en: "Glory be to my Lord, the Almighty.",
+        roman: "Subhana Rabbiyal-‘Azeem.",
+        ur: "پاک ہے میرا رب جو بڑی عظمت والا ہے۔"
+      },
+      {
+        step: "5. Rising from Ruku",
+        title: "Tasmeeh & Tahmeed",
+        when: "Sami‘allahu while rising; Rabbana lakal-hamd when standing upright",
+        ar: "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ ۚ رَبَّنَا وَلَكَ الْحَمْدُ",
+        en: "Allah hears whoever praises Him. Our Lord, and to You belongs all praise.",
+        roman: "Sami‘allahu liman hamidah. Rabbana wa lakal-hamd.",
+        ur: "اللہ نے سن لیا اس کی تعریف جس نے اس کی تعریف کی۔ اے ہمارے رب! اور تیرے ہی لیے حمد ہے۔"
+      },
+      {
+        step: "6. Sajdah (Prostration)",
+        title: "Tasbeeh-e-Sajdah",
+        when: "During each prostration (at least 3 times)",
+        ar: "سُبْحَانَ رَبِّيَ الْأَعْلَىٰ",
+        en: "Glory be to my Lord, the Most High.",
+        roman: "Subhana Rabbiyal-A‘la.",
+        ur: "پاک ہے میرا رب جو سب سے بلند ہے۔"
+      },
+      {
+        step: "7. Sitting Between Sajdahs",
+        title: "Dua Between Prostrations",
+        when: "Seated briefly between the first and second Sajdah",
+        ar: "رَبِّ اغْفِرْ لِي وَارْحَمْنِي",
+        en: "My Lord, forgive me and have mercy on me.",
+        roman: "Rabbighfir li warhamni.",
+        ur: "اے میرے رب! مجھے بخش دے اور مجھ پر رحم فرما۔"
+      },
+      {
+        step: "8. Qa‘dah (Sitting)",
+        title: "At-Tahiyyat (Tashahhud)",
+        when: "In the sitting posture after every two rak‘ahs",
+        ar: "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ ۚ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ ۚ السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ ۚ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+        en: "All greetings, prayers, and pure words are for Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no deity worthy of worship except Allah, and I bear witness that Muhammad is His servant and Messenger.",
+        roman: "At-tahiyyatu lillahi was-salawatu wat-tayyibat. Assalamu ‘alayka ayyuhan-Nabiyyu wa rahmatullahi wa barakatuh. Assalamu ‘alayna wa ‘ala ‘ibadillahis-saliheen. Ash-hadu an la ilaha illallahu wa ash-hadu anna Muhammadan ‘abduhu wa rasuluh.",
+        ur: "تمام قولی، فعلی اور مالی عبادتیں اللہ کے لیے ہیں۔ اے نبی! آپ پر سلام ہو اور اللہ کی رحمت اور اس کی برکتیں ہوں۔ ہم پر اور اللہ کے نیک بندوں پر سلام ہو۔ میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں اور میں گواہی دیتا ہوں کہ محمد ﷺ اللہ کے بندے اور رسول ہیں۔"
+      },
+      {
+        step: "9. Blessings on the Prophet ﷺ",
+        title: "Durood-e-Ibrahim",
+        when: "In the final sitting before ending Salah",
+        ar: "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ ۚ اللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+        en: "O Allah, send blessings upon Muhammad and upon the family of Muhammad, as You sent blessings upon Ibrahim and upon the family of Ibrahim; indeed, You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim; indeed, You are Praiseworthy, Glorious.",
+        roman: "Allahumma salli ‘ala Muhammadin wa ‘ala ali Muhammadin kama sallayta ‘ala Ibrahima wa ‘ala ali Ibrahima innaka Hamidun Majeed. Allahumma barik ‘ala Muhammadin wa ‘ala ali Muhammadin kama barakta ‘ala Ibrahima wa ‘ala ali Ibrahima innaka Hamidun Majeed.",
+        ur: "اے اللہ! محمد ﷺ اور آلِ محمد پر رحمت بھیج جیسی تو نے ابراہیمؑ اور آلِ ابراہیم پر رحمت بھیجی، بے شک تو بڑی تعریف والا، بزرگ ہے۔ اے اللہ! محمد ﷺ اور آلِ محمد پر برکت نازل فرما جیسی تو نے ابراہیمؑ اور آلِ ابراہیم پر برکت نازل فرمائی، بے شک تو بڑی تعریف والا، بزرگ ہے۔"
+      },
+      {
+        step: "10. Supplication",
+        title: "Dua-e-Ma’thura (Final Dua)",
+        when: "After Durood-e-Ibrahim and before Salam",
+        ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+        en: "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+        roman: "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina ‘adhaban-nar.",
+        ur: "اے ہمارے رب! ہمیں دنیا میں بھی بھلائی دے اور آخرت میں بھی بھلائی دے، اور ہمیں دوزخ کے عذاب سے بچا۔"
+      },
+      {
+        step: "11. Ending Salah",
+        title: "Salam",
+        when: "Turning head right then left to conclude Salah",
+        ar: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+        en: "Peace be upon you and the mercy of Allah.",
+        roman: "Assalamu ‘alaykum wa rahmatullah.",
+        ur: "تم پر سلامتی اور اللہ کی رحمت ہو۔"
+      }
+    ];
+
+    const NAMAZ_SURAHS = [
+      {
+        step: "Surah 1",
+        title: "Surah Al-Fatihah",
+        when: "Obligatory in every rak‘ah of Salah",
+        ar: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+        en: "All praise is for Allah, Lord of all worlds—the Most Gracious, the Most Merciful, Master of the Day of Judgment. You alone we worship, and You alone we ask for help. Guide us to the straight path—the path of those You have favored, not of those who earned anger or of those who went astray.",
+        roman: "Alhamdulillahi Rabbil-‘alameen. Ar-Rahmanir-Raheem. Maliki yawmid-deen. Iyyaka na‘budu wa iyyaka nasta‘een. Ihdinas-siratal-mustaqeem. Siratal-ladhina an‘amta ‘alayhim ghayril-maghdhubi ‘alayhim wa lad-dalleen.",
+        ur: "سب تعریف اللہ کے لیے ہے جو تمام جہانوں کا پالنے والا ہے۔ بڑا مہربان، نہایت رحم والا۔ روزِ جزا کا مالک۔ ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں۔ ہمیں سیدھا راستہ دکھا، ان لوگوں کا راستہ جن پر تو نے انعام کیا، ان کا نہیں جن پر غضب ہوا اور نہ بہکے ہوؤں کا۔"
+      },
+      {
+        step: "Surah 112",
+        title: "Surah Al-Ikhlas",
+        when: "Commonly recited after Al-Fatihah",
+        ar: "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+        en: "Say: He is Allah, the One. Allah, the Self-Sufficient Master. He neither begets nor is born, and there is none comparable to Him.",
+        roman: "Qul huwallahu ahad. Allahus-samad. Lam yalid wa lam yulad. Wa lam yakun lahu kufuwan ahad.",
+        ur: "کہہ دیجیے: وہ اللہ ایک ہے۔ اللہ بے نیاز ہے۔ نہ اس کی کوئی اولاد ہے اور نہ وہ پیدا ہوا، اور کوئی اس کے برابر کا نہیں۔"
+      },
+      {
+        step: "Surah 113",
+        title: "Surah Al-Falaq",
+        when: "Commonly recited in Salah & protection",
+        ar: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        en: "Say: I seek refuge in the Lord of daybreak, from the evil of what He created, from the evil of night when it settles, from the evil of blowers in knots, and from the evil of an envier when he envies.",
+        roman: "Qul a‘udhu biRabbil-falaq. Min sharri ma khalaq. Wa min sharri ghasiqin idha waqab. Wa min sharrin-naffathati fil-‘uqad. Wa min sharri hasidin idha hasad.",
+        ur: "کہہ دیجیے: میں صبح کے رب کی پناہ مانگتا ہوں، ہر اس چیز کے شر سے جو اس نے پیدا کی، اور اندھیری رات کے شر سے جب وہ چھا جائے، اور گرہوں میں پھونکنے والیوں کے شر سے، اور حسد کرنے والے کے شر سے۔"
+      },
+      {
+        step: "Surah 114",
+        title: "Surah An-Nas",
+        when: "Commonly recited in Salah & protection",
+        ar: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+        en: "Say: I seek refuge in the Lord of mankind, Sovereign of mankind, God of mankind, from the evil of the retreating whisperer who whispers into the breasts of mankind, from among jinn and mankind.",
+        roman: "Qul a‘udhu biRabbin-nas. Malikin-nas. Ilahin-nas. Min sharril-waswasil-khannas. Alladhi yuwaswisu fi sudurin-nas. Minal-jinnati wan-nas.",
+        ur: "کہہ دیجیے: میں انسانوں کے رب کی پناہ مانگتا ہوں، انسانوں کے بادشاہ کی، انسانوں کے معبود کی، چھپ کر وسوسہ ڈالنے والے کے شر سے جو لوگوں کے سینوں میں وسوسہ ڈالتا ہے، خواہ جنوں میں سے ہو یا انسانوں میں سے۔"
+      },
+      {
+        step: "Surah 108",
+        title: "Surah Al-Kawthar",
+        when: "Short Surah frequently recited in Salah",
+        ar: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",
+        en: "Indeed, We have granted you Al-Kawthar. So pray to your Lord and sacrifice. Indeed, your enemy is the one cut off.",
+        roman: "Inna a‘taynakal-kawthar. Fasalli liRabbika wanhar. Inna shani’aka huwal-abtar.",
+        ur: "بے شک ہم نے تمہیں کوثر عطا کی۔ پس اپنے رب کے لیے نماز پڑھو اور قربانی کرو۔ بے شک تمہارا دشمن ہی بے نام و نشان ہے۔"
+      }
+    ];
+
+    let namazState = {
+      tab: 'prayers',
+      showEn: localStorage.getItem('noorquiz_namaz_en') !== 'false',
+      showRoman: localStorage.getItem('noorquiz_namaz_roman') !== 'false',
+      showUr: localStorage.getItem('noorquiz_namaz_ur') !== 'false',
+    };
+
+    function openNamazScreen() {
+      stopTimer();
+      renderNamazScreen();
+      switchScreen('namazScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchNamazTab(tab) {
+      namazState.tab = tab;
+      renderNamazScreen();
+    }
+
+    function toggleNamazLang(lang) {
+      if (lang === 'en') {
+        namazState.showEn = !namazState.showEn;
+        localStorage.setItem('noorquiz_namaz_en', String(namazState.showEn));
+      } else if (lang === 'roman') {
+        namazState.showRoman = !namazState.showRoman;
+        localStorage.setItem('noorquiz_namaz_roman', String(namazState.showRoman));
+      } else if (lang === 'ur') {
+        namazState.showUr = !namazState.showUr;
+        localStorage.setItem('noorquiz_namaz_ur', String(namazState.showUr));
+      }
+      renderNamazScreen();
+    }
+
+    function renderNamazScreen() {
+      const pBtn = document.getElementById('namazTabPrayers');
+      const sBtn = document.getElementById('namazTabSurahs');
+      if (pBtn && sBtn) {
+        pBtn.className = namazState.tab === 'prayers'
+          ? 'px-4 py-2 rounded-xl bg-emeraldDeep text-white font-semibold text-xs sm:text-sm transition-colors'
+          : 'px-4 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 hover:border-emeraldDeep/40 font-semibold text-xs sm:text-sm transition-colors';
+        sBtn.className = namazState.tab === 'surahs'
+          ? 'px-4 py-2 rounded-xl bg-emeraldDeep text-white font-semibold text-xs sm:text-sm transition-colors'
+          : 'px-4 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 hover:border-emeraldDeep/40 font-semibold text-xs sm:text-sm transition-colors';
+      }
+
+      const onCls = 'px-2.5 py-1 rounded-xl border border-emeraldDeep/25 bg-emeraldSoft text-emeraldDeep text-xs font-semibold';
+      const offCls = 'px-2.5 py-1 rounded-xl border border-stone-300 bg-white text-stone-500 text-xs font-semibold';
+      const enBtn = document.getElementById('namazToggleEn');
+      const roBtn = document.getElementById('namazToggleRoman');
+      const urBtn = document.getElementById('namazToggleUr');
+      if (enBtn) { enBtn.textContent = namazState.showEn ? 'English: On' : 'English: Off'; enBtn.className = namazState.showEn ? onCls : offCls; }
+      if (roBtn) { roBtn.textContent = namazState.showRoman ? 'Roman: On' : 'Roman: Off'; roBtn.className = namazState.showRoman ? onCls : offCls; }
+      if (urBtn) { urBtn.textContent = namazState.showUr ? 'اردو: On' : 'اردو: Off'; urBtn.className = namazState.showUr ? onCls : offCls; }
+
+      const items = namazState.tab === 'prayers' ? NAMAZ_PRAYERS : NAMAZ_SURAHS;
+      const container = document.getElementById('namazCardsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      items.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'quran-verse-card bg-white border border-stone-200 rounded-3xl p-5 sm:p-7 shadow-sm';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-stone-100">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-emeraldDeep text-goldLight font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+              <div>
+                <h3 class="font-serifDisplay text-2xl font-bold text-emeraldDeep leading-tight">${item.title}</h3>
+                <p class="text-xs text-stone-500">${item.when}</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-goldLight border border-goldWarm/30 text-amber-950">${item.step}</span>
+          </div>
+          <p class="quran-arabic text-emeraldDeep" lang="ar" dir="rtl">${displayArabic(item.ar)}</p>
+          ${namazState.showEn ? `
+          <div class="mt-4 pt-3 border-t border-stone-200/70">
+            <p class="text-xs uppercase tracking-wide font-bold text-emeraldDeep mb-1.5">English meaning</p>
+            <p class="quran-english text-sm sm:text-base text-stone-800" lang="en">${item.en}</p>
+          </div>` : ''}
+          ${namazState.showRoman ? `
+          <div class="mt-4 pt-3 border-t border-stone-200/70">
+            <p class="text-xs uppercase tracking-wide font-bold text-emeraldDeep mb-1.5">Roman Urdu meaning</p>
+            <p class="quran-roman" lang="ur-Latn">${item.roman}</p>
+          </div>` : ''}
+          ${namazState.showUr ? `
+          <div class="mt-4 pt-3 border-t border-stone-200/70">
+            <p class="text-xs uppercase tracking-wide font-bold text-emeraldDeep mb-1.5">Urdu translation (اردو ترجمہ)</p>
+            <p class="urdu-text text-base sm:text-lg text-stone-800" lang="ur" dir="rtl">${item.ur}</p>
+          </div>` : ''}
+        `;
+        container.appendChild(card);
+      });
+      applyArabicScale();
+    }
+
   </script>
 
   <style>
@@ -93,7 +340,8 @@
       font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
       direction: rtl;
       text-align: right;
-      line-height: 2.15;
+      line-height: 2.95 !important;
+      padding-block: 0.35rem;
     }
     @media (max-width: 480px) {
       .quran-arabic { line-height: 2.35 !important; font-size: 1.65rem; }
@@ -204,7 +452,7 @@
       </button>
 
       <button type="button" onclick="openNightRecite()" class="w-full max-w-4xl mx-auto mb-5 text-left glass-card border border-goldWarm/40 rounded-3xl p-5 sm:p-6 shadow-soft hover:shadow-md hover:border-goldWarm transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-stone-900 text-goldLight flex items-center justify-center text-2xl shrink-0 shadow-sm">🌙</div><span><strong class="block font-serifDisplay text-2xl font-bold text-emeraldDeep leading-tight">Night Recitations</strong><span class="text-xs sm:text-sm text-stone-600">Three Quls, Aamanar Rasoolu, and all 30 verses of Surah Al-Mulk.</span></span></div><span class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldSoft text-emeraldDeep font-semibold text-xs sm:text-sm">Open →</span>
+        <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-stone-900 text-goldLight flex items-center justify-center text-2xl shrink-0 shadow-sm">🌙</div><span><strong class="block font-serifDisplay text-2xl font-bold text-emeraldDeep leading-tight">Night Recitations</strong><span class="text-xs sm:text-sm text-stone-600">Three Quls, Ayatul Kursi, Aamanar Rasoolu, and all 30 verses of Surah Al-Mulk.</span></span></div><span class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldSoft text-emeraldDeep font-semibold text-xs sm:text-sm">Open →</span>
       </button>
 
       <button type="button" onclick="openRecommendedRecite()" class="w-full max-w-4xl mx-auto mb-5 text-left glass-card border border-emeraldDeep/25 rounded-3xl p-5 sm:p-6 shadow-soft hover:shadow-md hover:border-emeraldDeep/60 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-4">
@@ -213,6 +461,10 @@
 
       <button type="button" onclick="openQuranSimple()" class="w-full max-w-4xl mx-auto mb-8 text-left glass-card border border-emeraldDeep/20 rounded-3xl p-5 sm:p-6 shadow-soft hover:shadow-md hover:border-emeraldDeep/60 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-4">
         <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-goldLight flex items-center justify-center text-2xl shrink-0 shadow-sm">📚</div><span><strong class="block font-serifDisplay text-2xl font-bold text-emeraldDeep leading-tight">Quran Made Simple</strong><span class="text-xs sm:text-sm text-stone-600">All 114 Surahs summarized across 30 Juz — stories, themes, and highlighted verses.</span></span></div><span class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldSoft text-emeraldDeep font-semibold text-xs sm:text-sm">Explore →</span>
+      </button>
+
+      <button type="button" onclick="openNamazScreen()" class="w-full max-w-4xl mx-auto mb-8 text-left glass-card border border-goldWarm/40 rounded-3xl p-5 sm:p-6 shadow-soft hover:shadow-md hover:border-goldWarm transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-goldWarm flex items-center justify-center text-2xl shrink-0 shadow-sm">🕌</div><span><strong class="block font-serifDisplay text-2xl font-bold text-emeraldDeep leading-tight">Namaz Prayers &amp; Surahs</strong><span class="text-xs sm:text-sm text-stone-600">Complete Salah prayers starting from Sana, Ruku, Sajdah, Tashahhud, Durood, Dua &amp; common Surahs with meanings.</span></span></div><span class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-goldLight text-amber-950 font-semibold text-xs sm:text-sm border border-goldWarm/30">Open →</span>
       </button>
 
       <!-- Category Cards Grid -->
@@ -373,8 +625,19 @@
       <!-- Four Surah selection tabs -->
       <div id="dailyTabsContainer" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5"></div>
         <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <span class="text-sm font-semibold text-emeraldDeep">📖 Arabic, English &amp; Roman Urdu meaning summaries</span>
+        <span class="text-sm font-semibold text-emeraldDeep">📖 Arabic, English, Roman Urdu &amp; Urdu translations</span>
         <div class="flex items-center gap-3 flex-wrap">
+          <div class="inline-flex items-center gap-1.5 flex-wrap" role="group" aria-label="Translation toggles">
+            <button type="button" id="toggleEnBtn" onclick="toggleLangBlock('en')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-emeraldDeep/25 bg-emeraldSoft text-emeraldDeep text-xs font-semibold hover:bg-emeraldSoft/80 transition-colors shadow-xs">
+              English: On
+            </button>
+            <button type="button" id="toggleRomanBtn" onclick="toggleLangBlock('roman')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-emeraldDeep/25 bg-emeraldSoft text-emeraldDeep text-xs font-semibold hover:bg-emeraldSoft/80 transition-colors shadow-xs">
+              Roman: On
+            </button>
+            <button type="button" id="toggleUrBtn" onclick="toggleLangBlock('ur')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-emeraldDeep/25 bg-emeraldSoft text-emeraldDeep text-xs font-semibold hover:bg-emeraldSoft/80 transition-colors shadow-xs">
+              اردو: On
+            </button>
+          </div>
           <div class="inline-flex items-center gap-1 bg-white border border-stone-200 rounded-xl px-2.5 py-1 text-xs font-semibold text-stone-700 shadow-xs" role="group" aria-label="Arabic font size">
             <span class="text-stone-500 mr-1">Arabic:</span>
             <button type="button" onclick="adjustArabicSize(-0.1)" class="px-1.5 py-0.5 rounded hover:bg-emeraldSoft text-emeraldDeep" title="Decrease Arabic text size">A-</button>
@@ -456,6 +719,44 @@
       <div id="qmsEmpty" class="hidden text-center py-12 text-stone-500 text-sm">No Surahs match your search. Try a different name, number, or Juz.</div>
     </section>
 
+    <!-- ==================== 6. NAMAZ PRAYERS & SURAHS SCREEN ==================== -->
+    <section id="namazScreen" class="hidden max-w-4xl mx-auto fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-emeraldDeep transition-colors px-2.5 py-1.5 rounded-lg hover:bg-white border border-transparent hover:border-stone-200">
+          <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span>Back to Home</span>
+        </button>
+        <div class="inline-flex items-center gap-2 bg-goldLight border border-goldWarm/40 px-3 py-1.5 rounded-full text-xs font-semibold text-amber-950">
+          <span>🕌</span>
+          <span>Salah Guide</span>
+        </div>
+      </div>
+
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <h2 class="font-serifDisplay text-3xl sm:text-5xl font-bold text-stone-900 mb-2">Namaz Prayers &amp; Surahs</h2>
+        <p class="text-sm sm:text-base text-stone-600">Step-by-step Salah supplications starting from Sana, followed by common Surahs — with Arabic, English, Roman Urdu, and Urdu meanings.</p>
+      </div>
+
+      <!-- Sub-tabs: Prayers vs Surahs + Translation Toggles -->
+      <div class="glass-card border border-stone-200 rounded-2xl p-3 sm:p-4 mb-6 shadow-soft flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-2">
+          <button type="button" id="namazTabPrayers" onclick="switchNamazTab('prayers')" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white font-semibold text-xs sm:text-sm transition-colors">
+            Namaz Prayers (Sana → Dua)
+          </button>
+          <button type="button" id="namazTabSurahs" onclick="switchNamazTab('surahs')" class="px-4 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 hover:border-emeraldDeep/40 font-semibold text-xs sm:text-sm transition-colors">
+            Namaz Surahs
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Namaz translation toggles">
+          <button type="button" id="namazToggleEn" onclick="toggleNamazLang('en')" class="px-2.5 py-1 rounded-xl border border-emeraldDeep/25 bg-emeraldSoft text-emeraldDeep text-xs font-semibold">English: On</button>
+          <button type="button" id="namazToggleRoman" onclick="toggleNamazLang('roman')" class="px-2.5 py-1 rounded-xl border border-emeraldDeep/25 bg-emeraldSoft text-emeraldDeep text-xs font-semibold">Roman: On</button>
+          <button type="button" id="namazToggleUr" onclick="toggleNamazLang('ur')" class="px-2.5 py-1 rounded-xl border border-emeraldDeep/25 bg-emeraldSoft text-emeraldDeep text-xs font-semibold">اردو: On</button>
+        </div>
+      </div>
+
+      <div id="namazCardsContainer" class="space-y-5"></div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -518,6 +819,31 @@
         <button type="button" id="qmsPrevPageBtn" onclick="stepQmsPage(-1)" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 disabled:opacity-40 disabled:cursor-not-allowed text-stone-700 font-semibold text-xs sm:text-sm transition-colors">← Prev</button>
         <span id="qmsPageCounter" class="text-xs sm:text-sm font-semibold text-emeraldDeep">Page 1 of 1</span>
         <button type="button" id="qmsNextPageBtn" onclick="stepQmsPage(1)" class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldHover disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-xs sm:text-sm transition-colors">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NIGHT RECITE COMPLETION MODAL ==================== -->
+  <div id="nightCompleteModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-goldWarm/50 text-center fade-in">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emeraldSoft border border-emeraldDeep/20 flex items-center justify-center text-3xl shadow-xs">
+        🌙
+      </div>
+      <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-goldLight border border-goldWarm/30 text-amber-900 mb-3">
+        Night Recite Complete
+      </span>
+      <h4 class="font-serifDisplay text-3xl font-bold text-emeraldDeep mb-2">MashaAllah, BarakAllah Feek!</h4>
+      <p class="text-stone-600 text-sm sm:text-[15px] leading-relaxed mb-4">
+        You have completed tonight’s recitations. May Allah grant you peaceful sleep, protection through the night, and abundant reward.
+      </p>
+      <div class="bg-ivoryBg border border-stone-200/80 rounded-2xl p-3.5 mb-5 text-xs sm:text-sm text-emeraldDeep font-medium">
+        "Whoever recites the last two verses of Surah Al-Baqarah at night, that will be sufficient for him."
+        <span class="block text-[11px] text-amber-900/80 font-semibold mt-1">— Sahih al-Bukhari 5009</span>
+      </div>
+      <div class="flex items-center justify-center gap-2.5">
+        <button type="button" onclick="closeNightCompleteModal()" class="px-6 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldHover text-white font-semibold text-sm shadow-sm transition-colors">
+          Alhamdulillah, Close
+        </button>
       </div>
     </div>
   </div>
@@ -751,6 +1077,96 @@
         "en": "from among jinn and humankind.\""
       }
     ]
+  },
+  {
+    "id": "sayyid-al-istighfar",
+    "title": { "en": "Sayyid al-Istighfar" },
+    "meta": { "en": "Master Dua for Forgiveness" },
+    "bismillah": "",
+    "targetCount": 1,
+    "recommendedText": { "en": "Recommended: 1x (morning & evening)" },
+    "source": { "en": "Sahih al-Bukhari 6306" },
+    "verses": [
+      {
+        "ar": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+        "en": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant, and I abide by Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and I acknowledge my sin, so forgive me, for verily none can forgive sins except You."
+      }
+    ]
+  },
+  {
+    "id": "subhanallahi-wabihamdihi",
+    "title": { "en": "SubhanAllahi wa bihamdihi" },
+    "meta": { "en": "Glorification & Praise" },
+    "bismillah": "",
+    "targetCount": 100,
+    "recommendedText": { "en": "Recommended: 100x (morning & evening)" },
+    "source": { "en": "Sahih Muslim 2692" },
+    "verses": [
+      {
+        "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+        "en": "Glory be to Allah and praise Him."
+      }
+    ]
+  },
+  {
+    "id": "tahlil-morning",
+    "title": { "en": "La ilaha illallah..." },
+    "meta": { "en": "Morning Tahlil" },
+    "bismillah": "",
+    "targetCount": 10,
+    "recommendedText": { "en": "Recommended: 10x or 100x (morning)" },
+    "source": { "en": "Sahih al-Bukhari 3293; Sahih Muslim 2691" },
+    "verses": [
+      {
+        "ar": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+        "en": "None has the right to be worshipped except Allah, alone, without partner. To Him belongs all sovereignty and praise, and He is over all things omnipotent."
+      }
+    ]
+  },
+  {
+    "id": "bismillah-protection",
+    "title": { "en": "Bismillahilladhi la yadurru" },
+    "meta": { "en": "Morning Protection Dua" },
+    "bismillah": "",
+    "targetCount": 3,
+    "recommendedText": { "en": "Recommended: 3x (morning & evening)" },
+    "source": { "en": "Sunan Abi Dawud 5088 (Sahih)" },
+    "verses": [
+      {
+        "ar": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+        "en": "In the name of Allah, with whose name nothing can harm on earth nor in heaven, and He is the All-Hearing, All-Knowing."
+      }
+    ]
+  },
+  {
+    "id": "asbahna",
+    "title": { "en": "Asbahna wa asbahal-mulku lillah" },
+    "meta": { "en": "Opening Morning Dhikr" },
+    "bismillah": "",
+    "targetCount": 1,
+    "recommendedText": { "en": "Recommended: 1x (in the morning)" },
+    "source": { "en": "Sahih Muslim 2723" },
+    "verses": [
+      {
+        "ar": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+        "en": "We have reached the morning and at this very time all sovereignty belongs to Allah, and all praise is for Allah. None has the right to be worshipped except Allah, alone, without partner; to Him belongs all sovereignty and praise, and He is over all things omnipotent."
+      }
+    ]
+  },
+  {
+    "id": "ilman-nafian",
+    "title": { "en": "Allahumma inni as’aluka ‘ilman nafi‘an" },
+    "meta": { "en": "Dua After Fajr" },
+    "bismillah": "",
+    "targetCount": 1,
+    "recommendedText": { "en": "Recommended: 1x (after Fajr prayer)" },
+    "source": { "en": "Sunan Ibn Majah 925 (Sahih)" },
+    "verses": [
+      {
+        "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
+        "en": "O Allah, I ask You for beneficial knowledge, goodly (pure) provision, and acceptable deeds."
+      }
+    ]
   }
 ];
 
@@ -758,6 +1174,7 @@
     // English meanings of the last two verses are original paraphrases, not recitation text.
     const NIGHT_RECITES = [
       ...DAILY_RECITES.filter(r => ['ikhlas','falaq','nas'].includes(r.id)).map(r => ({...r, id: 'night-'+r.id, recommendedText: {en:'Night reading: three repetitions (personal tracker)'}, source: r.source})),
+      ...DAILY_RECITES.filter(r => r.id === 'ayatul-kursi').map(r => ({...r, id: 'night-ayatul-kursi', recommendedText: {en:'Night reading: once before sleep (personal tracker)'}, source: r.source})),
       {
         id:'night-baqarah', title:{en:'Aamanar Rasoolu'}, meta:{en:'Surah Al-Baqarah 2:285–286'}, targetCount:1,
         recommendedText:{en:'Night reading: once (personal tracker)'},
@@ -2081,6 +2498,9 @@
       selectedReciteId: 'ayatul-kursi',
       reciteGroup: 'daily',
       showUrdu: localStorage.getItem('noorquiz_show_urdu') !== 'false',
+      showReciteEn: localStorage.getItem('noorquiz_show_recite_en') !== 'false',
+      showReciteRoman: localStorage.getItem('noorquiz_show_recite_roman') !== 'false',
+      showReciteUr: localStorage.getItem('noorquiz_show_recite_ur') !== 'false',
     };
 
     function getTodayKey() {
@@ -2563,7 +2983,7 @@ function applyTranslations() {
 
     function switchScreen(screenId) {
       state.currentScreen = screenId;
-      ['homeScreen', 'quizScreen', 'resultsScreen', 'dailyReciteScreen', 'quranSimpleScreen'].forEach((id) => {
+      ['homeScreen', 'quizScreen', 'resultsScreen', 'dailyReciteScreen', 'quranSimpleScreen', 'namazScreen'].forEach((id) => {
         document.getElementById(id).classList.add('hidden');
       });
       document.getElementById(screenId).classList.remove('hidden');
@@ -2626,6 +3046,27 @@ function applyTranslations() {
     "Chhup kar waswasa daalne wale ke shar se.",
     "Jo logon ke dilon mein waswase daalta hai.",
     "Chahe woh jinnon mein se ho ya insaanon mein se."
+  ],
+  "sayyid-al-istighfar": [
+    "Ae Allah! Tu mera Rab hai, tere siwa koi ibadat ke laiq nahin. Tu ne mujhe paida kiya aur main tera banda hoon, aur apni taqat ke mutabiq tere ahd aur wade par qayam hoon. Main apne kiye ke shar se teri panaah maangta hoon. Main tujh par apne upar teri ne'maton ka iqrar karta hoon aur apne gunaah ka bhi iqrar karta hoon, pas mujhe bakhsh de kyunki tere siwa gunaah koi nahin bakhshta."
+  ],
+  "subhanallahi-wabihamdihi": [
+    "Allah paak hai aur usi ke liye tamaam taareef hai."
+  ],
+  "tahlil-morning": [
+    "Allah ke siwa koi ibadat ke laiq nahin, woh akela hai, uska koi shareek nahin, badshahat aur taareef usi ke liye hai, aur woh har cheez par qudrat rakhta hai."
+  ],
+  "bismillah-protection": [
+    "Allah ke naam se, jiske naam ki barkat se zameen o aasman ki koi cheez nuqsaan nahin pahuncha sakti, aur woh khoob sunne wala, sab kuch jaanne wala hai."
+  ],
+  "asbahna": [
+    "Humne subah ki aur tamaam badshahat Allah hi ki ho gayi, aur sab taareef Allah hi ke liye hai. Allah ke siwa koi ibadat ke laiq nahin, woh akela hai, uska koi shareek nahin, badshahat aur taareef usi ke liye hai aur woh har cheez par qudrat rakhta hai."
+  ],
+  "ilman-nafian": [
+    "Ae Allah! Main tujhse nafa dene wale ilm, paak rizq aur maqbool amal ka sawaal karta hoon."
+  ],
+  "night-ayatul-kursi": [
+    "Allah ke siwa koi ibadat ke laiq nahin. Woh hamesha zinda aur sab ko sambhalne wala hai. Use na oongh aati hai na neend. Aasmanon aur zameen ki har cheez usi ki hai. Uski ijazat ke baghair koi sifarish nahin kar sakta. Woh sab kuch jaanta hai, aur uska ilm har cheez par haavi hai. Aasman aur zameen ki hifazat use thakati nahin. Woh sab se buland aur azeem hai."
   ],
   "night-baqarah": [
     "2:285 — Rasool aur momin Allah ki nazil ki hui wahi par imaan rakhte hain. Woh Allah, farishton, kitabon aur rasoolon ko maante hain. Woh kehte hain: Humne suna aur ita-at ki. Ae hamare Rab, humein bakhsh de; humein teri hi taraf lautna hai.",
@@ -2696,13 +3137,119 @@ function applyTranslations() {
   ]
 };
 
+
+    const URDU_RECITES = {
+      "ayatul-kursi": [
+        "اللہ کے سوا کوئی معبود نہیں، وہ ہمیشہ زندہ اور سب کو سنبھالنے والا ہے۔ اسے نہ اونگھ آتی ہے نہ نیند۔ آسمانوں اور زمین میں جو کچھ ہے سب اسی کا ہے۔ کون ہے جو اس کی اجازت کے بغیر اس کے پاس سفارش کر سکے؟ وہ سب کچھ جانتا ہے جو ان کے آگے ہے اور جو ان کے پیچھے ہے، اور وہ اس کے علم میں سے کسی چیز کا احاطہ نہیں کر سکتے مگر جتنا وہ چاہے۔ اس کی کرسی آسمانوں اور زمین پر چھائی ہوئی ہے اور ان دونوں کی حفاظت اسے نہیں تھکاتی۔ وہ سب سے بلند اور بہت عظیم ہے۔"
+      ],
+      "ikhlas": [
+        "کہہ دیجیے: وہ اللہ ایک ہے۔",
+        "اللہ بے نیاز ہے (سب اس کے محتاج ہیں)۔",
+        "نہ اس کی کوئی اولاد ہے اور نہ وہ کسی سے پیدا ہوا۔",
+        "اور کوئی اس کے برابر کا نہیں۔"
+      ],
+      "falaq": [
+        "کہہ دیجیے: میں صبح کے رب کی پناہ مانگتا ہوں،",
+        "ہر اس چیز کے شر سے جو اس نے پیدا کی،",
+        "اور اندھیری رات کے شر سے جب وہ چھا جائے،",
+        "اور گرہوں میں پھونکنے والیوں کے شر سے،",
+        "اور حسد کرنے والے کے شر سے جب وہ حسد کرے۔"
+      ],
+      "nas": [
+        "کہہ دیجیے: میں انسانوں کے رب کی پناہ مانگتا ہوں،",
+        "انسانوں کے بادشاہ کی،",
+        "انسانوں کے معبود کی،",
+        "چھپ کر وسوسہ ڈالنے والے کے شر سے،",
+        "جو لوگوں کے سینوں میں وسوسہ ڈالتا ہے،",
+        "خواہ وہ جنوں میں سے ہو یا انسانوں میں سے۔"
+      ],
+      "sayyid-al-istighfar": [
+        "اے اللہ! تو میرا رب ہے، تیرے سوا کوئی عبادت کے لائق نہیں۔ تو نے مجھے پیدا کیا اور میں تیرا بندہ ہوں، اور اپنی طاقت کے مطابق تیرے عہد اور وعدے پر قائم ہوں۔ میں اپنے کیے کے شر سے تیری پناہ مانگتا ہوں۔ میں اپنے اوپر تیری نعمتوں کا اقرار کرتا ہوں اور اپنے گناہ کا بھی اقرار کرتا ہوں، پس مجھے بخش دے کیونکہ تیرے سوا گناہ کوئی نہیں بخشتا۔"
+      ],
+      "subhanallahi-wabihamdihi": [
+        "اللہ پاک ہے اور اسی کے لیے تمام تعریف ہے۔"
+      ],
+      "tahlil-morning": [
+        "اللہ کے سوا کوئی عبادت کے لائق نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، بادشاہت اور تعریف اسی کے لیے ہے، اور وہ ہر چیز پر قادر ہے۔"
+      ],
+      "bismillah-protection": [
+        "اللہ کے نام سے، جس کے نام کی برکت سے زمین و آسمان کی کوئی چیز نقصان نہیں پہنچا سکتی، اور وہ خوب سننے والا، سب کچھ جاننے والا ہے۔"
+      ],
+      "asbahna": [
+        "ہم نے صبح کی اور تمام بادشاہت اللہ ہی کی ہو گئی، اور سب تعریف اللہ ہی کے لیے ہے۔ اللہ کے سوا کوئی عبادت کے لائق نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، بادشاہت اور تعریف اسی کے لیے ہے اور وہ ہر چیز پر قادر ہے۔"
+      ],
+      "ilman-nafian": [
+        "اے اللہ! میں تجھ سے نفع دینے والے علم، پاک رزق اور مقبول عمل کا سوال کرتا ہوں۔"
+      ],
+      "night-ayatul-kursi": [
+        "اللہ کے سوا کوئی معبود نہیں، وہ ہمیشہ زندہ اور سب کو سنبھالنے والا ہے۔ اسے نہ اونگھ آتی ہے نہ نیند۔ آسمانوں اور زمین میں جو کچھ ہے سب اسی کا ہے۔ کون ہے جو اس کی اجازت کے بغیر اس کے پاس سفارش کر سکے؟ وہ سب کچھ جانتا ہے جو ان کے آگے ہے اور جو ان کے پیچھے ہے، اور وہ اس کے علم میں سے کسی چیز کا احاطہ نہیں کر سکتے مگر جتنا وہ چاہے۔ اس کی کرسی آسمانوں اور زمین پر چھائی ہوئی ہے اور ان دونوں کی حفاظت اسے نہیں تھکاتی۔ وہ سب سے بلند اور بہت عظیم ہے۔"
+      ],
+      "night-ikhlas": [
+        "کہہ دیجیے: وہ اللہ ایک ہے۔",
+        "اللہ بے نیاز ہے (سب اس کے محتاج ہیں)۔",
+        "نہ اس کی کوئی اولاد ہے اور نہ وہ کسی سے پیدا ہوا۔",
+        "اور کوئی اس کے برابر کا نہیں۔"
+      ],
+      "night-falaq": [
+        "کہہ دیجیے: میں صبح کے رب کی پناہ مانگتا ہوں،",
+        "ہر اس چیز کے شر سے جو اس نے پیدا کی،",
+        "اور اندھیری رات کے شر سے جب وہ چھا جائے،",
+        "اور گرہوں میں پھونکنے والیوں کے شر سے،",
+        "اور حسد کرنے والے کے شر سے جب وہ حسد کرے۔"
+      ],
+      "night-nas": [
+        "کہہ دیجیے: میں انسانوں کے رب کی پناہ مانگتا ہوں،",
+        "انسانوں کے بادشاہ کی،",
+        "انسانوں کے معبود کی،",
+        "چھپ کر وسوسہ ڈالنے والے کے شر سے،",
+        "جو لوگوں کے سینوں میں وسوسہ ڈالتا ہے،",
+        "خواہ وہ جنوں میں سے ہو یا انسانوں میں سے۔"
+      ],
+      "night-baqarah": [
+        "2:285 — رسول اور مومن اس پر ایمان رکھتے ہیں جو اللہ کی طرف سے ان پر نازل کیا گیا۔ وہ سب اللہ، اس کے فرشتوں، اس کی کتابوں اور اس کے رسولوں پر ایمان رکھتے ہیں۔ وہ کہتے ہیں: ہم نے سنا اور اطاعت کی۔ اے ہمارے رب! ہمیں بخش دے اور ہمیں تیری ہی طرف لوٹنا ہے۔",
+        "2:286 — اللہ کسی جان پر اس کی طاقت سے زیادہ بوجھ نہیں ڈالتا۔ ہر شخص کو اس کے اچھے اور برے اعمال کا بدلہ ملے گا۔ اے ہمارے رب! اگر ہم بھول جائیں یا غلطی کریں تو ہمیں نہ پکڑ، ہم پر ایسا بوجھ نہ ڈال جیسا تو نے ہم سے پہلے لوگوں پر ڈالا، ہم پر وہ بوجھ نہ ڈال جس کی ہم میں طاقت نہ ہو، ہمیں معاف فرما، بخش دے، رحم فرما اور ہماری مدد کر۔"
+      ],
+      "night-mulk": [
+        "بابرکت ہے وہ ذات جس کے ہاتھ میں تمام بادشاہت ہے، اور وہ ہر چیز پر قادر ہے۔",
+        "جس نے موت اور زندگی کو پیدا کیا تاکہ تمہیں آزمائے کہ تم میں سے عمل میں کون بہتر ہے، اور وہ غالب، بخشنے والا ہے۔",
+        "جس نے سات آسمان تہہ بہ تہہ پیدا کیے؛ تم رحمٰن کی تخلیق میں کوئی خلل نہیں دیکھو گے۔",
+        "پھر دو بار نگاہ دوڑاؤ، تمہاری نگاہ تھک کر ناکام لوٹ آئے گی۔",
+        "ہم نے قریب کے آسمان کو ستاروں کے چراغوں سے سجایا اور انہیں شیطانوں کو مارنے کا ذریعہ بنایا۔",
+        "جو لوگ اپنے رب کا انکار کرتے ہیں ان کے لیے جہنم کا عذاب ہے، اور وہ بہت برا ٹھکانہ ہے۔",
+        "جب انہیں اس میں ڈالا جائے گا تو وہ اس کی خوفناک آواز سنیں گے جب کہ وہ جوش مار رہی ہوگی۔",
+        "گویا وہ غصے سے پھٹ پڑے گی؛ اس کے داروغے پوچھیں گے: کیا تمہارے پاس کوئی ڈرانے والا نہیں آیا تھا؟",
+        "وہ کہیں گے: کیوں نہیں، ڈرانے والا آیا تھا، مگر ہم نے اسے جھٹلایا اور کہا اللہ نے کچھ نہیں اتارا۔",
+        "وہ کہیں گے: اگر ہم سنتے یا سمجھتے تو آج دوزخ والوں میں نہ ہوتے۔",
+        "پس وہ اپنے گناہ کا اعتراف کریں گے، سو دوزخ والوں کے لیے دوری (اور ہلاکت) ہے۔",
+        "بے شک جو لوگ بن دیکھے اپنے رب سے ڈرتے ہیں، ان کے لیے مغفرت اور بڑا اجر ہے۔",
+        "تم اپنی بات چھپاؤ یا ظاہر کرو، وہ سینوں کے راز خوب جانتا ہے۔",
+        "کیا وہی نہ جانے جس نے پیدا کیا؟ حالانکہ وہ باریک بین اور خبردار ہے۔",
+        "وہی ہے جس نے زمین کو تمہارے لیے آسان بنایا، پس اس کے راستوں میں چلو اور اس کا رزق کھاؤ، اور اسی کی طرف لوٹ کر جانا ہے۔",
+        "کیا تم اس سے بے خوف ہو گئے جو آسمان میں ہے کہ وہ تمہیں زمین میں دھنسا دے؟",
+        "یا تم پر پتھروں کی آندھی بھیج دے؟ پھر تمہیں معلوم ہو جائے گا کہ میرا ڈرانا کیسا ہے۔",
+        "ان سے پہلے لوگوں نے بھی جھٹلایا تھا، تو دیکھو میرا انکار (عذاب) کیسا تھا۔",
+        "کیا انہوں نے اپنے اوپر پرندوں کو پر پھیلاتے اور سمیٹتے نہیں دیکھا؟ انہیں رحمٰن ہی تھامے ہوئے ہے۔",
+        "اللہ کے سوا کون سی فوج ہے جو تمہاری مدد کرے؟ منکرین محض دھوکے میں ہیں۔",
+        "اگر اللہ اپنا رزق روک لے تو کون ہے جو تمہیں رزق دے؟ مگر وہ سرکشی اور نفرت میں اڑے ہوئے ہیں۔",
+        "بھلا جو منہ کے بل اوندھا چلے وہ زیادہ ہدایت پر ہے یا وہ جو سیدھی راہ پر درست چلے؟",
+        "کہہ دیجیے: وہی ہے جس نے تمہیں پیدا کیا اور تمہیں کان، آنکھیں اور دل دیے؛ تم بہت کم شکر ادا کرتے ہو۔",
+        "کہہ دیجیے: وہی ہے جس نے تمہیں زمین میں پھیلایا اور اسی کے پاس تم جمع کیے جاؤ گے۔",
+        "وہ پوچھتے ہیں کہ اگر تم سچے ہو تو یہ وعدہ کب پورا ہوگا؟",
+        "کہہ دیجیے: اس کا علم صرف اللہ کے پاس ہے، اور میں تو بس واضح ڈرانے والا ہوں۔",
+        "پھر جب وہ اسے قریب دیکھیں گے تو منکرین کے چہرے بگڑ جائیں گے۔",
+        "کہہ دیجیے: بھلا دیکھو اگر اللہ مجھے اور میرے ساتھیوں کو ہلاک کر دے یا ہم پر رحم کرے، تو کافروں کو دردناک عذاب سے کون بچائے گا؟",
+        "کہہ دیجیے: وہی رحمٰن ہے، ہم اس پر ایمان لائے اور اسی پر بھروسہ کیا؛ عنقریب تم جان لو گے کہ کھلی گمراہی میں کون ہے۔",
+        "کہہ دیجیے: بھلا دیکھو اگر تمہارا پانی زمین میں اتر جائے تو کون تمہیں بہتا ہوا پانی لا کر دے گا؟"
+      ]
+    };
+
     function translationReference(reciteId, index, edition) {
-      const chapters = { 'ayatul-kursi': 2, ikhlas: 112, falaq: 113, nas: 114,
+      const chapters = { 'ayatul-kursi': 2, 'night-ayatul-kursi': 2, ikhlas: 112, falaq: 113, nas: 114,
         'night-ikhlas': 112, 'night-falaq': 113, 'night-nas': 114,
         'night-baqarah': 2, 'night-mulk': 67, 'rec-yasin': 36 };
       const chapter = chapters[reciteId] || 67;
       const yasinVerses = [1, 2, 3, 4, 5, 6, 82, 83];
-      const verse = reciteId === 'ayatul-kursi' ? 255 : reciteId === 'night-baqarah' ? 285 + index : reciteId === 'rec-yasin' ? (yasinVerses[index] || 1) : index + 1;
+      const verse = (reciteId === 'ayatul-kursi' || reciteId === 'night-ayatul-kursi') ? 255 : reciteId === 'night-baqarah' ? 285 + index : reciteId === 'rec-yasin' ? (yasinVerses[index] || 1) : index + 1;
       const suffix = edition === 'en' ? 'clearquran-with-tafsir' : edition === 'ur' ? 'ur-fatah-muhammad-jalandhari' : 'maududi-roman-urdu';
       return `https://quran.com/${chapter}:${verse}/translations/${suffix}`;
     }
@@ -2720,7 +3267,7 @@ function applyTranslations() {
       const isRecommended = state.reciteGroup === 'recommended';
       const recites = isRecommended ? RECOMMENDED_RECITES : isNight ? NIGHT_RECITES : DAILY_RECITES;
       document.getElementById('dailySectionTitle').textContent = isRecommended ? '⭐ Recommended Surahs' : isNight ? '🌙 Night Recite' : '☀️ Morning Recite';
-      document.getElementById('dailySectionSubtitle').textContent = isRecommended ? 'Featured Surahs starting with Surah Yasin, with Arabic, English, and Roman Urdu meanings.' : isNight ? 'Three Quls, Al-Baqarah 2:285–286, and Surah Al-Mulk for your night routine.' : 'Ayatul Kursi and the Three Quls with Arabic, English, and Roman Urdu meaning summaries for your morning routine.';
+      document.getElementById('dailySectionSubtitle').textContent = isRecommended ? 'Featured Surahs starting with Surah Yasin, with Arabic, English, and Roman Urdu meanings.' : isNight ? 'Three Quls, Ayatul Kursi, Al-Baqarah 2:285–286, and Surah Al-Mulk for your night routine.' : 'Ayatul Kursi, the Three Quls, and authentic Masnoon morning adhkar with Arabic, English, and Roman Urdu meanings.';
 
       // Update summary completed count
       let completedTabs = 0;
@@ -2732,7 +3279,7 @@ function applyTranslations() {
 
       // Render tabs
       const tabsContainer = document.getElementById('dailyTabsContainer');
-      tabsContainer.className = isRecommended ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3 mb-5' : isNight ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 mb-5' : 'grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5';
+      tabsContainer.className = isRecommended ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3 mb-5' : isNight ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mb-5' : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 mb-5';
       tabsContainer.innerHTML = '';
       recites.forEach((r) => {
         const c = counts[r.id] || 0;
@@ -2792,30 +3339,93 @@ function applyTranslations() {
               <span class="w-7 h-7 rounded-full bg-emeraldSoft text-emeraldDeep font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
               <div class="flex-1">
                 ${v.ar ? `<p class="quran-arabic text-emeraldDeep" lang="ar" dir="rtl">${displayArabic(v.ar)}</p>` : ''}
-                <p class="text-xs uppercase tracking-wide font-bold text-emeraldDeep mb-2">English meaning</p>
-                <p class="quran-english text-sm sm:text-base text-stone-800" lang="en">${v.en}</p>
-                <a class="translation-credit" href="${translationReference(activeRecite.id,idx,'en')}" target="_blank" rel="noopener noreferrer">Compare: Dr. Mustafa Khattab, The Clear Quran ↗</a>
-                <div class="mt-5 pt-4 border-t border-stone-200/70">
+                <div class="recite-en-block ${state.showReciteEn ? '' : 'hidden'}">
+                  <p class="text-xs uppercase tracking-wide font-bold text-emeraldDeep mb-2">English meaning</p>
+                  <p class="quran-english text-sm sm:text-base text-stone-800" lang="en">${v.en}</p>
+                  <a class="translation-credit" href="${translationReference(activeRecite.id,idx,'en')}" target="_blank" rel="noopener noreferrer">Compare: Dr. Mustafa Khattab, The Clear Quran ↗</a>
+                </div>
+                <div class="recite-roman-block mt-5 pt-4 border-t border-stone-200/70 ${state.showReciteRoman ? '' : 'hidden'}">
                   <p class="text-xs uppercase tracking-wide font-bold text-emeraldDeep mb-2">Roman Urdu meaning</p>
                   <p class="quran-roman" lang="ur-Latn">${(ROMAN_URDU[activeRecite.id] || [])[idx] || 'Roman Urdu meaning not available.'}</p>
                   <a class="translation-credit" href="${translationReference(activeRecite.id,idx,'roman')}" target="_blank" rel="noopener noreferrer">Compare: Abul Ala Maududi (Roman Urdu) ↗</a>
                   <a class="translation-credit" href="${translationReference(activeRecite.id,idx,'ur')}" target="_blank" rel="noopener noreferrer">Urdu translation reference: Fatah Muhammad Jalandhari ↗</a>
                 </div>
+                ${(URDU_RECITES[activeRecite.id] || [])[idx] ? `
+                <div class="recite-ur-block mt-5 pt-4 border-t border-stone-200/70 ${state.showReciteUr ? '' : 'hidden'}">
+                  <p class="text-xs uppercase tracking-wide font-bold text-emeraldDeep mb-2">Urdu translation (اردو ترجمہ)</p>
+                  <p class="urdu-text text-base sm:text-lg text-stone-800" lang="ur" dir="rtl">${(URDU_RECITES[activeRecite.id] || [])[idx]}</p>
+                </div>` : ''}
               </div>
             </div>
           `;
 versesContainer.appendChild(block);
       });
       applyArabicScale();
+      updateReciteTranslationUI();
+    }
+
+    function toggleLangBlock(lang) {
+      if (lang === 'en') {
+        state.showReciteEn = !state.showReciteEn;
+        localStorage.setItem('noorquiz_show_recite_en', String(state.showReciteEn));
+        document.querySelectorAll('.recite-en-block').forEach((el) => el.classList.toggle('hidden', !state.showReciteEn));
+      } else if (lang === 'roman') {
+        state.showReciteRoman = !state.showReciteRoman;
+        localStorage.setItem('noorquiz_show_recite_roman', String(state.showReciteRoman));
+        document.querySelectorAll('.recite-roman-block').forEach((el) => el.classList.toggle('hidden', !state.showReciteRoman));
+      } else if (lang === 'ur') {
+        state.showReciteUr = !state.showReciteUr;
+        localStorage.setItem('noorquiz_show_recite_ur', String(state.showReciteUr));
+        document.querySelectorAll('.recite-ur-block').forEach((el) => el.classList.toggle('hidden', !state.showReciteUr));
+      }
+      updateReciteTranslationUI();
+    }
+
+    function updateReciteTranslationUI() {
+      const onCls = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-emeraldDeep/25 bg-emeraldSoft text-emeraldDeep text-xs font-semibold hover:bg-emeraldSoft/80 transition-colors shadow-xs';
+      const offCls = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-stone-300 bg-white text-stone-500 text-xs font-semibold hover:bg-stone-100 transition-colors shadow-xs';
+      const enBtn = document.getElementById('toggleEnBtn');
+      const roBtn = document.getElementById('toggleRomanBtn');
+      const urBtn = document.getElementById('toggleUrBtn');
+      if (enBtn) {
+        enBtn.textContent = state.showReciteEn ? 'English: On' : 'English: Off';
+        enBtn.className = state.showReciteEn ? onCls : offCls;
+      }
+      if (roBtn) {
+        roBtn.textContent = state.showReciteRoman ? 'Roman: On' : 'Roman: Off';
+        roBtn.className = state.showReciteRoman ? onCls : offCls;
+      }
+      if (urBtn) {
+        urBtn.textContent = state.showReciteUr ? 'اردو: On' : 'اردو: Off';
+        urBtn.className = state.showReciteUr ? onCls : offCls;
+      }
     }
 
     function incrementReciteCount() {
       const counts = loadDailyCounts();
       const groupList = state.reciteGroup === 'recommended' ? RECOMMENDED_RECITES : state.reciteGroup === 'night' ? NIGHT_RECITES : DAILY_RECITES;
       const activeRecite = groupList.find((r) => r.id === state.selectedReciteId) || groupList[0];
+      const wasAllDone = state.reciteGroup === 'night' && NIGHT_RECITES.every((r) => (counts[r.id] || 0) >= r.targetCount);
       counts[activeRecite.id] = (counts[activeRecite.id] || 0) + 1;
       saveDailyCounts(counts);
       renderDailyRecite();
+
+      if (state.reciteGroup === 'night') {
+        const isAllDoneNow = NIGHT_RECITES.every((r) => (counts[r.id] || 0) >= r.targetCount);
+        if (!wasAllDone && isAllDoneNow) {
+          openNightCompleteModal();
+        }
+      }
+    }
+
+    function openNightCompleteModal() {
+      const modal = document.getElementById('nightCompleteModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeNightCompleteModal() {
+      const modal = document.getElementById('nightCompleteModal');
+      if (modal) modal.classList.add('hidden');
     }
 
     function resetReciteCount() {
@@ -2912,6 +3522,14 @@ versesContainer.appendChild(block);
 
     document.getElementById('reportModal').addEventListener('click', (e) => {
       if (e.target.id === 'reportModal') closeReportModal();
+    });
+
+    document.getElementById('nightCompleteModal').addEventListener('click', (e) => {
+      if (e.target.id === 'nightCompleteModal') closeNightCompleteModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNightCompleteModal();
     });
 
     // 11. QURAN MADE SIMPLE (ALL 114 SURAHS)
