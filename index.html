@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor & Ayah — Read, Reflect &amp; Grow</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0f4c3a',
+            emeraldHover: '#0b3b2d',
+            emeraldSoft: '#e6f0ec',
+            goldWarm: '#c89d46',
+            goldLight: '#f8f2e4',
+            ivoryBg: '#f9f7f2',
+          },
+          fontFamily: {
+            serifDisplay: ['Cormorant Garamond', 'Amiri', 'Georgia', 'serif'],
+            sansBody: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 76, 58, 0.08)',
+            glow: '0 12px 35px -8px rgba(200, 157, 70, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f8f5ee;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #1f2937;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(15, 76, 58, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(200, 157, 70, 0.08) 0px, transparent 48%),
+        radial-gradient(rgba(15, 76, 58, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+      background-attachment: fixed;
+    }
+    .font-serifDisplay {
+      font-family: 'Cormorant Garamond', 'Amiri', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+    }
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 157, 70, 0.55), transparent);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0b3b2d 0%, #0f4c3a 55%, #165e49 100%);
+    }
+
+    /* Uthmanic Hafs font, as used for Quranic reading on Quran platforms. */
+    @font-face {
+      font-family: 'UthmanicHafs';
+      src: url('https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    /* Comfortable Quran reading: extra room for Arabic vowel marks */
+    .quran-arabic {
+      font-family: 'Amiri Quran', 'Noto Naskh Arabic', 'Amiri', serif;
+      font-size: clamp(1.85rem, 4.2vw, 2.5rem);
+      line-height: 2.55 !important;
+      font-weight: 400;
+      padding-block: 0.4rem 0.75rem;
+      margin-block: 0 0.9rem;
+      overflow-wrap: anywhere;
+      text-align: right;
+      color: #0c3d2e;
+    }
+    .quran-verse-card { padding-block: 1.65rem; }
+    .quran-english { line-height: 1.95; }
+    .translation-credit { display:block; margin-top:0.55rem; font-size:0.78rem; color:#64748b; text-decoration:underline; text-underline-offset:2px; }
+    .translation-credit:hover { color:#0f4c3a; }
+    .quran-roman { line-height: 1.9; color: #245b49; font-size: 1rem; }
+    .urdu-text {
+      font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 2.15;
+    }
+    @media (max-width: 480px) {
+      .quran-arabic { line-height: 2.35 !important; font-size: 1.65rem; }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f9f7f2; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.8s ease-out;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-start group focus:outline-none">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emeraldDeep text-goldWarm flex items-center justify-center shadow-sm group-hover:bg-emeraldHover transition-colors shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+            <path d="M17.5 4.5l.65 1.9h2l-1.6 1.15.6 1.9-1.65-1.15-1.65 1.15.6-1.9-1.6-1.15h2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="brandTitle" class="font-serifDisplay text-xl sm:text-2xl font-bold text-emeraldDeep leading-none tracking-tight">Noor & Ayah</h1>
+          <p id="brandSubtitle" class="text-[10px] sm:text-xs font-medium text-stone-500 mt-0.5 tracking-wide">Read, Reflect &amp; Grow</p>
+        </div>
+      </button>
+
+      <!-- Right Side Controls: Language Switcher + Badges -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
+        <!-- Daily Recite Header Button -->
+        <button type="button" onclick="openDailyRecite()" class="inline-flex items-center gap-1.5 bg-emeraldDeep text-goldLight hover:bg-emeraldHover px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+          <span>📿</span>
+          <span id="navDailyReciteLabel">Morning Recite</span>
+        </button>
+          <!-- English-only interface -->
+          <button type="button" onclick="openNightRecite()" class="inline-flex items-center gap-1.5 bg-stone-800 text-white hover:bg-stone-700 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold">🌙 Night Recite</button>
+          <button type="button" onclick="openRecommendedRecite()" class="inline-flex items-center gap-1.5 bg-goldLight border border-goldWarm/40 text-amber-950 hover:bg-amber-100 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors">⭐ Recommended Surahs</button>
+          <button type="button" onclick="openQuranSimple()" class="inline-flex items-center gap-1.5 bg-emeraldSoft border border-emeraldDeep/20 text-emeraldDeep hover:bg-emeraldDeep hover:text-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors">📚 Quran Made Simple</button>
+        <!-- Streak / Total Score Badges -->
+        <div class="flex items-center gap-1.5 bg-goldLight border border-goldWarm/30 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-amber-900 shadow-xs">
+          <span>🔥</span>
+          <span id="streakCount">1</span>
+          <span id="streakLabel" class="hidden md:inline font-medium text-amber-800/80">day streak</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-emeraldSoft border border-emeraldDeep/15 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-emeraldDeep shadow-xs">
+          <span>✦</span>
+          <span id="totalPoints">0</span>
+          <span id="pointsLabel" class="hidden md:inline font-medium text-emeraldDeep/80">pts</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- ==================== 1. HOME SCREEN ==================== -->
+    <section id="homeScreen" class="fade-in">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-stone-200 text-xs font-semibold text-emeraldDeep mb-4 shadow-xs">
+          <span class="w-1.5 h-1.5 rounded-full bg-goldWarm"></span>
+          <span id="heroBadge">Quran &amp; Hadith References</span>
+        </div>
+        <p class="font-arabic text-xl sm:text-2xl text-emeraldDeep/80 mb-2" dir="rtl" lang="ar" style="font-family: 'Amiri Quran', 'Noto Naskh Arabic', serif;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <div class="gold-divider max-w-[140px] mx-auto mb-4"></div>
+        <h2 id="heroTitle" class="font-serifDisplay text-4xl sm:text-6xl font-bold text-stone-900 mb-3 leading-[1.1]">
+          Illuminate Your Day with Quran, Reflection & Knowledge
+        </h2>
+        <p id="heroDesc" class="text-stone-600 text-sm sm:text-base leading-relaxed">
+          Choose a topic below to practice authentic MCQs. Every question comes with a concise teaching note and source reference so you always know the <em class="font-serifDisplay text-base text-emeraldDeep font-semibold">why</em>.
+        </p>
+      </div>
+
+      <!-- Prominent Daily Recite Banner Card -->
+      <button type="button" onclick="openDailyRecite()" class="w-full max-w-4xl mx-auto mb-5 text-start group hero-gradient text-white rounded-3xl p-6 sm:p-7 shadow-soft hover:shadow-glow transition-all duration-300 hover:-translate-y-0.5 border border-goldWarm/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-white/10 border border-goldWarm/40 text-goldWarm flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+            📿
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-goldLight/90 mb-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-goldWarm"></span>
+              <span id="dailyBannerBadge">Authenticated Quran.com &amp; Hadith</span>
+            </div>
+            <h3 id="dailyBannerTitle" class="font-serifDisplay text-2xl sm:text-3xl font-bold leading-tight">Morning Recite — Ayatul Kursi &amp; 3 Quls</h3>
+            <p id="dailyBannerDesc" class="text-xs sm:text-sm text-emerald-50/90 mt-1">Read English meanings and track your daily recitation count.</p>
+          </div>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-goldWarm text-white font-semibold text-xs sm:text-sm shrink-0 group-hover:bg-amber-600 transition-colors">
+          <span id="dailyBannerCta">Open Morning Recite</span>
+          <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </button>
+
+      <button type="button" onclick="openNightRecite()" class="w-full max-w-4xl mx-auto mb-5 text-left glass-card border border-goldWarm/40 rounded-3xl p-5 sm:p-6 shadow-soft hover:shadow-md hover:border-goldWarm transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-stone-900 text-goldLight flex items-center justify-center text-2xl shrink-0 shadow-sm">🌙</div><span><strong class="block font-serifDisplay text-2xl font-bold text-emeraldDeep leading-tight">Night Recitations</strong><span class="text-xs sm:text-sm text-stone-600">Three Quls, Aamanar Rasoolu, and all 30 verses of Surah Al-Mulk.</span></span></div><span class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldSoft text-emeraldDeep font-semibold text-xs sm:text-sm">Open →</span>
+      </button>
+
+      <button type="button" onclick="openRecommendedRecite()" class="w-full max-w-4xl mx-auto mb-5 text-left glass-card border border-emeraldDeep/25 rounded-3xl p-5 sm:p-6 shadow-soft hover:shadow-md hover:border-emeraldDeep/60 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-goldLight border border-goldWarm/40 text-amber-900 flex items-center justify-center text-2xl shrink-0 shadow-sm">⭐</div><span><strong class="block font-serifDisplay text-2xl font-bold text-emeraldDeep leading-tight">Recommended Surahs</strong><span class="text-xs sm:text-sm text-stone-600">Start with Surah Yasin (Surah 36) with direct Quran.com link.</span></span></div><span class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-goldLight text-amber-950 font-semibold text-xs sm:text-sm border border-goldWarm/30">Open →</span>
+      </button>
+
+      <button type="button" onclick="openQuranSimple()" class="w-full max-w-4xl mx-auto mb-8 text-left glass-card border border-emeraldDeep/20 rounded-3xl p-5 sm:p-6 shadow-soft hover:shadow-md hover:border-emeraldDeep/60 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-goldLight flex items-center justify-center text-2xl shrink-0 shadow-sm">📚</div><span><strong class="block font-serifDisplay text-2xl font-bold text-emeraldDeep leading-tight">Quran Made Simple</strong><span class="text-xs sm:text-sm text-stone-600">All 114 Surahs summarized across 30 Juz — stories, themes, and highlighted verses.</span></span></div><span class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldSoft text-emeraldDeep font-semibold text-xs sm:text-sm">Explore →</span>
+      </button>
+
+      <!-- Category Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="categoryGrid"></div>
+    </section>
+
+    <!-- ==================== 2. QUIZ SCREEN ==================== -->
+    <section id="quizScreen" class="hidden max-w-3xl mx-auto">
+      <div class="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+          <button onclick="confirmLeaveQuiz()" class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-emeraldDeep transition-colors px-2 py-1 rounded-lg hover:bg-stone-100">
+            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span id="backToCategoriesLabel">Categories</span>
+          </button>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="toggleUrduBtn" onclick="toggleQuizUrdu()" class="text-xs font-semibold px-2.5 py-1 rounded-full border border-emeraldDeep/25 bg-white text-emeraldDeep hover:bg-emeraldSoft transition-colors" title="Show or hide Urdu translation in quiz">
+              اردو: On
+            </button>
+            <span id="quizCategoryBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emeraldSoft text-emeraldDeep">Category</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs font-semibold text-stone-500 mb-2">
+          <span><span id="questionLabel">Question</span> <strong id="questionCounter" class="text-stone-900">1 / 4</strong></span>
+          <span><span id="liveScoreLabel">Live Score</span>: <strong id="liveScore" class="text-emeraldDeep">0</strong></span>
+        </div>
+        <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-emeraldDeep rounded-full transition-all duration-500 ease-out" style="width: 25%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="questionCard" class="bg-white border border-stone-200 rounded-2xl p-5 sm:p-8 shadow-sm fade-in">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span id="questionDifficulty" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-stone-100 text-stone-600">
+            Beginner
+          </span>
+          <button onclick="openReportModal()" class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-400 hover:text-amber-700 transition-colors px-2 py-1 rounded-lg hover:bg-amber-50">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>
+            <span id="reportIssueLabel">Report an issue</span>
+          </button>
+        </div>
+
+        <h3 id="questionText" class="font-serifDisplay text-2xl sm:text-3xl font-bold text-stone-900 leading-snug mb-2">
+          Loading question...
+        </h3>
+        <p id="questionTextUr" class="urdu-text text-lg sm:text-xl text-emeraldDeep/90 mb-6" lang="ur" dir="rtl"></p>
+
+        <div id="optionsContainer" class="space-y-3"></div>
+
+        <!-- Learn More Explanation Card -->
+        <div id="explanationBox" class="hidden mt-6 rounded-2xl bg-emeraldSoft/60 border border-emeraldDeep/15 p-5 fade-in">
+          <div class="flex items-center gap-2 mb-2">
+            <span id="feedbackIcon" class="text-lg">✓</span>
+            <h4 id="feedbackHeading" class="font-bold text-emeraldDeep text-sm sm:text-base">Learn More</h4>
+          </div>
+          <p id="explanationText" class="text-stone-700 text-sm sm:text-[15px] leading-relaxed mb-3"></p>
+          <p id="explanationTextUr" class="urdu-text text-sm sm:text-base text-emeraldDeep/90 bg-white/60 rounded-xl px-4 py-3 mb-4 border border-emeraldDeep/10" lang="ur" dir="rtl"></p>
+          <div class="inline-flex items-center gap-2 bg-goldLight border border-goldWarm/40 px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-950">
+            <svg class="w-3.5 h-3.5 text-goldWarm shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg>
+            <span><span id="sourceLabel">Source</span>: <span id="sourceCitationText"></span></span>
+          </div>
+        </div>
+
+        <div class="mt-7 flex items-center justify-end gap-3">
+          <button id="nextBtn" onclick="nextQuestion()" disabled class="px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-emeraldDeep text-white hover:bg-emeraldHover disabled:opacity-40 disabled:cursor-not-allowed shadow-sm flex items-center gap-2">
+            <span id="nextBtnText">Next Question</span>
+            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS & REVIEW SCREEN ==================== -->
+    <section id="resultsScreen" class="hidden max-w-3xl mx-auto fade-in">
+      <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 shadow-sm text-center mb-8">
+        <span id="resultCategoryLabel" class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-emeraldSoft text-emeraldDeep mb-5">
+          Quiz Complete
+        </span>
+
+        <div class="relative w-36 h-36 mx-auto mb-5 flex items-center justify-center">
+          <svg class="w-36 h-36" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" stroke="#e5e7eb" stroke-width="10" fill="none" />
+            <circle id="scoreRingCircle" class="progress-ring-circle" cx="60" cy="60" r="52" stroke="#0f4c3a" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.72" stroke-dashoffset="326.72" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="scorePercentage" class="font-serifDisplay text-4xl font-bold text-emeraldDeep leading-none">0%</span>
+            <span id="scoreFraction" class="text-xs font-medium text-stone-500 mt-1">0 / 0</span>
+          </div>
+        </div>
+
+        <h2 id="resultHeading" class="font-serifDisplay text-3xl font-bold text-stone-900 mb-2">MashaAllah!</h2>
+        <p id="resultMessage" class="text-stone-600 text-sm sm:text-base max-w-md mx-auto mb-6">
+          Every moment spent seeking beneficial knowledge is rewarded.
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-7">
+          <div class="bg-emeraldSoft/70 border border-emeraldDeep/10 rounded-2xl p-3">
+            <div id="statCorrect" class="text-xl font-bold text-emeraldDeep">0</div>
+            <div id="statCorrectLabel" class="text-[11px] font-medium text-emeraldDeep/80">Correct</div>
+          </div>
+          <div class="bg-red-50 border border-red-200/70 rounded-2xl p-3">
+            <div id="statIncorrect" class="text-xl font-bold text-red-700">0</div>
+            <div id="statIncorrectLabel" class="text-[11px] font-medium text-red-700/80">Incorrect</div>
+          </div>
+          <div class="bg-goldLight border border-goldWarm/30 rounded-2xl p-3">
+            <div id="statTime" class="text-xl font-bold text-amber-900">0:00</div>
+            <div id="statTimeLabel" class="text-[11px] font-medium text-amber-900/80">Time</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="shareScoreCard()" class="px-5 py-2.5 rounded-xl bg-goldWarm text-white font-semibold text-sm hover:bg-amber-600 transition-colors shadow-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            <span id="shareBtnLabel">Share Score Card</span>
+          </button>
+          <button id="retryBtnLabel" onclick="retryQuiz()" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white font-semibold text-sm hover:bg-emeraldHover transition-colors shadow-sm">
+            Retry Quiz
+          </button>
+          <button id="chooseAnotherBtnLabel" onclick="goHome()" class="px-5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-700 font-semibold text-sm hover:bg-stone-50 transition-colors">
+            Choose Another Category
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-serifDisplay text-2xl font-bold text-stone-900 mb-4 flex items-center gap-2">
+          <span id="reviewHeadingLabel">Full Answer Review</span>
+          <span class="text-xs font-sansBody font-semibold bg-stone-200 text-stone-700 px-2.5 py-0.5 rounded-full" id="reviewCountBadge">0 questions</span>
+        </h3>
+        <div id="reviewList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. DAILY RECITE SCREEN ==================== -->
+    <section id="dailyReciteScreen" class="hidden max-w-4xl mx-auto fade-in">
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-emeraldDeep transition-colors px-2.5 py-1.5 rounded-lg hover:bg-white border border-transparent hover:border-stone-200">
+          <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span id="dailyBackLabel">Back to Home</span>
+        </button>
+        <div class="inline-flex items-center gap-2 bg-goldLight border border-goldWarm/40 px-3 py-1.5 rounded-full text-xs font-semibold text-amber-950">
+          <span>✦</span>
+          <span id="dailyDateLabel">Today's Progress</span>:
+          <strong id="dailyCompletedSummary">0 / 4</strong>
+        </div>
+      </div>
+
+      <!-- Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <h2 id="dailySectionTitle" class="font-serifDisplay text-3xl sm:text-4xl font-bold text-stone-900 mb-2">Daily Recite</h2>
+        <p id="dailySectionSubtitle" class="text-sm sm:text-base text-stone-600">Ayatul Kursi &amp; the Three Quls with Arabic, English, and Roman Urdu meaning summaries.</p>
+      </div>
+
+
+      <!-- Four Surah selection tabs -->
+      <div id="dailyTabsContainer" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5"></div>
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-sm font-semibold text-emeraldDeep">📖 Arabic, English &amp; Roman Urdu meaning summaries</span>
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="inline-flex items-center gap-1 bg-white border border-stone-200 rounded-xl px-2.5 py-1 text-xs font-semibold text-stone-700 shadow-xs" role="group" aria-label="Arabic font size">
+            <span class="text-stone-500 mr-1">Arabic:</span>
+            <button type="button" onclick="adjustArabicSize(-0.1)" class="px-1.5 py-0.5 rounded hover:bg-emeraldSoft text-emeraldDeep" title="Decrease Arabic text size">A-</button>
+            <button type="button" onclick="adjustArabicSize(0.1)" class="px-1.5 py-0.5 rounded hover:bg-emeraldSoft text-emeraldDeep" title="Increase Arabic text size">A+</button>
+          </div>
+          <span id="dailySourceBadge" class="text-xs text-amber-900"></span>
+        </div>
+      </div>
+        <!-- Recitation Content Card -->
+      <div class="bg-white border border-stone-200 rounded-3xl p-5 sm:p-8 shadow-sm fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-stone-100">
+          <div>
+            <h3 id="reciteTitle" class="font-serifDisplay text-2xl sm:text-3xl font-bold text-emeraldDeep">Ayatul Kursi</h3>
+            <p id="reciteMeta" class="text-xs font-medium text-stone-500 mt-0.5">Surah Al-Baqarah 2:255</p>
+          </div>
+          <span id="reciteCompletedBadge" class="hidden inline-flex items-center gap-1.5 bg-emeraldSoft text-emeraldDeep border border-emeraldDeep/20 px-3 py-1 rounded-full text-xs font-bold">
+            ✓ <span id="reciteCompletedText">Completed</span>
+          </span>
+        </div>
+          <!-- Verses Container -->
+        <div id="reciteVersesContainer" class="space-y-8"></div>
+
+        <!-- Interactive Recitation Counter -->
+        <div class="mt-8 pt-6 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-start">
+            <p id="reciteRecommendedLabel" class="text-xs sm:text-sm font-semibold text-stone-700"></p>
+            <p id="reciteCounterHint" class="text-[11px] text-stone-500 mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="incrementReciteCount()" id="reciteCountBtn" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldHover text-white font-bold text-sm shadow-sm transition-all active:scale-95 inline-flex items-center gap-2">
+              <span>📿</span>
+              <span id="reciteCountBtnText">0 / 1 Recited</span>
+            </button>
+            <button type="button" onclick="resetReciteCount()" id="reciteResetBtn" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-sm transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== 5. QURAN MADE SIMPLE SCREEN ==================== -->
+    <section id="quranSimpleScreen" class="hidden max-w-5xl mx-auto fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-emeraldDeep transition-colors px-2.5 py-1.5 rounded-lg hover:bg-white border border-transparent hover:border-stone-200">
+          <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span>Back to Home</span>
+        </button>
+        <div class="inline-flex items-center gap-2 bg-emeraldSoft border border-emeraldDeep/20 px-3 py-1.5 rounded-full text-xs font-semibold text-emeraldDeep">
+          <span>📚</span>
+          <span id="qmsCountBadge">0 / 114 Surahs</span>
+        </div>
+      </div>
+
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <h2 class="font-serifDisplay text-3xl sm:text-5xl font-bold text-stone-900 mb-2">Quran Made Simple</h2>
+        <p class="text-sm sm:text-base text-stone-600">Explore every Surah in the Noble Quran — revelation place, Juz, core story, theme, and a highlighted verse.</p>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="glass-card border border-stone-200 rounded-2xl p-3 sm:p-4 mb-6 shadow-soft flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <input id="qmsSearchInput" type="search" oninput="renderQuranSimple()" placeholder="Search Surah name, number, meaning, or theme..." class="w-full rounded-xl border border-stone-200 bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-emeraldDeep" />
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        </div>
+        <select id="qmsJuzFilter" onchange="renderQuranSimple()" class="rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm font-medium text-stone-700 focus:outline-none focus:border-emeraldDeep">
+          <option value="all">All Juz (1–30)</option>
+        </select>
+        <select id="qmsPlaceFilter" onchange="renderQuranSimple()" class="rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm font-medium text-stone-700 focus:outline-none focus:border-emeraldDeep">
+          <option value="all">Mecca &amp; Medina</option>
+          <option value="Mecca">Meccan</option>
+          <option value="Medina">Medinan</option>
+        </select>
+      </div>
+
+      <!-- Surah Summary Cards Grid -->
+      <div id="qmsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+      <div id="qmsEmpty" class="hidden text-center py-12 text-stone-500 text-sm">No Surahs match your search. Try a different name, number, or Juz.</div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200/80 bg-white/60 py-5 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-xs text-stone-500">
+      <p id="footerText"><strong>Noor & Ayah</strong> — Interactive Islamic MCQ &amp; Learning Prototype. All references cite the Noble Quran and authentic Hadith collections.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== FLAG / REPORT MODAL ==================== -->
+  <div id="reportModal" class="hidden fixed inset-0 z-50 bg-stone-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 fade-in">
+      <div class="flex items-start justify-between mb-3">
+        <div>
+          <h4 id="modalTitle" class="font-serifDisplay text-2xl font-bold text-stone-900">Report an Issue</h4>
+          <p id="modalSubtitle" class="text-xs text-stone-500 mt-0.5">Help us keep Noor & Ayah accurate and trustworthy.</p>
+        </div>
+        <button onclick="closeReportModal()" class="text-stone-400 hover:text-stone-700 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="space-y-3 mb-5">
+        <label id="modalReasonLabel" class="block text-xs font-semibold text-stone-700">Reason</label>
+        <select id="reportReason" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-emeraldDeep">
+          <option id="optCitation" value="citation">Source citation needs review</option>
+          <option id="optTypo" value="typo">Spelling or wording error</option>
+          <option id="optAnswer" value="answer">Possible incorrect answer</option>
+          <option id="optClarity" value="clarity">Explanation could be clearer</option>
+        </select>
+        <label id="modalNotesLabel" class="block text-xs font-semibold text-stone-700 pt-1">Additional notes (optional)</label>
+        <textarea id="reportNotes" rows="3" placeholder="Share any helpful details..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-emeraldDeep resize-none"></textarea>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="modalCancelBtn" onclick="closeReportModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100">Cancel</button>
+        <button id="modalSubmitBtn" onclick="submitReport()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emeraldDeep text-white hover:bg-emeraldHover">Submit Report</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== QURAN MADE SIMPLE PAGE LIGHTBOX ==================== -->
+  <div id="qmsPageModal" class="hidden fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
+    <div class="bg-ivoryBg rounded-2xl max-w-4xl w-full max-h-[94vh] flex flex-col shadow-2xl border border-goldWarm/40 overflow-hidden fade-in">
+      <!-- Modal Header -->
+      <div class="bg-white border-b border-stone-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h4 id="qmsModalTitle" class="font-serifDisplay text-xl sm:text-2xl font-bold text-emeraldDeep leading-tight">Surah Page</h4>
+          <p id="qmsModalSub" class="text-xs text-stone-500">Original Quran Made Simple Page</p>
+        </div>
+        <button type="button" onclick="closeQmsPageModal()" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center transition-colors" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <!-- Image Viewport -->
+      <div class="flex-1 overflow-auto p-3 sm:p-5 flex items-center justify-center bg-stone-100/70">
+        <img id="qmsModalImg" src="" alt="Quran Made Simple page" class="max-w-full max-h-[70vh] w-auto h-auto rounded-xl shadow-md border border-stone-200 bg-white" />
+      </div>
+      <!-- Modal Footer / Pagination -->
+      <div id="qmsModalFooter" class="bg-white border-t border-stone-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shrink-0">
+        <button type="button" id="qmsPrevPageBtn" onclick="stepQmsPage(-1)" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 disabled:opacity-40 disabled:cursor-not-allowed text-stone-700 font-semibold text-xs sm:text-sm transition-colors">← Prev</button>
+        <span id="qmsPageCounter" class="text-xs sm:text-sm font-semibold text-emeraldDeep">Page 1 of 1</span>
+        <button type="button" id="qmsNextPageBtn" onclick="stepQmsPage(1)" class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldHover disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-xs sm:text-sm transition-colors">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span id="toastIcon">✓</span>
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // English-only interface
+    const UI_TEXT = {
+      en: {
+        brandTitle: 'Noor & Ayah',
+        brandSubtitle: 'Read, Reflect & Grow',
+        streakLabel: 'day streak',
+        pointsLabel: 'pts',
+        heroBadge: 'Quran and Hadith references',
+        heroTitle: 'Illuminate Your Day with Quran, Reflection & Knowledge',
+        heroDesc: 'Choose a topic below to practice authentic MCQs. Every question comes with a concise teaching note and source reference so you always know the <em class="font-serifDisplay text-base text-emeraldDeep font-semibold">why</em>.',
+        modeStudyTitle: 'Study Mode',
+        modeStudySub: 'Instant explanations & sources',
+        modeExamTitle: 'Exam Mode',
+        modeExamSub: 'Timed quiz, review at the end',
+        questionsWord: 'Questions',
+        questionSingular: 'Question',
+        startQuiz: 'Start Quiz',
+        backCategories: 'Categories',
+        liveScore: 'Live Score',
+        reportIssue: 'Report an issue',
+        sourceLabel: 'Source',
+        nextQuestion: 'Next Question',
+        finishQuiz: 'Finish Quiz',
+        correctFeedback: 'MashaAllah — Correct! Learn More:',
+        incorrectFeedback: 'Good try! Here is the teaching note:',
+        correctBadge: '✓ Correct',
+        incorrectBadge: '✕ Incorrect',
+        yourAnswer: 'Your answer',
+        correctAnswer: 'Correct answer',
+        statCorrect: 'Correct',
+        statIncorrect: 'Incorrect',
+        statTime: 'Time',
+        shareBtn: 'Share Score Card',
+        retryBtn: 'Retry Quiz',
+        chooseAnother: 'Choose Another Category',
+        reviewHeading: 'Full Answer Review',
+        resExcellentTitle: 'MashaAllah, Excellent!',
+        resExcellentMsg: 'Outstanding grasp of the topic. May Allah increase you in beneficial knowledge and wisdom.',
+        resGoodTitle: 'Well Done, Keep Going!',
+        resGoodMsg: 'You have a strong foundation. Review the teaching notes below to lock in every detail.',
+        resKeepTryingTitle: 'A Great Step Forward!',
+        resKeepTryingMsg: 'Seeking knowledge is a lifelong journey. Read through the citations below and try again anytime.',
+        footerText: '<strong>Noor & Ayah</strong> — Quran Recitations & Islamic Learning. All references cite the Noble Quran and authentic Hadith collections.',
+        modalTitle: 'Report an Issue',
+        modalSubtitle: 'Help us keep Noor & Ayah accurate and trustworthy.',
+        modalReason: 'Reason',
+        optCitation: 'Source citation needs review',
+        optTypo: 'Spelling or wording error',
+        optAnswer: 'Possible incorrect answer',
+        optClarity: 'Explanation could be clearer',
+        modalNotes: 'Additional notes (optional)',
+        modalPlaceholder: 'Share any helpful details...',
+        modalCancel: 'Cancel',
+        modalSubmit: 'Submit Report',
+        toastReport: 'JazakAllah Khair! This report is noted in this demo only.',
+        toastCopied: 'Score card copied! Ready to share.',
+        toastCopyError: 'Could not copy automatically.',
+        difficulty: { 'All Levels': 'All Levels', 'Beginner': 'Beginner', 'Intermediate': 'Intermediate', 'Advanced': 'Advanced' },
+        letters: ['A', 'B', 'C', 'D'],
+        shareTitle: 'Noor & Ayah Score Card',
+        shareCategory: 'Category',
+        shareScore: 'Score',
+        shareTime: 'Time',
+        shareFooter: 'Read, Reflect & Grow — One Question at a Time!',
+        navDailyRecite: 'Morning Recite',
+        dailyBannerBadge: 'Quran and Hadith references',
+        dailyBannerTitle: 'Morning Recite — Ayatul Kursi & 3 Quls',
+        dailyBannerDesc: 'Read English meanings and track your daily recitation count.',
+        dailyBannerCta: 'Open Morning Recite',
+        dailyBack: 'Back to Home',
+        dailyDateLabel: "Today's Progress",
+        dailySectionTitle: 'Morning Recite',
+        dailySectionSubtitle: 'Ayatul Kursi & the Three Quls with Arabic, English, and Roman Urdu meaning summaries.',
+        recitedWord: 'Recited',
+        completedWord: 'Completed',
+        resetWord: 'Reset',
+        tapToCount: 'Tap each time you finish reciting to save today’s progress.',
+      },
+    };
+
+    // Daily recitation English meanings
+    const DAILY_RECITES = [
+  {
+    "id": "ayatul-kursi",
+    "title": {
+      "en": "Ayatul Kursi"
+    },
+    "meta": {
+      "en": "Surah Al-Baqarah 2:255"
+    },
+    "bismillah": "",
+    "targetCount": 1,
+    "recommendedText": {
+      "en": "Recommended: 1x (after each obligatory prayer & before sleep)"
+    },
+    "source": {
+      "en": "Quran.com (2:255) & Sahih al-Bukhari"
+    },
+    "verses": [
+      {
+        "ar": "ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+        "en": "Allah! There is no god worthy of worship except Him, the Ever-Living, All-Sustaining. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and whatever is on the earth. Who could possibly intercede with Him without His permission? He fully knows what is ahead of them and what is behind them, but no one can grasp any of His knowledge—except what He wills to reveal. His Seat encompasses the heavens and the earth, and the preservation of both does not tire Him. For He is the Most High, the Greatest."
+      }
+    ]
+  },
+  {
+    "id": "ikhlas",
+    "title": {
+      "en": "Surah Al-Ikhlas"
+    },
+    "meta": {
+      "en": "Surah 112 (4 verses)"
+    },
+    "bismillah": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+    "targetCount": 3,
+    "recommendedText": {
+      "en": "Recommended: 3x (morning & evening)"
+    },
+    "source": {
+      "en": "Quran.com (112:1–4)"
+    },
+    "verses": [
+      {
+        "ar": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+        "en": "Say, \"He is Allah—One and Indivisible;"
+      },
+      {
+        "ar": "ٱللَّهُ ٱلصَّمَدُ",
+        "en": "Allah—the Sustainer needed by all."
+      },
+      {
+        "ar": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+        "en": "He has never had offspring, nor was He born."
+      },
+      {
+        "ar": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+        "en": "And there is none comparable to Him.\""
+      }
+    ]
+  },
+  {
+    "id": "falaq",
+    "title": {
+      "en": "Surah Al-Falaq"
+    },
+    "meta": {
+      "en": "Surah 113 (5 verses)"
+    },
+    "bismillah": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+    "targetCount": 3,
+    "recommendedText": {
+      "en": "Recommended: 3x (morning & evening)"
+    },
+    "source": {
+      "en": "Quran.com (113:1–5)"
+    },
+    "verses": [
+      {
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+        "en": "Say, \"I seek refuge in the Lord of the daybreak,"
+      },
+      {
+        "ar": "مِن شَرِّ مَا خَلَقَ",
+        "en": "from the evil of whatever He has created,"
+      },
+      {
+        "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+        "en": "and from the evil of the night when it grows dark,"
+      },
+      {
+        "ar": "وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ",
+        "en": "and from the evil of those witches casting spells by blowing onto knots,"
+      },
+      {
+        "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "en": "and from the evil of an envier when they envy.\""
+      }
+    ]
+  },
+  {
+    "id": "nas",
+    "title": {
+      "en": "Surah An-Nas"
+    },
+    "meta": {
+      "en": "Surah 114 (6 verses)"
+    },
+    "bismillah": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+    "targetCount": 3,
+    "recommendedText": {
+      "en": "Recommended: 3x (morning & evening)"
+    },
+    "source": {
+      "en": "Quran.com (114:1–6)"
+    },
+    "verses": [
+      {
+        "ar": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+        "en": "Say, \"I seek refuge in the Lord of humankind,"
+      },
+      {
+        "ar": "مَلِكِ ٱلنَّاسِ",
+        "en": "the Master of humankind,"
+      },
+      {
+        "ar": "إِلَـٰهِ ٱلنَّاسِ",
+        "en": "the God of humankind,"
+      },
+      {
+        "ar": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+        "en": "from the evil of the lurking whisperer—"
+      },
+      {
+        "ar": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+        "en": "who whispers into the hearts of humankind—"
+      },
+      {
+        "ar": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+        "en": "from among jinn and humankind.\""
+      }
+    ]
+  }
+];
+
+    // Night readings: three Quls plus Al-Baqarah 2:285-286.
+    // English meanings of the last two verses are original paraphrases, not recitation text.
+    const NIGHT_RECITES = [
+      ...DAILY_RECITES.filter(r => ['ikhlas','falaq','nas'].includes(r.id)).map(r => ({...r, id: 'night-'+r.id, recommendedText: {en:'Night reading: three repetitions (personal tracker)'}, source: r.source})),
+      {
+        id:'night-baqarah', title:{en:'Aamanar Rasoolu'}, meta:{en:'Surah Al-Baqarah 2:285–286'}, targetCount:1,
+        recommendedText:{en:'Night reading: once (personal tracker)'},
+        source:{en:'Quran 2:285–286; Sahih al-Bukhari 5009'},
+        verses:[
+          {ar:"ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍۢ مِّن رُّسُلِهِۦ ۚ وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ", en:'2:285 — The Messenger and the believers affirm faith in what Allah has revealed. They believe in Allah, His angels, His scriptures and His messengers, without rejecting any messenger. They declare that they listen and obey, ask their Lord for forgiveness, and know that they will return to Him.'},
+          {ar:"لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَـٰفِرِينَ", en:'2:286 — Allah does not place on anyone a burden beyond their ability. Each person receives the good they earn and bears responsibility for the wrong they do. The believers ask their Lord not to hold their mistakes or forgetfulness against them, not to burden them as earlier peoples were burdened, and not to impose what they cannot bear. They ask for pardon, forgiveness, mercy and help.'}
+        ]
+      }
+    ];
+    NIGHT_RECITES.push({
+  "id": "night-mulk",
+  "title": {
+    "en": "Surah Al-Mulk"
+  },
+  "meta": {
+    "en": "Surah 67 · 30 verses"
+  },
+  "targetCount": 1,
+  "recommendedText": {
+    "en": "Read all 30 verses, then mark completed."
+  },
+  "source": {
+    "en": "Arabic: Tanzil text; English: original meaning summaries; Quran 67"
+  },
+  "verses": [
+    {
+      "ar": "تَبَٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ",
+      "en": "67:1 — All sovereignty belongs to Allah, who has power over everything."
+    },
+    {
+      "ar": "ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ",
+      "en": "67:2 — He created life and death as a test of deeds; He is mighty and forgiving."
+    },
+    {
+      "ar": "ٱلَّذِى خَلَقَ سَبْعَ سَمَٰوَٰتٍ طِبَاقًا مَّا تَرَىٰ فِى خَلْقِ ٱلرَّحْمَٰنِ مِن تَفَٰوُتٍ فَٱرْجِعِ ٱلْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ",
+      "en": "67:3 — He made seven layered heavens without flaw; look and consider their perfection."
+    },
+    {
+      "ar": "ثُمَّ ٱرْجِعِ ٱلْبَصَرَ كَرَّتَيْنِ يَنقَلِبْ إِلَيْكَ ٱلْبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ",
+      "en": "67:4 — Look repeatedly, and your gaze will return tired, unable to find a defect."
+    },
+    {
+      "ar": "وَلَقَدْ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنْيَا بِمَصَٰبِيحَ وَجَعَلْنَٰهَا رُجُومًا لِّلشَّيَٰطِينِ وَأَعْتَدْنَا لَهُمْ عَذَابَ ٱلسَّعِيرِ",
+      "en": "67:5 — The nearest heaven is adorned with lights; a fiery punishment is prepared for devils."
+    },
+    {
+      "ar": "وَلِلَّذِينَ كَفَرُوا۟ بِرَبِّهِمْ عَذَابُ جَهَنَّمَ وَبِئْسَ ٱلْمَصِيرُ",
+      "en": "67:6 — Those who reject their Lord face the punishment of Hell, a terrible destination."
+    },
+    {
+      "ar": "إِذَآ أُلْقُوا۟ فِيهَا سَمِعُوا۟ لَهَا شَهِيقًا وَهِىَ تَفُورُ",
+      "en": "67:7 — When cast into it, they hear its roaring as it boils."
+    },
+    {
+      "ar": "تَكَادُ تَمَيَّزُ مِنَ ٱلْغَيْظِ كُلَّمَآ أُلْقِىَ فِيهَا فَوْجٌ سَأَلَهُمْ خَزَنَتُهَآ أَلَمْ يَأْتِكُمْ نَذِيرٌ",
+      "en": "67:8 — It nearly bursts with fury; its guardians ask each arriving group whether a warner came."
+    },
+    {
+      "ar": "قَالُوا۟ بَلَىٰ قَدْ جَآءَنَا نَذِيرٌ فَكَذَّبْنَا وَقُلْنَا مَا نَزَّلَ ٱللَّهُ مِن شَىْءٍ إِنْ أَنتُمْ إِلَّا فِى ضَلَٰلٍ كَبِيرٍ",
+      "en": "67:9 — They admit a warner came, but they rejected the message and accused the warners of error."
+    },
+    {
+      "ar": "وَقَالُوا۟ لَوْ كُنَّا نَسْمَعُ أَوْ نَعْقِلُ مَا كُنَّا فِىٓ أَصْحَٰبِ ٱلسَّعِيرِ",
+      "en": "67:10 — They regret not listening or using reason, which could have kept them from the Fire."
+    },
+    {
+      "ar": "فَٱعْتَرَفُوا۟ بِذَنۢبِهِمْ فَسُحْقًا لِّأَصْحَٰبِ ٱلسَّعِيرِ",
+      "en": "67:11 — They acknowledge their wrongdoing, and are cast far from mercy."
+    },
+    {
+      "ar": "إِنَّ ٱلَّذِينَ يَخْشَوْنَ رَبَّهُم بِٱلْغَيْبِ لَهُم مَّغْفِرَةٌ وَأَجْرٌ كَبِيرٌ",
+      "en": "67:12 — Those who revere their Lord without seeing Him are promised forgiveness and a great reward."
+    },
+    {
+      "ar": "وَأَسِرُّوا۟ قَوْلَكُمْ أَوِ ٱجْهَرُوا۟ بِهِۦٓ إِنَّهُۥ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ",
+      "en": "67:13 — Whether words are hidden or spoken aloud, Allah knows what hearts contain."
+    },
+    {
+      "ar": "أَلَا يَعْلَمُ مَنْ خَلَقَ وَهُوَ ٱللَّطِيفُ ٱلْخَبِيرُ",
+      "en": "67:14 — How could the Creator not know His creation? He is subtle and fully aware."
+    },
+    {
+      "ar": "هُوَ ٱلَّذِى جَعَلَ لَكُمُ ٱلْأَرْضَ ذَلُولًا فَٱمْشُوا۟ فِى مَنَاكِبِهَا وَكُلُوا۟ مِن رِّزْقِهِۦ وَإِلَيْهِ ٱلنُّشُورُ",
+      "en": "67:15 — Allah made the earth manageable; travel it, enjoy His provision, and remember the return to Him."
+    },
+    {
+      "ar": "ءَأَمِنتُم مَّن فِى ٱلسَّمَآءِ أَن يَخْسِفَ بِكُمُ ٱلْأَرْضَ فَإِذَا هِىَ تَمُورُ",
+      "en": "67:16 — Do you feel safe from the One above causing the ground to shake beneath you?"
+    },
+    {
+      "ar": "أَمْ أَمِنتُم مَّن فِى ٱلسَّمَآءِ أَن يُرْسِلَ عَلَيْكُمْ حَاصِبًا فَسَتَعْلَمُونَ كَيْفَ نَذِيرِ",
+      "en": "67:17 — Or from a storm sent against you? Then the warning would become clear."
+    },
+    {
+      "ar": "وَلَقَدْ كَذَّبَ ٱلَّذِينَ مِن قَبْلِهِمْ فَكَيْفَ كَانَ نَكِيرِ",
+      "en": "67:18 — Earlier people also denied the truth; consider the consequence of their denial."
+    },
+    {
+      "ar": "أَوَلَمْ يَرَوْا۟ إِلَى ٱلطَّيْرِ فَوْقَهُمْ صَٰٓفَّٰتٍ وَيَقْبِضْنَ مَا يُمْسِكُهُنَّ إِلَّا ٱلرَّحْمَٰنُ إِنَّهُۥ بِكُلِّ شَىْءٍۭ بَصِيرٌ",
+      "en": "67:19 — Observe birds spreading and folding their wings; the Most Merciful sustains them and sees all."
+    },
+    {
+      "ar": "أَمَّنْ هَٰذَا ٱلَّذِى هُوَ جُندٌ لَّكُمْ يَنصُرُكُم مِّن دُونِ ٱلرَّحْمَٰنِ إِنِ ٱلْكَٰفِرُونَ إِلَّا فِى غُرُورٍ",
+      "en": "67:20 — Who could defend you as an army if the Most Merciful withheld His help? False confidence deceives."
+    },
+    {
+      "ar": "أَمَّنْ هَٰذَا ٱلَّذِى يَرْزُقُكُمْ إِنْ أَمْسَكَ رِزْقَهُۥ بَل لَّجُّوا۟ فِى عُتُوٍّ وَنُفُورٍ",
+      "en": "67:21 — Who could provide for you if Allah withheld provision? Yet some persist in stubborn rejection."
+    },
+    {
+      "ar": "أَفَمَن يَمْشِى مُكِبًّا عَلَىٰ وَجْهِهِۦٓ أَهْدَىٰٓ أَمَّن يَمْشِى سَوِيًّا عَلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+      "en": "67:22 — Who is better guided: one stumbling face-down, or one walking upright on a straight path?"
+    },
+    {
+      "ar": "قُلْ هُوَ ٱلَّذِىٓ أَنشَأَكُمْ وَجَعَلَ لَكُمُ ٱلسَّمْعَ وَٱلْأَبْصَٰرَ وَٱلْأَفْـِٔدَةَ قَلِيلًا مَّا تَشْكُرُونَ",
+      "en": "67:23 — Allah brought you into being and gave you hearing, sight and hearts; how little gratitude is shown."
+    },
+    {
+      "ar": "قُلْ هُوَ ٱلَّذِى ذَرَأَكُمْ فِى ٱلْأَرْضِ وَإِلَيْهِ تُحْشَرُونَ",
+      "en": "67:24 — Allah spread you across the earth, and to Him you will be gathered."
+    },
+    {
+      "ar": "وَيَقُولُونَ مَتَىٰ هَٰذَا ٱلْوَعْدُ إِن كُنتُمْ صَٰدِقِينَ",
+      "en": "67:25 — Some demand to know when the promised judgment will arrive."
+    },
+    {
+      "ar": "قُلْ إِنَّمَا ٱلْعِلْمُ عِندَ ٱللَّهِ وَإِنَّمَآ أَنَا۠ نَذِيرٌ مُّبِينٌ",
+      "en": "67:26 — Say that its timing is known to Allah alone; the messenger's duty is to warn clearly."
+    },
+    {
+      "ar": "فَلَمَّا رَأَوْهُ زُلْفَةً سِيٓـَٔتْ وُجُوهُ ٱلَّذِينَ كَفَرُوا۟ وَقِيلَ هَٰذَا ٱلَّذِى كُنتُم بِهِۦ تَدَّعُونَ",
+      "en": "67:27 — When the promised event draws near, the faces of deniers will show distress."
+    },
+    {
+      "ar": "قُلْ أَرَءَيْتُمْ إِنْ أَهْلَكَنِىَ ٱللَّهُ وَمَن مَّعِىَ أَوْ رَحِمَنَا فَمَن يُجِيرُ ٱلْكَٰفِرِينَ مِنْ عَذَابٍ أَلِيمٍ",
+      "en": "67:28 — Say: whether Allah ends our lives or shows mercy, who can protect deniers from painful punishment?"
+    },
+    {
+      "ar": "قُلْ هُوَ ٱلرَّحْمَٰنُ ءَامَنَّا بِهِۦ وَعَلَيْهِ تَوَكَّلْنَا فَسَتَعْلَمُونَ مَنْ هُوَ فِى ضَلَٰلٍ مُّبِينٍ",
+      "en": "67:29 — Say: He is the Most Merciful; in Him we believe and on Him we rely. The truth will become clear."
+    },
+    {
+      "ar": "قُلْ أَرَءَيْتُمْ إِنْ أَصْبَحَ مَآؤُكُمْ غَوْرًا فَمَن يَأْتِيكُم بِمَآءٍ مَّعِينٍۭ",
+      "en": "67:30 — Say: if your water sank deep into the earth, who could bring you flowing water?"
+    }
+  ]
+});
+
+
+    // Recommended Surahs collection (starting with Surah Yasin)
+    const RECOMMENDED_RECITES = [
+      {
+        id: 'rec-yasin',
+        title: { en: 'Surah Yasin' },
+        meta: { en: 'Surah 36 · 83 verses' },
+        bismillah: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ',
+        targetCount: 1,
+        recommendedText: { en: 'Recommended reading: Surah Yasin (personal tracker)' },
+        source: { en: 'Quran.com (36) — Full Surah linked below' },
+        fullSurahUrl: 'https://quran.com/36',
+        fullSurahLabel: '📖 Read complete Surah Yasin (Arabic + English) ↗',
+        verses: []
+      }
+    ];
+
+    // Categories
+    const CATEGORIES = [
+      {
+        id: 'all',
+        icon: '✨',
+        difficulty: 'All Levels',
+        name: { en: 'All Categories' },
+        subtitle: { en: 'Mixed Challenge' },
+        description: {
+          en: 'A balanced mix of questions spanning belief, Quran, Seerah, Fiqh, and Hadith.',
+
+
+        },
+      },
+      {
+        id: 'aqeedah',
+        icon: '🕌',
+        difficulty: 'Beginner',
+        name: { en: 'Foundations & Aqeedah' },
+        subtitle: { en: 'Core Belief' },
+        description: {
+          en: 'Pillars of Islam, Articles of Faith, Tawheed, and essential Islamic beliefs.',
+
+
+        },
+      },
+      {
+        id: 'quran',
+        icon: '📖',
+        difficulty: 'Intermediate',
+        name: { en: 'Quranic Studies' },
+        subtitle: { en: 'Revelation & Surahs' },
+        description: {
+          en: 'Facts about Surahs, revelation history, and key meanings from the Noble Quran.',
+
+
+        },
+      },
+      {
+        id: 'seerah',
+        icon: '🌙',
+        difficulty: 'Beginner',
+        name: { en: 'Seerah & Prophets' },
+        subtitle: { en: 'Prophetic Legacy' },
+        description: {
+          en: 'Life of Prophet Muhammad (ﷺ) and stories of the noble Prophets before him.',
+
+
+        },
+      },
+      {
+        id: 'fiqh',
+        icon: '🤲',
+        difficulty: 'Intermediate',
+        name: { en: 'Fiqh' },
+        subtitle: { en: 'Daily Practice' },
+        description: {
+          en: 'Practical rulings on Wudu, Salah, Zakat, fasting, Hajj, and everyday worship.',
+
+
+        },
+      },
+      {
+        id: 'hadith',
+        icon: '📜',
+        difficulty: 'Advanced',
+        name: { en: 'Hadith & Islamic History' },
+        subtitle: { en: 'Tradition & Heritage' },
+        description: {
+          en: 'Authentic narrations, the Rightly Guided Caliphs, and pivotal historical events.',
+
+
+        },
+      },
+    ];
+
+    // Quiz questions in English
+    const QUESTIONS = [
+      // --- Foundations & Aqeedah ---
+      {
+        id: 'aq1', category: 'aqeedah', difficulty: 'Beginner', correctIndex: 1,
+        question: {
+          en: 'According to the famous Hadith of Gabriel (Jibreel), how many Pillars of Islam are there?',
+
+
+        },
+        options: {
+          en: ['Four', 'Five', 'Six', 'Seven'],
+
+
+        },
+        explanation: {
+          en: 'Islam is built upon five pillars: the testimony of faith (Shahadah), establishing prayer (Salah), giving Zakat, fasting Ramadan, and performing Hajj for those who are able.',
+
+
+        },
+        source: {
+          en: 'Sahih al-Bukhari 8; Sahih Muslim 16',
+
+
+        },
+      },
+      {
+        id: 'aq2', category: 'aqeedah', difficulty: 'Beginner', correctIndex: 2,
+        question: {
+          en: 'Which of the following is NOT one of the Six Articles of Faith (Arkan al-Iman)?',
+
+
+        },
+        options: {
+          en: ['Belief in Angels', 'Belief in Divine Decree (Qadar)', 'Belief in Giving Zakat', 'Belief in the Last Day'],
+
+
+        },
+        explanation: {
+          en: 'Giving Zakat is one of the five Pillars of Islam (acts of worship), whereas the Six Articles of Faith cover belief in Allah, His angels, His books, His messengers, the Last Day, and Divine Decree (Qadar).',
+
+
+        },
+        source: {
+          en: 'Sahih Muslim 8',
+
+
+        },
+      },
+      {
+        id: 'aq3', category: 'aqeedah', difficulty: 'Intermediate', correctIndex: 0,
+        question: {
+          en: 'What does the term "Tawheed" specifically mean in Islamic theology?',
+
+
+        },
+        options: {
+          en: ['The oneness and uniqueness of Allah', 'Seeking forgiveness daily', 'The migration to Madinah', 'Following the Sunnah in dress'],
+
+
+        },
+        explanation: {
+          en: 'Tawheed is the foundational concept of Islam affirming that Allah is One, without partner, in His Lordship, His right to be worshipped, and His Names and Attributes.',
+
+
+        },
+        source: {
+          en: 'Surah Al-Ikhlas 112:1–4',
+
+
+        },
+      },
+      {
+        id: 'aq4', category: 'aqeedah', difficulty: 'Intermediate', correctIndex: 2,
+        question: {
+          en: 'Which angel is entrusted with delivering divine revelation (Wahy) to the Prophets?',
+
+
+        },
+        options: {
+          en: ['Angel Mikaeel', 'Angel Israfeel', 'Angel Jibreel (Gabriel)', 'Angel Malik'],
+
+
+        },
+        explanation: {
+          en: 'Angel Jibreel (peace be upon him) is the noble messenger among the angels who conveyed Allah’s revelations—including the Quran—to Prophet Muhammad (ﷺ).',
+
+
+        },
+        source: {
+          en: 'Surah Al-Baqarah 2:97',
+
+
+        },
+      },
+
+      // --- Quranic Studies ---
+      {
+        id: 'qr1', category: 'quran', difficulty: 'Beginner', correctIndex: 1,
+        question: {
+          en: 'Which Surah is known as "The Opening" and is recited in every unit (rak‘ah) of Salah?',
+
+
+        },
+        options: {
+          en: ['Surah Al-Baqarah', 'Surah Al-Fatihah', 'Surah Al-Ikhlas', 'Surah Yaseen'],
+
+
+        },
+        explanation: {
+          en: 'Surah Al-Fatihah opens the Quran and summarizes its core message of praise, guidance, and worship. The Prophet (ﷺ) taught that there is no prayer without reciting it.',
+
+
+        },
+        source: {
+          en: 'Sahih al-Bukhari 756',
+
+
+        },
+      },
+      {
+        id: 'qr2', category: 'quran', difficulty: 'Beginner', correctIndex: 2,
+        question: {
+          en: 'Which Surah of the Quran is the longest, containing 286 verses?',
+
+
+        },
+        options: {
+          en: ['Surah Aal-Imran', 'Surah An-Nisa', 'Surah Al-Baqarah', 'Surah Al-A‘raf'],
+
+
+        },
+        explanation: {
+          en: 'Surah Al-Baqarah (The Cow) is a Madani Surah and the longest chapter in the Quran. It contains guidance on faith, law, ethics, and Ayat al-Kursi (verse 255).',
+
+
+        },
+        source: {
+          en: 'Surah Al-Baqarah 2:1–286',
+
+
+        },
+      },
+      {
+        id: 'qr3', category: 'quran', difficulty: 'Intermediate', correctIndex: 0,
+        question: {
+          en: 'In which blessed night did Allah reveal the Quran?',
+
+
+        },
+        options: {
+          en: ['Laylat al-Qadr (Night of Decree)', 'Laylat al-Isra', 'The 10th of Muharram', 'The Day of Arafah'],
+
+
+        },
+        explanation: {
+          en: 'Allah states that He sent down the Quran in the Night of Decree (Laylat al-Qadr) during the month of Ramadan, a night declared better than a thousand months.',
+
+
+        },
+        source: {
+          en: 'Surah Al-Qadr 97:1–3',
+
+
+        },
+      },
+      {
+        id: 'qr4', category: 'quran', difficulty: 'Advanced', correctIndex: 1,
+        question: {
+          en: 'Which Surah of the Quran uniquely does NOT begin with "Bismillahir-Rahmanir-Rahim"?',
+
+
+        },
+        options: {
+          en: ['Surah Al-Anfal', 'Surah At-Tawbah', 'Surah Yunus', 'Surah Al-Kahf'],
+
+
+        },
+        explanation: {
+          en: 'Surah At-Tawbah (Chapter 9) is the only Surah that does not open with the Basmalah. Scholars note it addresses stern warnings and the annulment of treaties.',
+
+
+        },
+        source: {
+          en: 'Surah At-Tawbah 9:1',
+
+
+        },
+      },
+
+      // --- Seerah & Prophets ---
+      {
+        id: 'sr1', category: 'seerah', difficulty: 'Beginner', correctIndex: 1,
+        question: {
+          en: 'In which cave did Prophet Muhammad (ﷺ) receive his very first revelation?',
+
+
+        },
+        options: {
+          en: ['Cave of Thawr', 'Cave of Hira', 'Cave of Uhud', 'Cave of Ashab al-Kahf'],
+
+
+        },
+        explanation: {
+          en: 'While meditating in the Cave of Hira on Jabal al-Noor near Makkah, the Prophet (ﷺ) was visited by Angel Jibreel with the opening verses of Surah Al-Alaq: "Read!"',
+
+
+        },
+        source: {
+          en: 'Sahih al-Bukhari 3; Surah Al-Alaq 96:1–5',
+
+
+        },
+      },
+      {
+        id: 'sr2', category: 'seerah', difficulty: 'Beginner', correctIndex: 2,
+        question: {
+          en: 'What is the historic migration of Prophet Muhammad (ﷺ) from Makkah to Madinah called?',
+
+
+        },
+        options: {
+          en: ['Isra wal Mi‘raj', 'Fath Makkah', 'The Hijrah', 'Ghazwah Badr'],
+
+
+        },
+        explanation: {
+          en: 'The Hijrah took place in 622 CE and marked the founding of the first Muslim community in Madinah. It also became the starting point of the Islamic lunar calendar.',
+
+
+        },
+        source: {
+          en: 'Sahih al-Bukhari 3906',
+
+
+        },
+      },
+      {
+        id: 'sr3', category: 'seerah', difficulty: 'Intermediate', correctIndex: 2,
+        question: {
+          en: 'Which Prophet (peace be upon him) built the Ka‘bah together with his son Isma‘il?',
+
+
+        },
+        options: {
+          en: ['Prophet Musa', 'Prophet Nuh', 'Prophet Ibrahim', 'Prophet Dawud'],
+
+
+        },
+        explanation: {
+          en: 'Prophet Ibrahim and his son Isma‘il (peace be upon them) raised the foundations of the Ka‘bah in Makkah and prayed for Allah to accept their service and bless the city.',
+
+
+        },
+        source: {
+          en: 'Surah Al-Baqarah 2:127',
+
+
+        },
+      },
+      {
+        id: 'sr4', category: 'seerah', difficulty: 'Intermediate', correctIndex: 1,
+        question: {
+          en: 'Who was the first person to embrace Islam after the Prophet (ﷺ) received revelation?',
+
+
+        },
+        options: {
+          en: ['Abu Bakr as-Siddiq (RA)', 'Khadijah bint Khuwaylid (RA)', 'Ali ibn Abi Talib (RA)', 'Umar ibn al-Khattab (RA)'],
+
+
+        },
+        explanation: {
+          en: 'Khadijah (may Allah be pleased with her) immediately comforted, believed in, and supported the Prophet (ﷺ) from the very first moment of revelation.',
+
+
+        },
+        source: {
+          en: 'Sahih al-Bukhari 3; 3816',
+
+
+        },
+      },
+
+      // --- Fiqh ---
+      {
+        id: 'fq1', category: 'fiqh', difficulty: 'Beginner', correctIndex: 2,
+        question: {
+          en: 'How many obligatory (Fard) daily prayers are prescribed upon Muslims?',
+
+
+        },
+        options: {
+          en: ['Three', 'Four', 'Five', 'Six'],
+
+
+        },
+        explanation: {
+          en: 'Fajr, Dhuhr, Asr, Maghrib, and Isha were prescribed during the miraculous night journey of Isra wal Mi‘raj. They serve as daily anchors connecting the believer to Allah.',
+
+
+        },
+        source: {
+          en: 'Sahih al-Bukhari 349',
+
+
+        },
+      },
+      {
+        id: 'fq2', category: 'fiqh', difficulty: 'Beginner', correctIndex: 1,
+        question: {
+          en: 'What is the standard annual percentage of Zakat paid on eligible savings held for one lunar year?',
+
+
+        },
+        options: {
+          en: ['1.5%', '2.5%', '5%', '10%'],
+
+
+        },
+        explanation: {
+          en: 'Zakat purifies one’s wealth and supports those in need. When wealth remains above the Nisab threshold for a full lunar year, 2.5% (one-fortieth) is given as Zakat.',
+
+
+        },
+        source: {
+          en: 'Surah At-Tawbah 9:60; Sahih al-Bukhari 1454',
+
+
+        },
+      },
+      {
+        id: 'fq3', category: 'fiqh', difficulty: 'Intermediate', correctIndex: 3,
+        question: {
+          en: 'Which of the following is NOT one of the four obligatory acts (Fara’id) of Wudu mentioned in Surah Al-Ma’idah?',
+
+
+        },
+        options: {
+          en: ['Washing the face', 'Washing the arms up to the elbows', 'Wiping the head', 'Rinsing the mouth three times'],
+
+
+        },
+        explanation: {
+          en: 'Rinsing the mouth (Madmadah) is an emphasized Sunnah of Wudu. The Quran specifically commands washing the face, arms to the elbows, wiping the head, and washing the feet to the ankles.',
+
+
+        },
+        source: {
+          en: 'Surah Al-Ma’idah 5:6',
+
+
+        },
+      },
+      {
+        id: 'fq4', category: 'fiqh', difficulty: 'Intermediate', correctIndex: 1,
+        question: {
+          en: 'In which Islamic lunar month do Muslims observe the obligatory fast (Sawm)?',
+
+
+        },
+        options: {
+          en: ['Sha‘ban', 'Ramadan', 'Shawwal', 'Dhul Hijjah'],
+
+
+        },
+        explanation: {
+          en: 'Fasting throughout the month of Ramadan is one of the Five Pillars of Islam, ordained so that believers may attain Taqwa (God-consciousness).',
+
+
+        },
+        source: {
+          en: 'Surah Al-Baqarah 2:183–185',
+
+
+        },
+      },
+
+      // --- Hadith & Islamic History ---
+      {
+        id: 'hd1', category: 'hadith', difficulty: 'Beginner', correctIndex: 0,
+        question: {
+          en: 'Which famous Hadith opens Sahih al-Bukhari?',
+
+
+        },
+        options: {
+          en: ['"Actions are but by intentions..."', '"Cleanliness is half of faith."', '"Speak good or remain silent."', '"The best of you are those who learn the Quran."'],
+
+
+        },
+        explanation: {
+          en: 'Imam al-Bukhari placed the narration "Innama al-a‘malu bin-niyyat" (Actions are judged by intentions) first in his collection to remind every seeker of knowledge to purify their intention.',
+
+
+        },
+        source: {
+          en: 'Sahih al-Bukhari 1',
+
+
+        },
+      },
+      {
+        id: 'hd2', category: 'hadith', difficulty: 'Intermediate', correctIndex: 1,
+        question: {
+          en: 'Who was the first Caliph (Khalifah) of Islam after the passing of Prophet Muhammad (ﷺ)?',
+
+
+        },
+        options: {
+          en: ['Umar ibn al-Khattab (RA)', 'Abu Bakr as-Siddiq (RA)', 'Uthman ibn Affan (RA)', 'Ali ibn Abi Talib (RA)'],
+
+
+        },
+        explanation: {
+          en: 'Abu Bakr as-Siddiq (may Allah be pleased with him), the Prophet’s closest companion, was chosen as the first Caliph in 632 CE and initiated the first compilation of the Quran into a single book.',
+
+
+        },
+        source: {
+          en: 'Sahih al-Bukhari 3668; 4986',
+
+
+        },
+      },
+      {
+        id: 'hd3', category: 'hadith', difficulty: 'Advanced', correctIndex: 1,
+        question: {
+          en: 'Which companion narrated the Hadith: "Purity (cleanliness) is half of faith"?',
+
+
+        },
+        options: {
+          en: ['Abu Hurayrah (RA)', 'Abu Malik al-Ash‘ari (RA)', 'Anas ibn Malik (RA)', 'Abdullah ibn Umar (RA)'],
+
+
+        },
+        explanation: {
+          en: 'Narrated by Abu Malik al-Ash‘ari (may Allah be pleased with him), this Hadith highlights both physical purity and inner sincerity, alongside the rewards of Alhamdulillah and SubhanAllah.',
+
+
+        },
+        source: {
+          en: 'Sahih Muslim 223',
+
+
+        },
+      },
+      {
+        id: 'hd4', category: 'hadith', difficulty: 'Advanced', correctIndex: 2,
+        question: {
+          en: 'Which Rightly Guided Caliph standardized the written copies of the Quran distributed across the Muslim lands?',
+
+
+        },
+        options: {
+          en: ['Abu Bakr as-Siddiq (RA)', 'Umar ibn al-Khattab (RA)', 'Uthman ibn Affan (RA)', 'Ali ibn Abi Talib (RA)'],
+
+
+        },
+        explanation: {
+          en: 'During his caliphate, Uthman ibn Affan (RA) commissioned Zayd ibn Thabit and a committee of companions to prepare unified copies of the Quran in the Qurayshi dialect to preserve consistency.',
+
+
+        },
+        source: {
+          en: 'Sahih al-Bukhari 4987',
+
+
+        },
+      },
+    ];
+
+
+    // Urdu translations for Quiz questions, options & explanations
+    const URDU_QUIZ = {
+      aq1: {
+        q: 'مشہور حدیثِ جبریل کے مطابق اسلام کے کتنے ستون (ارکان) ہیں؟',
+        opts: ['چار', 'پانچ', 'چھ', 'سات'],
+        exp: 'اسلام کی بنیاد پانچ ستونوں پر ہے: کلمۂ شہادت، نماز قائم کرنا، زکوٰۃ ادا کرنا، رمضان کے روزے رکھنا، اور استطاعت رکھنے والوں کا حج کرنا۔'
+      },
+      aq2: {
+        q: 'درج ذیل میں سے کون سا ایمان کے چھ ارکان (ارکانِ ایمان) میں شامل نہیں ہے؟',
+        opts: ['فرشتوں پر ایمان', 'تقدیر (قدر) پر ایمان', 'زکوٰۃ ادا کرنے پر ایمان', 'آخرت کے دن پر ایمان'],
+        exp: 'زکوٰۃ ادا کرنا اسلام کے پانچ ستونوں (اعمال) میں سے ہے، جبکہ چھ ارکانِ ایمان میں اللہ، فرشتوں، کتابوں، رسولوں، آخرت کے دن اور تقدیر پر ایمان شامل ہے۔'
+      },
+      aq3: {
+        q: 'اسلامی عقیدے میں لفظ "توحید" کا خاص مطلب کیا ہے؟',
+        opts: ['اللہ کا ایک اور یکتا ہونا', 'روزانہ استغفار کرنا', 'مدینہ کی طرف ہجرت', 'لباس میں سنت کی پیروی'],
+        exp: 'توحید اسلام کا بنیادی عقیدہ ہے جس کا مطلب یہ ہے کہ اللہ اپنی ربوبیت، عبادت کے حق اور اسماء و صفات میں ایک اور بے شریک ہے۔'
+      },
+      aq4: {
+        q: 'انبیاء علیہم السلام تک وحی پہنچانے کی ذمہ داری کس فرشتے کے سپرد ہے؟',
+        opts: ['حضرت میکائیلؑ', 'حضرت اسرافیلؑ', 'حضرت جبریلؑ', 'حضرت مالکؑ'],
+        exp: 'حضرت جبریل علیہ السلام وہ معزز فرشتے ہیں جنہوں نے قرآن سمیت اللہ کی وحی نبی اکرم ﷺ تک پہنچائی۔'
+      },
+      qr1: {
+        q: 'قرآن کی کون سی سورہ "کھولنے والی" (الفاتحہ) کہلاتی ہے اور ہر رکعت میں پڑھی جاتی ہے؟',
+        opts: ['سورہ البقرہ', 'سورہ الفاتحہ', 'سورہ الاخلاص', 'سورہ یٰس'],
+        exp: 'سورہ الفاتحہ سے قرآن کا آغاز ہوتا ہے اور اس میں حمد، ہدایت اور عبادت کا خلاصہ ہے۔ نبی ﷺ نے فرمایا کہ اس کے بغیر نماز مکمل نہیں ہوتی۔'
+      },
+      qr2: {
+        q: 'قرآن مجید کی سب سے لمبی سورہ کون سی ہے جس میں 286 آیات ہیں؟',
+        opts: ['سورہ آلِ عمران', 'سورہ النساء', 'سورہ البقرہ', 'سورہ الاعراف'],
+        exp: 'سورہ البقرہ ایک مدنی سورہ اور قرآن کی سب سے طویل سورہ ہے۔ اس میں عقیدے، احکام، اخلاقیات اور آیت الکرسی (آیت 255) شامل ہیں۔'
+      },
+      qr3: {
+        q: 'اللہ تعالیٰ نے قرآن مجید کس بابرکت رات میں نازل فرمایا؟',
+        opts: ['لیلۃ القدر', 'لیلۃ الاسراء', '10 محرم', 'یومِ عرفہ'],
+        exp: 'اللہ تعالیٰ فرماتا ہے کہ اس نے قرآن رمضان کے مہینے میں لیلۃ القدر کو نازل کیا، جو ہزار مہینوں سے بہتر رات ہے۔'
+      },
+      qr4: {
+        q: 'قرآن کی وہ واحد سورہ کون سی ہے جو "بسم اللہ الرحمٰن الرحیم" سے شروع نہیں ہوتی؟',
+        opts: ['سورہ الانفال', 'سورہ التوبہ', 'سورہ یونس', 'سورہ الکہف'],
+        exp: 'سورہ التوبہ (سورہ نمبر 9) واحد سورہ ہے جس کے آغاز میں بسم اللہ نہیں ہے۔ علماء کے مطابق اس میں سخت تنبیہ اور معاہدوں کے خاتمے کا ذکر ہے۔'
+      },
+      sr1: {
+        q: 'نبی اکرم ﷺ پر پہلی وحی کس غار میں نازل ہوئی؟',
+        opts: ['غارِ ثور', 'غارِ حرا', 'غارِ احد', 'غارِ اصحابِ کہف'],
+        exp: 'مکہ کے قریب جبلِ نور پر واقع غارِ حرا میں عبادت کے دوران حضرت جبریلؑ سورہ العلق کی ابتدائی آیات ("پڑھ!") لے کر تشریف لائے۔'
+      },
+      sr2: {
+        q: 'نبی اکرم ﷺ کی مکہ سے مدینہ کی تاریخی ہجرت کو کیا کہا جاتا ہے؟',
+        opts: ['اسراء و معراج', 'فتحِ مکہ', 'ہجرت', 'غزوہ بدر'],
+        exp: 'ہجرت 622ء میں ہوئی اور اسی سے مدینہ میں پہلی اسلامی ریاست قائم ہوئی۔ اسلامی ہجری کیلنڈر کا آغاز بھی اسی سے ہوتا ہے۔'
+      },
+      sr3: {
+        q: 'کس نبی علیہ السلام نے اپنے بیٹے حضرت اسماعیلؑ کے ساتھ مل کر کعبہ کی تعمیر کی؟',
+        opts: ['حضرت موسیٰؑ', 'حضرت نوحؑ', 'حضرت ابراہیمؑ', 'حضرت داؤدؑ'],
+        exp: 'حضرت ابراہیمؑ اور ان کے بیٹے حضرت اسماعیلؑ نے مکہ میں کعبہ کی بنیادیں بلند کیں اور اللہ سے اپنی خدمت کی قبولیت کی دعا کی۔'
+      },
+      sr4: {
+        q: 'وحی کے بعد سب سے پہلے اسلام قبول کرنے والی شخصیت کون تھیں؟',
+        opts: ['حضرت ابوبکر صدیقؓ', 'حضرت خدیجہ بنتِ خویلدؓ', 'حضرت علی ابنِ ابی طالبؓ', 'حضرت عمر فاروقؓ'],
+        exp: 'حضرت خدیجہ رضی اللہ عنہا نے وحی کے پہلے لمحے ہی سے نبی اکرم ﷺ کو تسلی دی، تصدیق کی اور آپ کا ساتھ دیا۔'
+      },
+      fq1: {
+        q: 'مسلمانوں پر دن میں کتنی فرض نمازیں لازم ہیں؟',
+        opts: ['تین', 'چار', 'پانچ', 'چھ'],
+        exp: 'فجر، ظہر، عصر، مغرب اور عشاء معراج کے موقع پر فرض کی گئیں، جو بندے کو روزانہ اللہ سے جوڑتی ہیں۔'
+      },
+      fq2: {
+        q: 'ایک قمری سال تک محفوظ نصاب کے مطابق رقم پر زکوٰۃ کی عام شرح کیا ہے؟',
+        opts: ['1.5%', '2.5%', '5%', '10%'],
+        exp: 'زکوٰۃ مال کو پاک کرتی ہے اور ضرورت مندوں کی مدد کرتی ہے۔ نصاب سے زائد مال پر پورا قمری سال گزرنے پر 2.5 فیصد (چالیسواں حصہ) زکوٰۃ فرض ہے۔'
+      },
+      fq3: {
+        q: 'سورہ المائدہ میں بیان کردہ وضو کے چار فرائض میں سے درج ذیل میں سے کون سا شامل نہیں ہے؟',
+        opts: ['چہرہ دھونا', 'کہنیوں سمیت بازو دھونا', 'سر کا مسح کرنا', 'تین بار کلی کرنا'],
+        exp: 'کلی کرنا (مضمضہ) وضو کی مؤکدہ سنت ہے۔ قرآن میں خاص طور پر چہرہ دھونے، کہنیوں تک ہاتھ دھونے، سر کے مسح اور ٹخنوں تک پاؤں دھونے کا حکم ہے۔'
+      },
+      fq4: {
+        q: 'مسلمان کس اسلامی مہینے میں فرض روزے رکھتے ہیں؟',
+        opts: ['شعبان', 'رمضان', 'شوال', 'ذوالحجہ'],
+        exp: 'رمضان کے پورے مہینے کے روزے اسلام کے پانچ ستونوں میں سے ہیں، جن کا مقصد تقویٰ حاصل کرنا ہے۔'
+      },
+      hd1: {
+        q: 'صحیح بخاری کا آغاز کس مشہور حدیث سے ہوتا ہے؟',
+        opts: ['اعمال کا دارومدار نیتوں پر ہے...', 'صفائی نصف ایمان ہے۔', 'اچھی بات کہو یا خاموش رہو۔', 'تم میں سب سے بہتر وہ ہے جو قرآن سیکھے۔'],
+        exp: 'امام بخاریؒ نے اپنی کتاب کا آغاز "إنما الأعمال بالنيات" سے کیا تاکہ علم کے ہر طالب علم کو نیت خالص رکھنے کی یاد دہانی ہو۔'
+      },
+      hd2: {
+        q: 'نبی اکرم ﷺ کی وفات کے بعد اسلام کے پہلے خلیفہ کون منتخب ہوئے؟',
+        opts: ['حضرت عمر فاروقؓ', 'حضرت ابوبکر صدیقؓ', 'حضرت عثمان غنیؓ', 'حضرت علیؓ'],
+        exp: 'نبی ﷺ کے سب سے قریبی ساتھی حضرت ابوبکر صدیقؓ 632ء میں پہلے خلیفہ بنے اور انہوں نے قرآن کو ایک کتابی صورت میں جمع کرنے کا آغاز کیا۔'
+      },
+      hd3: {
+        q: 'یہ حدیث کس صحابی نے روایت کی: "پاکیزگی نصف ایمان ہے"؟',
+        opts: ['حضرت ابوہریرہؓ', 'حضرت ابو مالک اشعریؓ', 'حضرت انس بن مالکؓ', 'حضرت عبداللہ بن عمرؓ'],
+        exp: 'حضرت ابو مالک اشعریؓ سے مروی یہ حدیث ظاہری پاکیزگی اور باطنی اخلاص دونوں کی اہمیت بیان کرتی ہے۔'
+      },
+      hd4: {
+        q: 'کس خلیفۂ راشد نے اسلامی علاقوں میں بھیجے گئے قرآن کے تحریری نسخوں کو یکساں (معیاری) بنایا؟',
+        opts: ['حضرت ابوبکر صدیقؓ', 'حضرت عمر فاروقؓ', 'حضرت عثمان غنیؓ', 'حضرت علیؓ'],
+        exp: 'حضرت عثمان غنیؓ نے اپنے دورِ خلافت میں حضرت زید بن ثابتؓ اور دیگر صحابہ کی کمیٹی کے ذریعے قریشی لہجے میں معیاری مصاحف تیار کروائے۔'
+      }
+    };
+
+    // 4. STATE MANAGEMENT
+    let state = {
+      lang: 'en',
+      mode: 'study',
+      currentScreen: 'homeScreen',
+      selectedCategoryId: null,
+      quizQuestions: [],
+      currentIndex: 0,
+      score: 0,
+      userAnswers: [],
+      answeredCurrent: false,
+      timerInterval: null,
+      elapsedSeconds: 0,
+      totalPoints: parseInt(localStorage.getItem('noorquiz_points') || '0', 10),
+      streak: parseInt(localStorage.getItem('noorquiz_streak') || '1', 10),
+      selectedReciteId: 'ayatul-kursi',
+      reciteGroup: 'daily',
+      showUrdu: localStorage.getItem('noorquiz_show_urdu') !== 'false',
+    };
+
+    function getTodayKey() {
+      const d = new Date();
+      return `noorquiz_recite_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadDailyCounts() {
+      try {
+        return JSON.parse(localStorage.getItem(getTodayKey()) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveDailyCounts(counts) {
+      localStorage.setItem(getTodayKey(), JSON.stringify(counts));
+    }
+
+    // 5. LANGUAGE SWITCHING & LOCALIZATION
+    function setLanguage() {
+        state.lang = 'en';
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        applyTranslations();
+        renderCategories();
+      }
+function applyTranslations() {
+      const t = UI_TEXT[state.lang];
+      document.getElementById('brandTitle').textContent = t.brandTitle;
+      document.getElementById('brandSubtitle').textContent = t.brandSubtitle;
+      document.getElementById('navDailyReciteLabel').textContent = t.navDailyRecite;
+      document.getElementById('dailyBannerBadge').textContent = t.dailyBannerBadge;
+      document.getElementById('dailyBannerTitle').textContent = t.dailyBannerTitle;
+      document.getElementById('dailyBannerDesc').textContent = t.dailyBannerDesc;
+      document.getElementById('dailyBannerCta').textContent = t.dailyBannerCta;
+      document.getElementById('dailyBackLabel').textContent = t.dailyBack;
+      document.getElementById('dailyDateLabel').textContent = t.dailyDateLabel;
+      document.getElementById('dailySectionTitle').textContent = t.dailySectionTitle;
+      document.getElementById('dailySectionSubtitle').textContent = t.dailySectionSubtitle;
+      document.getElementById('reciteCompletedText').textContent = t.completedWord;
+      document.getElementById('reciteResetBtn').textContent = t.resetWord;
+      document.getElementById('reciteCounterHint').textContent = t.tapToCount;
+      document.getElementById('streakLabel').textContent = t.streakLabel;
+      document.getElementById('pointsLabel').textContent = t.pointsLabel;
+      document.getElementById('heroBadge').textContent = t.heroBadge;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroDesc').innerHTML = t.heroDesc;
+      document.getElementById('backToCategoriesLabel').textContent = t.backCategories;
+      document.getElementById('questionLabel').textContent = t.questionSingular;
+      document.getElementById('liveScoreLabel').textContent = t.liveScore;
+      document.getElementById('reportIssueLabel').textContent = t.reportIssue;
+      document.getElementById('sourceLabel').textContent = t.sourceLabel;
+      document.getElementById('statCorrectLabel').textContent = t.statCorrect;
+      document.getElementById('statIncorrectLabel').textContent = t.statIncorrect;
+      document.getElementById('statTimeLabel').textContent = t.statTime;
+      document.getElementById('shareBtnLabel').textContent = t.shareBtn;
+      document.getElementById('retryBtnLabel').textContent = t.retryBtn;
+      document.getElementById('chooseAnotherBtnLabel').textContent = t.chooseAnother;
+      document.getElementById('reviewHeadingLabel').textContent = t.reviewHeading;
+      document.getElementById('footerText').innerHTML = t.footerText;
+      document.getElementById('modalTitle').textContent = t.modalTitle;
+      document.getElementById('modalSubtitle').textContent = t.modalSubtitle;
+      document.getElementById('modalReasonLabel').textContent = t.modalReason;
+      document.getElementById('optCitation').textContent = t.optCitation;
+      document.getElementById('optTypo').textContent = t.optTypo;
+      document.getElementById('optAnswer').textContent = t.optAnswer;
+      document.getElementById('optClarity').textContent = t.optClarity;
+      document.getElementById('modalNotesLabel').textContent = t.modalNotes;
+      document.getElementById('reportNotes').placeholder = t.modalPlaceholder;
+      document.getElementById('modalCancelBtn').textContent = t.modalCancel;
+      document.getElementById('modalSubmitBtn').textContent = t.modalSubmit;
+    }
+
+    // 6. INITIALIZATION
+    function updateStreak() {
+      const today = new Date();
+      const todayStr = today.toISOString().slice(0, 10);
+      const lastVisit = localStorage.getItem('noorquiz_last_visit');
+      let streak = parseInt(localStorage.getItem('noorquiz_streak') || '0', 10);
+
+      if (lastVisit === todayStr) {
+        state.streak = Math.max(streak, 1);
+        return;
+      }
+
+      const yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+      const yesterdayStr = yesterday.toISOString().slice(0, 10);
+
+      streak = lastVisit === yesterdayStr ? streak + 1 : 1;
+      localStorage.setItem('noorquiz_streak', String(streak));
+      localStorage.setItem('noorquiz_last_visit', todayStr);
+      state.streak = streak;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStreak();
+      updateHeaderBadges();
+      setLanguage(state.lang);
+    });
+
+    function updateHeaderBadges() {
+      document.getElementById('totalPoints').textContent = state.totalPoints;
+      document.getElementById('streakCount').textContent = state.streak;
+    }
+
+
+    function renderCategories() {
+      const t = UI_TEXT[state.lang];
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = '';
+
+      CATEGORIES.forEach((cat) => {
+        const count = cat.id === 'all' ? QUESTIONS.length : QUESTIONS.filter((q) => q.category === cat.id).length;
+        const diffColors = {
+          'All Levels': 'bg-goldLight text-amber-900 border-goldWarm/30',
+          'Beginner': 'bg-emeraldSoft text-emeraldDeep border-emeraldDeep/15',
+          'Intermediate': 'bg-blue-50 text-blue-800 border-blue-200',
+          'Advanced': 'bg-purple-50 text-purple-800 border-purple-200',
+        };
+
+        const card = document.createElement('button');
+        card.onclick = () => startQuiz(cat.id);
+        card.className = `text-start group glass-card border border-stone-200/90 hover:border-goldWarm/70 rounded-3xl p-5 sm:p-6 shadow-soft hover:shadow-glow transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between ${cat.id === 'all' ? 'ring-1 ring-goldWarm/35' : ''}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-ivoryBg border border-stone-200/80 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
+                ${cat.icon}
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full border ${diffColors[cat.difficulty] || 'bg-stone-100 text-stone-600'}">
+                ${t.difficulty[cat.difficulty] || cat.difficulty}
+              </span>
+            </div>
+            <h3 class="font-serifDisplay text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-emeraldDeep transition-colors leading-snug">
+              ${cat.name[state.lang]}
+            </h3>
+            <p class="text-xs font-medium text-goldWarm mt-0.5 mb-2">${cat.subtitle[state.lang]}</p>
+            <p class="text-xs sm:text-sm text-stone-500 leading-relaxed">${cat.description[state.lang]}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs font-semibold">
+            <span class="text-stone-600">${count} ${t.questionsWord}</span>
+            <span class="text-emeraldDeep group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform inline-flex items-center gap-1">
+              ${t.startQuiz}
+              <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // 7. QUIZ FLOW
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(categoryId) {
+      const t = UI_TEXT[state.lang];
+      state.selectedCategoryId = categoryId;
+      state.quizQuestions = categoryId === 'all'
+        ? shuffleArray(QUESTIONS).slice(0, 10)
+        : QUESTIONS.filter((q) => q.category === categoryId);
+
+      state.currentIndex = 0;
+      state.score = 0;
+      state.userAnswers = [];
+      state.answeredCurrent = false;
+      state.elapsedSeconds = 0;
+
+      const catObj = CATEGORIES.find((c) => c.id === categoryId);
+      document.getElementById('quizCategoryBadge').textContent = catObj ? catObj.name[state.lang] : '';
+
+      stopTimer();
+      startTimer();
+      switchScreen('quizScreen');
+      renderQuestion();
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60).toString().padStart(2, '0');
+      const s = (secs % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {}
+
+    function toggleQuizUrdu() {
+      state.showUrdu = !state.showUrdu;
+      localStorage.setItem('noorquiz_show_urdu', String(state.showUrdu));
+      updateUrduToggleUI();
+      renderQuestionUrduVisibility();
+    }
+
+    function updateUrduToggleUI() {
+      const btn = document.getElementById('toggleUrduBtn');
+      if (!btn) return;
+      btn.textContent = state.showUrdu ? 'اردو: On' : 'اردو: Off';
+      btn.className = state.showUrdu
+        ? 'text-xs font-semibold px-2.5 py-1 rounded-full border border-emeraldDeep/25 bg-emeraldSoft text-emeraldDeep hover:bg-emeraldSoft/80 transition-colors'
+        : 'text-xs font-semibold px-2.5 py-1 rounded-full border border-stone-300 bg-white text-stone-500 hover:bg-stone-100 transition-colors';
+    }
+
+    function renderQuestionUrduVisibility() {
+      const qUr = document.getElementById('questionTextUr');
+      const eUr = document.getElementById('explanationTextUr');
+      if (qUr) qUr.classList.toggle('hidden', !state.showUrdu);
+      if (eUr) eUr.classList.toggle('hidden', !state.showUrdu);
+      document.querySelectorAll('.option-urdu').forEach(el => {
+        el.classList.toggle('hidden', !state.showUrdu);
+      });
+    }
+
+    function renderQuestion() {
+      const t = UI_TEXT[state.lang];
+      const q = state.quizQuestions[state.currentIndex];
+      const total = state.quizQuestions.length;
+      state.answeredCurrent = false;
+
+      document.getElementById('questionCounter').textContent = `${state.currentIndex + 1} / ${total}`;
+      document.getElementById('liveScore').textContent = true ? state.score : '—';
+      document.getElementById('progressBar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+      document.getElementById('questionDifficulty').textContent = t.difficulty[q.difficulty] || q.difficulty;
+      document.getElementById('questionText').textContent = q.question[state.lang];
+      const ur = URDU_QUIZ[q.id];
+      const qUrEl = document.getElementById('questionTextUr');
+      qUrEl.textContent = ur ? ur.q : '';
+      qUrEl.classList.toggle('hidden', !state.showUrdu || !ur);
+      updateUrduToggleUI();
+
+      document.getElementById('explanationBox').classList.add('hidden');
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.disabled = true;
+      document.getElementById('nextBtnText').textContent = state.currentIndex === total - 1 ? t.finishQuiz : t.nextQuestion;
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      q.options[state.lang].forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectOption(idx);
+        btn.dataset.index = idx;
+        btn.className = 'w-full text-start p-4 rounded-xl border border-stone-200 bg-ivoryBg/40 hover:bg-emeraldSoft/40 hover:border-emeraldDeep/40 transition-all flex items-center gap-3.5 group focus:outline-none';
+        btn.innerHTML = `
+          <span class="option-letter w-8 h-8 rounded-lg bg-white border border-stone-200 text-stone-600 font-semibold text-xs flex items-center justify-center shrink-0 group-hover:border-emeraldDeep/40 group-hover:text-emeraldDeep transition-colors">
+            ${t.letters[idx]}
+          </span>
+          <div class="flex-1 flex flex-col gap-0.5">
+            <span class="option-text text-sm sm:text-base font-medium text-stone-800">${opt}</span>
+            ${ur && ur.opts && ur.opts[idx] ? `<span class="option-urdu urdu-text text-sm sm:text-base text-emeraldDeep/85 ${state.showUrdu ? '' : 'hidden'}" lang="ur" dir="rtl">${ur.opts[idx]}</span>` : ''}
+          </div>
+        `;
+        container.appendChild(btn);
+      });
+
+      const card = document.getElementById('questionCard');
+      card.classList.remove('fade-in');
+      void card.offsetWidth;
+      card.classList.add('fade-in');
+    }
+
+    function updateQuizLanguageInPlace() {
+      const t = UI_TEXT[state.lang];
+      const q = state.quizQuestions[state.currentIndex];
+      const catObj = CATEGORIES.find((c) => c.id === state.selectedCategoryId);
+      const total = state.quizQuestions.length;
+
+      document.getElementById('quizCategoryBadge').textContent = catObj ? catObj.name[state.lang] : '';
+      document.getElementById('questionDifficulty').textContent = t.difficulty[q.difficulty] || q.difficulty;
+      document.getElementById('questionText').textContent = q.question[state.lang];
+      const ur = URDU_QUIZ[q.id];
+      const qUrEl = document.getElementById('questionTextUr');
+      qUrEl.textContent = ur ? ur.q : '';
+      qUrEl.classList.toggle('hidden', !state.showUrdu || !ur);
+      updateUrduToggleUI();
+      document.getElementById('nextBtnText').textContent = state.currentIndex === total - 1 ? t.finishQuiz : t.nextQuestion;
+
+      const optionBtns = document.querySelectorAll('#optionsContainer button');
+      optionBtns.forEach((btn, idx) => {
+        const textSpan = btn.querySelector('.option-text');
+        const letterSpan = btn.querySelector('.option-letter');
+        if (textSpan) textSpan.textContent = q.options[state.lang][idx];
+        if (letterSpan && letterSpan.textContent !== '✓' && letterSpan.textContent !== '✕') {
+          letterSpan.textContent = t.letters[idx];
+        }
+      });
+
+      // Also update explanation box if currently visible
+      const box = document.getElementById('explanationBox');
+      if (!box.classList.contains('hidden')) {
+        const currentAns = state.userAnswers[state.currentIndex];
+        document.getElementById('feedbackHeading').textContent = currentAns && currentAns.isCorrect ? t.correctFeedback : t.incorrectFeedback;
+        document.getElementById('explanationText').textContent = q.explanation[state.lang];
+        const eUrEl = document.getElementById('explanationTextUr');
+        eUrEl.textContent = (URDU_QUIZ[q.id] && URDU_QUIZ[q.id].exp) || '';
+        eUrEl.classList.toggle('hidden', !state.showUrdu || !eUrEl.textContent);
+        document.getElementById('sourceCitationText').textContent = q.source[state.lang];
+      }
+    }
+
+    function selectOption(selectedIndex) {
+      if (state.answeredCurrent && true) return;
+      const t = UI_TEXT[state.lang];
+      const q = state.quizQuestions[state.currentIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+      const optionBtns = document.querySelectorAll('#optionsContainer button');
+
+      if (true) {
+        state.answeredCurrent = true;
+        if (isCorrect) state.score++;
+        state.userAnswers[state.currentIndex] = { question: q, selectedIndex, isCorrect };
+        document.getElementById('liveScore').textContent = state.score;
+
+        optionBtns.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove('hover:bg-emeraldSoft/40', 'hover:border-emeraldDeep/40');
+          const letterBadge = btn.querySelector('.option-letter');
+          if (idx === q.correctIndex) {
+            btn.className = 'w-full text-start p-4 rounded-xl border-2 border-emeraldDeep bg-emeraldSoft text-emeraldDeep transition-all flex items-center gap-3.5';
+            letterBadge.className = 'option-letter w-8 h-8 rounded-lg bg-emeraldDeep text-white font-bold text-xs flex items-center justify-center shrink-0';
+            letterBadge.textContent = '✓';
+          } else if (idx === selectedIndex && !isCorrect) {
+            btn.className = 'w-full text-start p-4 rounded-xl border-2 border-red-400 bg-red-50 text-red-900 transition-all flex items-center gap-3.5';
+            letterBadge.className = 'option-letter w-8 h-8 rounded-lg bg-red-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+            letterBadge.textContent = '✕';
+          } else {
+            btn.className = 'w-full text-start p-4 rounded-xl border border-stone-200 bg-stone-50 opacity-55 transition-all flex items-center gap-3.5';
+          }
+        });
+
+        const box = document.getElementById('explanationBox');
+        document.getElementById('feedbackIcon').textContent = isCorrect ? '🌟' : '💡';
+        document.getElementById('feedbackHeading').textContent = isCorrect ? t.correctFeedback : t.incorrectFeedback;
+        document.getElementById('explanationText').textContent = q.explanation[state.lang];
+        const eUrEl = document.getElementById('explanationTextUr');
+        eUrEl.textContent = (URDU_QUIZ[q.id] && URDU_QUIZ[q.id].exp) || '';
+        eUrEl.classList.toggle('hidden', !state.showUrdu || !eUrEl.textContent);
+        document.getElementById('sourceCitationText').textContent = q.source[state.lang];
+        box.classList.remove('hidden');
+        document.getElementById('nextBtn').disabled = false;
+      } else {
+        state.answeredCurrent = true;
+        optionBtns.forEach((btn, idx) => {
+          const letterBadge = btn.querySelector('.option-letter');
+          if (idx === selectedIndex) {
+            btn.className = 'w-full text-start p-4 rounded-xl border-2 border-emeraldDeep bg-emeraldSoft/80 transition-all flex items-center gap-3.5';
+            letterBadge.className = 'option-letter w-8 h-8 rounded-lg bg-emeraldDeep text-white font-bold text-xs flex items-center justify-center shrink-0';
+          } else {
+            btn.className = 'w-full text-start p-4 rounded-xl border border-stone-200 bg-ivoryBg/40 hover:bg-emeraldSoft/40 transition-all flex items-center gap-3.5';
+            letterBadge.className = 'option-letter w-8 h-8 rounded-lg bg-white border border-stone-200 text-stone-600 font-semibold text-xs flex items-center justify-center shrink-0';
+          }
+        });
+        state.userAnswers[state.currentIndex] = { question: q, selectedIndex, isCorrect };
+        document.getElementById('nextBtn').disabled = false;
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.quizQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      state.score = state.userAnswers.filter((a) => a && a.isCorrect).length;
+      state.totalPoints += state.score * 10;
+      localStorage.setItem('noorquiz_points', state.totalPoints.toString());
+      updateHeaderBadges();
+      renderResultsContent();
+      switchScreen('resultsScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderResultsContent() {
+      const t = UI_TEXT[state.lang];
+      const total = state.quizQuestions.length;
+      const percent = Math.round((state.score / total) * 100);
+      const catObj = CATEGORIES.find((c) => c.id === state.selectedCategoryId);
+
+      document.getElementById('resultCategoryLabel').textContent = catObj ? catObj.name[state.lang] : '';
+      document.getElementById('scorePercentage').textContent = `${percent}%`;
+      document.getElementById('scoreFraction').textContent = `${state.score} / ${total}`;
+      document.getElementById('statCorrect').textContent = state.score;
+      document.getElementById('statIncorrect').textContent = total - state.score;
+      document.getElementById('statTime').textContent = formatTime(state.elapsedSeconds);
+
+      const heading = document.getElementById('resultHeading');
+      const message = document.getElementById('resultMessage');
+      if (percent >= 90) {
+        heading.textContent = t.resExcellentTitle;
+        message.textContent = t.resExcellentMsg;
+      } else if (percent >= 70) {
+        heading.textContent = t.resGoodTitle;
+        message.textContent = t.resGoodMsg;
+      } else {
+        heading.textContent = t.resKeepTryingTitle;
+        message.textContent = t.resKeepTryingMsg;
+      }
+
+      const circumference = 2 * Math.PI * 52;
+      const ring = document.getElementById('scoreRingCircle');
+      ring.style.strokeDashoffset = circumference - (percent / 100) * circumference;
+
+      document.getElementById('reviewCountBadge').textContent = `${total} ${t.questionsWord}`;
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+
+      state.userAnswers.forEach((entry, idx) => {
+        const { question, selectedIndex, isCorrect } = entry;
+        const item = document.createElement('div');
+        item.className = 'bg-white border border-stone-200 rounded-2xl p-5 sm:p-6 shadow-xs';
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <span class="text-xs font-bold text-stone-400 uppercase tracking-wider">${t.questionSingular} ${idx + 1}</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emeraldSoft text-emeraldDeep' : 'bg-red-50 text-red-700'}">
+              ${isCorrect ? t.correctBadge : t.incorrectBadge}
+            </span>
+          </div>
+          <h4 class="font-serifDisplay text-xl font-bold text-stone-900 mb-1 leading-snug">${question.question[state.lang]}</h4>
+          ${state.showUrdu && URDU_QUIZ[question.id] ? `<p class="urdu-text text-base text-emeraldDeep/90 mb-3" lang="ur" dir="rtl">${URDU_QUIZ[question.id].q}</p>` : '<div class="mb-3"></div>'}
+          <div class="space-y-1.5 text-sm mb-3">
+            <p class="${isCorrect ? 'text-emeraldDeep font-semibold' : 'text-red-700'}">
+              ${t.yourAnswer}: <span>${question.options[state.lang][selectedIndex]}</span>
+            </p>
+            ${!isCorrect ? `<p class="text-emeraldDeep font-semibold">${t.correctAnswer}: <span>${question.options[state.lang][question.correctIndex]}</span></p>` : ''}
+          </div>
+          <div class="bg-ivoryBg rounded-xl p-3.5 border border-stone-200/70 text-xs sm:text-sm text-stone-700 leading-relaxed">
+            <p class="mb-2">${question.explanation[state.lang]}</p>
+            ${state.showUrdu && URDU_QUIZ[question.id] ? `<p class="urdu-text text-sm text-emeraldDeep/90 mb-2" lang="ur" dir="rtl">${URDU_QUIZ[question.id].exp}</p>` : ''}
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900">
+              <span class="text-goldWarm">✦</span>
+              <span>${t.sourceLabel}: ${question.source[state.lang]}</span>
+            </div>
+          </div>
+        `;
+        reviewList.appendChild(item);
+      });
+    }
+
+    function retryQuiz() {
+      startQuiz(state.selectedCategoryId);
+    }
+
+    function confirmLeaveQuiz() {
+      stopTimer();
+      goHome();
+    }
+
+    function goHome() {
+      stopTimer();
+      switchScreen('homeScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchScreen(screenId) {
+      state.currentScreen = screenId;
+      ['homeScreen', 'quizScreen', 'resultsScreen', 'dailyReciteScreen', 'quranSimpleScreen'].forEach((id) => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+    }
+
+    // 7b. DAILY RECITE FUNCTIONS
+    function openDailyRecite(reciteId) {
+      stopTimer();
+      state.reciteGroup = 'daily';
+      state.selectedReciteId = reciteId || 'ayatul-kursi';
+      renderDailyRecite();
+      switchScreen('dailyReciteScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openNightRecite() {
+      stopTimer();
+      state.reciteGroup = 'night';
+      state.selectedReciteId = 'night-ikhlas';
+      renderDailyRecite();
+      switchScreen('dailyReciteScreen');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function openRecommendedRecite(reciteId) {
+      stopTimer();
+      state.reciteGroup = 'recommended';
+      state.selectedReciteId = reciteId || 'rec-yasin';
+      renderDailyRecite();
+      switchScreen('dailyReciteScreen');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function selectReciteTab(reciteId) {
+      state.selectedReciteId = reciteId;
+      renderDailyRecite();
+    }
+
+    const ROMAN_URDU = {
+  "ayatul-kursi": [
+    "Allah ke siwa koi ibadat ke laiq nahin. Woh hamesha zinda aur sab ko sambhalne wala hai. Use na oongh aati hai na neend. Aasmanon aur zameen ki har cheez usi ki hai. Uski ijazat ke baghair koi sifarish nahin kar sakta. Woh sab kuch jaanta hai, aur uska ilm har cheez par haavi hai. Aasman aur zameen ki hifazat use thakati nahin. Woh sab se buland aur azeem hai."
+  ],
+  "ikhlas": [
+    "Kaho: Allah ek hai.",
+    "Allah sab se be-niyaz hai, aur sab uske mohtaj hain.",
+    "Na uski koi aulaad hai aur na woh kisi se paida hua.",
+    "Aur koi bhi uske barabar nahin."
+  ],
+  "falaq": [
+    "Kaho: Main subah ke Rab ki panaah maangta hoon.",
+    "Uski paida ki hui cheezon ke shar se.",
+    "Aur andheri raat ke shar se jab woh chhaa jaye.",
+    "Aur girhon par phoonkne walon ke shar se.",
+    "Aur hasad karne wale ke shar se jab woh hasad kare."
+  ],
+  "nas": [
+    "Kaho: Main insaanon ke Rab ki panaah maangta hoon.",
+    "Insaanon ke Badshah ki.",
+    "Insaanon ke Maabood ki.",
+    "Chhup kar waswasa daalne wale ke shar se.",
+    "Jo logon ke dilon mein waswase daalta hai.",
+    "Chahe woh jinnon mein se ho ya insaanon mein se."
+  ],
+  "night-baqarah": [
+    "2:285 — Rasool aur momin Allah ki nazil ki hui wahi par imaan rakhte hain. Woh Allah, farishton, kitabon aur rasoolon ko maante hain. Woh kehte hain: Humne suna aur ita-at ki. Ae hamare Rab, humein bakhsh de; humein teri hi taraf lautna hai.",
+    "2:286 — Allah kisi jaan par uski taqat se zyada bojh nahin daalta. Har shakhs ko apne achhe aur bure aamaal ka natija milega. Ae Rab, bhool aur ghalti par pakad na kar; hum par sakht bojh na daal; humein maaf farma, bakhsh de, reham farma aur hamari madad kar."
+  ],
+  "night-ikhlas": [
+    "Kaho: Allah ek hai.",
+    "Allah sab se be-niyaz hai, aur sab uske mohtaj hain.",
+    "Na uski koi aulaad hai aur na woh kisi se paida hua.",
+    "Aur koi bhi uske barabar nahin."
+  ],
+  "night-falaq": [
+    "Kaho: Main subah ke Rab ki panaah maangta hoon.",
+    "Uski paida ki hui cheezon ke shar se.",
+    "Aur andheri raat ke shar se jab woh chhaa jaye.",
+    "Aur girhon par phoonkne walon ke shar se.",
+    "Aur hasad karne wale ke shar se jab woh hasad kare."
+  ],
+  "night-nas": [
+    "Kaho: Main insaanon ke Rab ki panaah maangta hoon.",
+    "Insaanon ke Badshah ki.",
+    "Insaanon ke Maabood ki.",
+    "Chhup kar waswasa daalne wale ke shar se.",
+    "Jo logon ke dilon mein waswase daalta hai.",
+    "Chahe woh jinnon mein se ho ya insaanon mein se."
+  ],
+  "rec-yasin": [
+    "36:1 — Ya-Sin.",
+    "36:2 — Hikmat wale Quran ki qasam!",
+    "36:3 — Beshak tum rasoolon mein se ho,",
+    "36:4 — Seedhi raah par ho.",
+    "36:5 — Yeh Ghalib aur Meharban (Allah) ka nazil karda hai.",
+    "36:6 — Taake tum us qaum ko darao jinke baap-dada nahi daraye gaye, so woh ghafil hain.",
+    "36:82 — Jab Woh kisi cheez ka irada karta hai to uska hukm bas itna hota hai ke kehta hai: Ho ja! To woh ho jati hai.",
+    "36:83 — Paak hai Woh zaat jiske haath mein har cheez ki badshahat hai, aur usi ki taraf tum lautaye jaoge."
+  ],
+  "night-mulk": [
+    "Har hukumat Allah ke haath mein hai, aur woh har cheez par qudrat rakhta hai.",
+    "Usne maut aur zindagi banayi taake aamaal ka imtihaan ho; woh ghalib aur bakhshne wala hai.",
+    "Usne saat aasman tabaqon mein banaye; unki takhleeq mein koi kami nazar nahin aati.",
+    "Dobara baar baar dekho, nazar thak kar laut aayegi magar koi aib nahin milega.",
+    "Qareebi aasman ko roshniyon se sajaya aur shayateen ke liye saza tayyar ki.",
+    "Jo apne Rab ka inkar karte hain unke liye Jahannam ka azaab hai.",
+    "Jab unhein usmein dala jayega to woh uski bhadakti awaaz sunenge.",
+    "Woh ghusse se phatne ko hogi; daroghe poochhenge: Kya tumhare paas daraane wala nahin aaya?",
+    "Woh kahenge: Aaya tha, magar humne jhutlaya aur paigham ko na maana.",
+    "Woh kahenge: Kaash hum sunte aur samajhte to aag walon mein na hote.",
+    "Woh apna gunaah maan lenge; aag walon ke liye doori aur halakat hai.",
+    "Jo bin dekhe apne Rab se darte hain unke liye maghfirat aur bada ajr hai.",
+    "Tum baat chhupao ya zahir karo, Allah dilon ka haal jaanta hai.",
+    "Kya paida karne wala nahin jaanta? Woh bareek been aur khabardaar hai.",
+    "Allah ne zameen ko tumhare liye aasaan banaya; usmein chalo aur uska rizq khao; lautna usi ki taraf hai.",
+    "Kya tum be-khauf ho ke zameen tumhein nigal na le aur hilne lage?",
+    "Ya tum par patharon wali aandhi na bheji jaye? Tab tanbeeh ka pata chalega.",
+    "Pehle logon ne bhi jhutlaya; dekho unki na-farmani ka anjaam.",
+    "Parindon ko dekho jo par phailate aur samette hain; Rehman hi unhein sambhalta hai.",
+    "Allah ke siwa kaunsi fauj tumhari madad karegi? Inkar karne wale dhoke mein hain.",
+    "Agar Allah rizq rok le to kaun dega? Phir bhi kuch log zid par ade hain.",
+    "Kaun zyada hidayat par hai: munh ke bal chalne wala ya seedhi raah par chalne wala?",
+    "Allah ne tumhein paida kiya, sunne, dekhne aur samajhne ki salahiyat di; tum kam shukr karte ho.",
+    "Allah ne tumhein zameen mein phailaya aur usi ke paas jama kiye jaoge.",
+    "Woh poochhte hain: Agar sachche ho to yeh wada kab poora hoga?",
+    "Kaho: Iska ilm sirf Allah ko hai; main bas saaf khabardaar karne wala hoon.",
+    "Jab woh waqt qareeb dekhenge to inkar karne walon ke chehre badal jayenge.",
+    "Kaho: Allah humein maut de ya reham kare, inkar karne walon ko azaab se kaun bachayega?",
+    "Kaho: Woh Rehman hai; hum us par imaan laaye aur usi par bharosa kiya.",
+    "Kaho: Agar tumhara paani zameen mein utar jaye, to behne wala paani kaun laayega?"
+  ]
+};
+
+    function translationReference(reciteId, index, edition) {
+      const chapters = { 'ayatul-kursi': 2, ikhlas: 112, falaq: 113, nas: 114,
+        'night-ikhlas': 112, 'night-falaq': 113, 'night-nas': 114,
+        'night-baqarah': 2, 'night-mulk': 67, 'rec-yasin': 36 };
+      const chapter = chapters[reciteId] || 67;
+      const yasinVerses = [1, 2, 3, 4, 5, 6, 82, 83];
+      const verse = reciteId === 'ayatul-kursi' ? 255 : reciteId === 'night-baqarah' ? 285 + index : reciteId === 'rec-yasin' ? (yasinVerses[index] || 1) : index + 1;
+      const suffix = edition === 'en' ? 'clearquran-with-tafsir' : edition === 'ur' ? 'ur-fatah-muhammad-jalandhari' : 'maududi-roman-urdu';
+      return `https://quran.com/${chapter}:${verse}/translations/${suffix}`;
+    }
+
+    // Some Quranic annotation marks are not supported by every browser/font.
+    // Keep original verse data unchanged; omit only ornamental glyphs in display.
+    function displayArabic(text) {
+      return String(text || '').replace(/[\u06D6-\u06ED]/g, '');
+    }
+
+    function renderDailyRecite() {
+      const t = UI_TEXT[state.lang];
+      const counts = loadDailyCounts();
+      const isNight = state.reciteGroup === 'night';
+      const isRecommended = state.reciteGroup === 'recommended';
+      const recites = isRecommended ? RECOMMENDED_RECITES : isNight ? NIGHT_RECITES : DAILY_RECITES;
+      document.getElementById('dailySectionTitle').textContent = isRecommended ? '⭐ Recommended Surahs' : isNight ? '🌙 Night Recite' : '☀️ Morning Recite';
+      document.getElementById('dailySectionSubtitle').textContent = isRecommended ? 'Featured Surahs starting with Surah Yasin, with Arabic, English, and Roman Urdu meanings.' : isNight ? 'Three Quls, Al-Baqarah 2:285–286, and Surah Al-Mulk for your night routine.' : 'Ayatul Kursi and the Three Quls with Arabic, English, and Roman Urdu meaning summaries for your morning routine.';
+
+      // Update summary completed count
+      let completedTabs = 0;
+      recites.forEach((r) => {
+        if ((counts[r.id] || 0) >= r.targetCount) completedTabs++;
+      });
+      document.getElementById('dailyDateLabel').textContent = isRecommended ? "Recommended Progress" : isNight ? "Tonight's Progress" : "Morning Progress";
+      document.getElementById('dailyCompletedSummary').textContent = `${completedTabs} / ${recites.length}`;
+
+      // Render tabs
+      const tabsContainer = document.getElementById('dailyTabsContainer');
+      tabsContainer.className = isRecommended ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3 mb-5' : isNight ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 mb-5' : 'grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5';
+      tabsContainer.innerHTML = '';
+      recites.forEach((r) => {
+        const c = counts[r.id] || 0;
+        const done = c >= r.targetCount;
+        const active = r.id === state.selectedReciteId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectReciteTab(r.id);
+        btn.className = active
+          ? 'text-start p-3.5 rounded-2xl border-2 border-emeraldDeep bg-emeraldDeep text-white shadow-sm transition-all'
+          : 'text-start p-3.5 rounded-2xl border border-stone-200 bg-white hover:border-emeraldDeep/40 text-stone-800 transition-all';
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-serifDisplay font-bold text-base sm:text-lg leading-tight">${r.title[state.lang]}</span>
+            ${done ? `<span class="text-xs font-bold ${active ? 'text-goldLight' : 'text-emeraldDeep'}">✓</span>` : ''}
+          </div>
+          <div class="text-[11px] font-medium ${active ? 'text-emerald-100' : 'text-stone-500'}">${c} / ${r.targetCount} ${t.recitedWord}</div>
+        `;
+        tabsContainer.appendChild(btn);
+      });
+
+      // Render active recitation card
+      const activeRecite = recites.find((r) => r.id === state.selectedReciteId) || recites[0];
+      const currentCount = counts[activeRecite.id] || 0;
+      const isDone = currentCount >= activeRecite.targetCount;
+
+      document.getElementById('reciteTitle').textContent = activeRecite.title[state.lang];
+      document.getElementById('reciteMeta').textContent = activeRecite.meta[state.lang];
+      document.getElementById('dailySourceBadge').textContent = `${t.sourceLabel}: ${activeRecite.source[state.lang]}`;
+      document.getElementById('reciteRecommendedLabel').textContent = activeRecite.recommendedText[state.lang];
+      document.getElementById('reciteCompletedBadge').classList.toggle('hidden', !isDone);
+      document.getElementById('reciteCountBtnText').textContent = `${currentCount} / ${activeRecite.targetCount} ${t.recitedWord}`;
+      const versesContainer = document.getElementById('reciteVersesContainer');
+      versesContainer.innerHTML = '';
+      if (activeRecite.bismillah) {
+        const bismillah = document.createElement('p');
+        bismillah.className = 'quran-arabic text-center text-emeraldDeep border-b border-stone-200/70 pb-4 mb-2';
+        bismillah.setAttribute('lang', 'ar');
+        bismillah.setAttribute('dir', 'rtl');
+        bismillah.textContent = displayArabic(activeRecite.bismillah);
+        versesContainer.appendChild(bismillah);
+      }
+      if (activeRecite.fullSurahUrl) {
+        const link = document.createElement('a');
+        link.href = activeRecite.fullSurahUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'block rounded-xl bg-emeraldDeep text-white font-semibold text-center p-4 mb-4 hover:bg-emeraldHover';
+        link.textContent = activeRecite.fullSurahLabel || `📖 Read complete ${activeRecite.title[state.lang]} (Arabic + English) ↗`;
+        versesContainer.appendChild(link);
+      }
+      activeRecite.verses.forEach((v, idx) => {
+        const block = document.createElement('div');
+        block.className = 'quran-verse-card bg-ivoryBg/70 border border-stone-200/80 rounded-2xl p-5 sm:p-7';
+                  block.innerHTML = `
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-emeraldSoft text-emeraldDeep font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+              <div class="flex-1">
+                ${v.ar ? `<p class="quran-arabic text-emeraldDeep" lang="ar" dir="rtl">${displayArabic(v.ar)}</p>` : ''}
+                <p class="text-xs uppercase tracking-wide font-bold text-emeraldDeep mb-2">English meaning</p>
+                <p class="quran-english text-sm sm:text-base text-stone-800" lang="en">${v.en}</p>
+                <a class="translation-credit" href="${translationReference(activeRecite.id,idx,'en')}" target="_blank" rel="noopener noreferrer">Compare: Dr. Mustafa Khattab, The Clear Quran ↗</a>
+                <div class="mt-5 pt-4 border-t border-stone-200/70">
+                  <p class="text-xs uppercase tracking-wide font-bold text-emeraldDeep mb-2">Roman Urdu meaning</p>
+                  <p class="quran-roman" lang="ur-Latn">${(ROMAN_URDU[activeRecite.id] || [])[idx] || 'Roman Urdu meaning not available.'}</p>
+                  <a class="translation-credit" href="${translationReference(activeRecite.id,idx,'roman')}" target="_blank" rel="noopener noreferrer">Compare: Abul Ala Maududi (Roman Urdu) ↗</a>
+                  <a class="translation-credit" href="${translationReference(activeRecite.id,idx,'ur')}" target="_blank" rel="noopener noreferrer">Urdu translation reference: Fatah Muhammad Jalandhari ↗</a>
+                </div>
+              </div>
+            </div>
+          `;
+versesContainer.appendChild(block);
+      });
+      applyArabicScale();
+    }
+
+    function incrementReciteCount() {
+      const counts = loadDailyCounts();
+      const groupList = state.reciteGroup === 'recommended' ? RECOMMENDED_RECITES : state.reciteGroup === 'night' ? NIGHT_RECITES : DAILY_RECITES;
+      const activeRecite = groupList.find((r) => r.id === state.selectedReciteId) || groupList[0];
+      counts[activeRecite.id] = (counts[activeRecite.id] || 0) + 1;
+      saveDailyCounts(counts);
+      renderDailyRecite();
+    }
+
+    function resetReciteCount() {
+      const counts = loadDailyCounts();
+      counts[state.selectedReciteId] = 0;
+      saveDailyCounts(counts);
+      renderDailyRecite();
+    }
+
+    // 8. SHARE SCORE CARD
+    function shareScoreCard() {
+      const t = UI_TEXT[state.lang];
+      const catObj = CATEGORIES.find((c) => c.id === state.selectedCategoryId);
+      const total = state.quizQuestions.length;
+      const percent = Math.round((state.score / total) * 100);
+      const shareText = `🌙 ${t.shareTitle}\n${t.shareCategory}: ${catObj ? catObj.name[state.lang] : ''}\n${t.shareScore}: ${state.score}/${total} (${percent}%)\n${t.shareTime}: ${formatTime(state.elapsedSeconds)}\n\n${t.shareFooter}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = shareText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(t.toastCopied, '📋');
+      } catch (err) {
+        showToast(t.toastCopyError, '⚠️');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 9. REPORT MODAL & TOAST
+    function openReportModal() {
+      document.getElementById('reportModal').classList.remove('hidden');
+    }
+
+    function closeReportModal() {
+      document.getElementById('reportModal').classList.add('hidden');
+      document.getElementById('reportNotes').value = '';
+    }
+
+    function submitReport() {
+      const t = UI_TEXT[state.lang];
+      closeReportModal();
+      showToast(t.toastReport, '✓');
+    }
+
+    let toastTimeout = null;
+    function showToast(message, icon = '✓') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    // 10. ARABIC FONT SIZE COMFORT & KEYBOARD SHORTCUTS
+    let arabicScale = parseFloat(localStorage.getItem('noorquiz_arabic_scale') || '1');
+    function applyArabicScale() {
+      document.querySelectorAll('.quran-arabic').forEach((el) => {
+        el.style.fontSize = `calc(clamp(1.85rem, 4.2vw, 2.5rem) * ${arabicScale})`;
+      });
+    }
+    function adjustArabicSize(delta) {
+      arabicScale = Math.min(1.5, Math.max(0.8, +(arabicScale + delta).toFixed(2)));
+      localStorage.setItem('noorquiz_arabic_scale', String(arabicScale));
+      applyArabicScale();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('reportModal');
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeReportModal();
+        return;
+      }
+
+      if (state.currentScreen !== 'quizScreen' || !modal.classList.contains('hidden')) return;
+
+      const key = e.key.toLowerCase();
+      const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+      if (key in keyMap) {
+        const btns = document.querySelectorAll('#optionsContainer button');
+        const target = btns[keyMap[key]];
+        if (target && !target.disabled) target.click();
+      } else if (e.key === 'Enter') {
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+      }
+    });
+
+    document.getElementById('reportModal').addEventListener('click', (e) => {
+      if (e.target.id === 'reportModal') closeReportModal();
+    });
+
+    // 11. QURAN MADE SIMPLE (ALL 114 SURAHS)
+    const QURAN_SIMPLE_DATA = [{"num": 1, "name": "Al-Fatiha", "meaning": "The Opening", "juz": "1", "place": "Mecca", "verses": 7, "summary": "Emphasizes devotion through prayer, praise for Allah, seeking His mercy, and asking for guidance on the straight path.", "theme": "Worship, Prayer & Dependence on Allah", "verse": "It is You we worship and You we turn to for help. (1:5)"}, {"num": 2, "name": "Al-Baqarah", "meaning": "The Cow", "juz": "1–3", "place": "Medina", "verses": 286, "summary": "Outlines beliefs, the story of Adam (AS), Bani Israel and the golden calf, Ibrahim (AS) building the Kaaba, change of Qibla, fasting, charity, and economic justice.", "theme": "Faith, Guidance, Worship & Social Justice", "verse": "Allah! There is no deity except Him, the Ever-Living, the Sustainer of all existence. (2:255)"}, {"num": 3, "name": "Aal-Imran", "meaning": "The Family of Imran", "juz": "3–4", "place": "Medina", "verses": 200, "summary": "Affirms the absolute oneness of Allah, honors Maryam (AS) and Isa (AS), invites the People of the Book to monotheism, and draws lessons from the Battle of Uhud.", "theme": "Monotheism, Gratitude & Trust in Allah", "verse": "If Allah helps you, no one can defeat you. (3:160)"}, {"num": 4, "name": "An-Nisa", "meaning": "The Woman", "juz": "4–6", "place": "Medina", "verses": 176, "summary": "Establishes justice in family law, inheritance, marriage, dowry, care for orphans, ethical conduct in society, and obedience to Allah and His Messenger.", "theme": "Social Justice & Protecting Individual Rights", "verse": "O you who believe! Obey Allah and obey the Messenger and those in authority among you. (4:59)"}, {"num": 5, "name": "Al-Ma'idah", "meaning": "The Feast", "juz": "6–7", "place": "Medina", "verses": 120, "summary": "Covers halal and haram rulings, wudu and tayammum, honesty in testimony, prohibition of intoxicants, and the heavenly table sent for Isa's (AS) disciples.", "theme": "Faithfulness to Divine Commands & Justice", "verse": "O you who believe! Stand firmly for Allah as bearers of justice. (5:8)"}, {"num": 6, "name": "Al-An'am", "meaning": "The Cattle", "juz": "7–8", "place": "Mecca", "verses": 165, "summary": "Emphasizes Tawheed, rejects polytheism, mentions 17 prophets, and reflects on creation, Allah's knowledge of the unseen, and the Hereafter.", "theme": "Oneness of Allah & Reflection on Creation", "verse": "It is He who created the heavens and the earth in truth. (6:73)"}, {"num": 7, "name": "Al-A'raf", "meaning": "The Heights", "juz": "8–9", "place": "Mecca", "verses": 206, "summary": "Recounts stories of past prophets—Nuh, Hud, Salih, Lut, Shu'ayb, and Musa (AS)—highlighting obedience, gratitude, and the fate of defiant nations.", "theme": "Obedience & Heeding Warnings from the Past", "verse": "Indeed, your Lord is Allah, who created the heavens and the earth in six days. (7:54)"}, {"num": 8, "name": "Al-Anfal", "meaning": "The Spoils of War", "juz": "9–10", "place": "Medina", "verses": 75, "summary": "Recounts the Battle of Badr, guidelines for fair distribution of war gains, and the brotherhood between the Muhajirun and Ansar.", "theme": "Faith, Justice & Unity Among Believers", "verse": "Know that whatever you acquire of war booty, one-fifth is for Allah and the Messenger... (8:41)"}, {"num": 9, "name": "At-Tawbah", "meaning": "The Repentance", "juz": "10–11", "place": "Medina", "verses": 129, "summary": "Addresses the Expedition of Tabuk, the annulment of broken treaties, exposure of hypocrisy, the Cave of Thawr, and Allah's acceptance of sincere repentance.", "theme": "True Faith, Repentance & Sincerity", "verse": "O you who believe! Fear Allah and be with those who are truthful. (9:119)"}, {"num": 10, "name": "Yunus", "meaning": "Jonah", "juz": "11", "place": "Mecca", "verses": 109, "summary": "Highlights the mission of the prophets, Allah's mercy and control over creation, and the story of Prophet Yunus (AS) and his people's repentance.", "theme": "Allah's Mercy & the Power of Repentance", "verse": "Had your Lord willed, all those on earth would have believed. (10:99)"}, {"num": 11, "name": "Hud", "meaning": "Hud", "juz": "11–12", "place": "Mecca", "verses": 123, "summary": "Narrates stories of Hud, Nuh, Salih, Ibrahim, Lut, and Shu'ayb (AS), stressing patience, honesty, accountability, and divine mercy.", "theme": "Faith, Perseverance & Divine Justice", "verse": "For every nation is a specified term. (11:49)"}, {"num": 12, "name": "Yusuf", "meaning": "Joseph", "juz": "12–13", "place": "Mecca", "verses": 111, "summary": "Tells the complete story of Prophet Yusuf (AS)—from the well to becoming minister in Egypt—highlighting patience, forgiveness, and Allah's perfect plan.", "theme": "Trusting Allah's Plan & Forgiveness", "verse": "Indeed, Allah does not let the reward of the doers of good be lost. (12:90)"}, {"num": 13, "name": "Ar-Ra'd", "meaning": "The Thunder", "juz": "13", "place": "Medina", "verses": 43, "summary": "Highlights the perfection of creation, the Quran as divine guidance, and the steadfastness of believers who remember Allah.", "theme": "Power of Allah & Divine Revelation", "verse": "The thunder glorifies Him with praise. (13:13)"}, {"num": 14, "name": "Ibrahim", "meaning": "Abraham", "juz": "13", "place": "Mecca", "verses": 52, "summary": "Emphasizes the Quran leading from darkness to light, monotheism, and Prophet Ibrahim's (AS) heartfelt prayers for his family near the Kaaba.", "theme": "The Life, Legacy & Du'as of Ibrahim (AS)", "verse": "My Lord, make me one who establishes prayer, and from my descendants. (14:40)"}, {"num": 15, "name": "Al-Hijr", "meaning": "The Rocky Tract", "juz": "14", "place": "Mecca", "verses": 99, "summary": "Recounts Iblis's defiance, the struggles of past prophets, and Allah's promise to preserve and guard the Quran forever.", "theme": "Prophetic Challenges & Quranic Preservation", "verse": "Indeed, it is We who sent down the Qur'an, and We will be its guardian. (15:9)"}, {"num": 16, "name": "An-Nahl", "meaning": "The Bee", "juz": "14", "place": "Mecca", "verses": 128, "summary": "Draws attention to Allah's blessings in nature—especially the bee—along with halal and haram guidance and the call to gratitude.", "theme": "Signs of Creation & Gratitude", "verse": "And He has subjected to you whatever is in the heavens and earth. (16:13)"}, {"num": 17, "name": "Al-Isra", "meaning": "The Night Journey", "juz": "15", "place": "Mecca", "verses": 111, "summary": "Opens with the miraculous Isra and Mi'raj and sets out core moral guidelines including honoring parents, honesty, and humility.", "theme": "Moral Guidelines & Isra wal Mi'raj", "verse": "And your Lord has decreed that you be good to your parents. (17:23)"}, {"num": 18, "name": "Al-Kahf", "meaning": "The Cave", "juz": "15–16", "place": "Mecca", "verses": 110, "summary": "Shares the stories of the Companions of the Cave, Musa and Khidr, and Dhul-Qarnayn, reminding believers that worldly life is temporary.", "theme": "Faith, Hidden Wisdom & Reliance on Allah", "verse": "And the worldly life is nothing but amusement and play. (18:45)"}, {"num": 19, "name": "Maryam", "meaning": "Mary", "juz": "16", "place": "Mecca", "verses": 98, "summary": "Describes the miraculous birth of Isa (AS) to Maryam (AS) and Prophet Zakariya's (AS) prayer for Yahya (AS), affirming Tawheed.", "theme": "Devotion & Miracles of the Prophets", "verse": "Jesus said, 'Indeed, I am a servant of Allah.' (19:30)"}, {"num": 20, "name": "Taha", "meaning": "Ta-Ha", "juz": "16", "place": "Mecca", "verses": 135, "summary": "Recounts Prophet Musa's (AS) encounter with Pharaoh and the magicians, the splitting of the sea, and the story of Adam (AS).", "theme": "Prophetic Lives & Gentle Speech", "verse": "Speak to him with gentle speech. (20:44)"}, {"num": 21, "name": "Al-Anbiya", "meaning": "The Prophets", "juz": "17", "place": "Mecca", "verses": 112, "summary": "Highlights the lives, patience, and miracles of Ibrahim, Yunus, Dawud, Sulaiman, Ayyub, and many other prophets.", "theme": "Patience & Reliance on Allah", "verse": "We have not sent you except as a mercy to the worlds. (21:107)"}, {"num": 22, "name": "Al-Hajj", "meaning": "The Pilgrimage", "juz": "17", "place": "Medina", "verses": 78, "summary": "Explains the spiritual significance of Hajj, scenes of the Day of Judgment, and permission to stand firm against injustice.", "theme": "Hajj, Accountability & Justice", "verse": "O mankind, fear your Lord. (22:1)"}, {"num": 23, "name": "Al-Mu'minun", "meaning": "The Believers", "juz": "18", "place": "Mecca", "verses": 118, "summary": "Outlines the traits of successful believers, the stages of human creation, and reminders from Prophet Nuh's (AS) story.", "theme": "Traits of the Faithful & Creation", "verse": "Successful indeed are the believers. (23:1)"}, {"num": 24, "name": "An-Nur", "meaning": "The Light", "juz": "18", "place": "Medina", "verses": 64, "summary": "Clears Aisha (RA) from slander and provides guidance on modesty, seeking permission before entering homes, and social decency.", "theme": "Modesty, Honor & Social Decency", "verse": "Allah is the Light of the heavens and the earth. (24:35)"}, {"num": 25, "name": "Al-Furqan", "meaning": "The Criterion", "juz": "19", "place": "Mecca", "verses": 77, "summary": "Presents the Quran as the criterion separating truth from falsehood and refutes doubts about prophethood.", "theme": "Distinguishing Right from Wrong", "verse": "Blessed is He who sent down the Criterion. (25:1)"}, {"num": 26, "name": "Ash-Shu'ara", "meaning": "The Poets", "juz": "19", "place": "Mecca", "verses": 227, "summary": "Recounts Musa (AS) confronting Pharaoh and revisits past nations who rejected Noah, Abraham, Hud, Salih, Lot, and Shu'ayb.", "theme": "Allah's Power & Past Nations", "verse": "Indeed, those who reject the signs of Allah persist in denial. (26:191)"}, {"num": 27, "name": "An-Naml", "meaning": "The Ants", "juz": "19–20", "place": "Mecca", "verses": 93, "summary": "Tells the story of Sulaiman (AS), the ant, the Hudhud bird, and Queen Bilqis, alongside warnings to Thamud and Lut's people.", "theme": "Gratitude, Wisdom & Faith", "verse": "Praise be to Allah; He will show you His signs. (27:93)"}, {"num": 28, "name": "Al-Qasas", "meaning": "The Stories", "juz": "20", "place": "Mecca", "verses": 88, "summary": "Narrates the early life of Musa (AS), his journey to Midian, his marriage, and his mission to confront Pharaoh.", "theme": "Allah's Care & Deliverance", "verse": "Seek the home of the Hereafter through what Allah has given you. (28:77)"}, {"num": 29, "name": "Al-Ankabut", "meaning": "The Spider", "juz": "20–21", "place": "Mecca", "verses": 69, "summary": "Highlights tests of faith, wise dialogue with the People of the Book, and reliance on Allah during hardship.", "theme": "Reliance on Allah & Steadfastness", "verse": "And rely upon Allah; sufficient is Allah as Disposer of affairs. (29:60)"}, {"num": 30, "name": "Ar-Rum", "meaning": "The Romans", "juz": "21", "place": "Mecca", "verses": 60, "summary": "Opens with the prophecy of the Romans' victory and calls humanity to reflect on natural signs like languages, colors, and weather.", "theme": "Signs in Nature & History", "verse": "Of His signs is the diversity of your languages and colors. (30:22)"}, {"num": 31, "name": "Luqman", "meaning": "Luqman", "juz": "21", "place": "Mecca", "verses": 34, "summary": "Presents Luqman's timeless counsel to his son: monotheism, gratitude, respecting parents, prayer, and humility.", "theme": "Wise Counsel & Gratitude", "verse": "O my son, do not associate anything with Allah. (31:13)"}, {"num": 32, "name": "As-Sajdah", "meaning": "The Prostration", "juz": "21", "place": "Mecca", "verses": 30, "summary": "Affirms Allah's creation of the universe, the certainty of resurrection, and the devotion of believers who prostrate.", "theme": "Creation & Life After Death", "verse": "It is He who created the heavens and the earth in six days. (32:4)"}, {"num": 33, "name": "Al-Ahzab", "meaning": "The Confederates", "juz": "21–22", "place": "Medina", "verses": 73, "summary": "Narrates the Battle of the Trench, uncovers hypocrisy, and sets moral guidelines for the community and the Prophet's household.", "theme": "Loyalty, Modesty & Respect", "verse": "Allah and His angels send blessings upon the Prophet. (33:56)"}, {"num": 34, "name": "Saba", "meaning": "Sheba", "juz": "22", "place": "Mecca", "verses": 54, "summary": "Mentions Dawud (AS) and Sulaiman (AS) and warns of the People of Saba whose ingratitude led to their downfall.", "theme": "Gratitude for Blessings", "verse": "Eat from the provision of your Lord and be grateful to Him. (34:15)"}, {"num": 35, "name": "Fatir", "meaning": "The Originator", "juz": "22", "place": "Mecca", "verses": 45, "summary": "Emphasizes Allah as Originator of the heavens and earth, the obedience of angels, and humanity's complete dependence on Him.", "theme": "Creative Power & Monotheism", "verse": "Is there any creator other than Allah? (35:3)"}, {"num": 36, "name": "Yasin", "meaning": "Ya-Sin", "juz": "22–23", "place": "Mecca", "verses": 83, "summary": "Known as the heart of the Quran, affirming prophethood, the believer of the city, signs in creation, and resurrection.", "theme": "Resurrection & Accountability", "verse": "His command when He intends a thing is only to say, 'Be,' and it is. (36:82)"}, {"num": 37, "name": "As-Saffat", "meaning": "Those Who Set the Ranks", "juz": "23", "place": "Mecca", "verses": 182, "summary": "Honors the angels and prophets including Ibrahim's (AS) willingness to sacrifice his son and Musa's (AS) rescue of Bani Israel.", "theme": "Obedience & Supreme Power", "verse": "Peace be upon the messengers. (37:181)"}, {"num": 38, "name": "Sad", "meaning": "The Letter Sad", "juz": "23", "place": "Mecca", "verses": 88, "summary": "Features Dawud (AS), Sulaiman (AS), and Ayyub's (AS) patience, contrasting prophetic humility with arrogance.", "theme": "Faith, Patience & Humility", "verse": "A blessed Book revealed so they may reflect upon its verses. (38:29)"}, {"num": 39, "name": "Az-Zumar", "meaning": "The Groups", "juz": "23–24", "place": "Mecca", "verses": 75, "summary": "Calls to sincere monotheism, offers boundless hope in Allah's forgiveness, and depicts Judgment Day's separate groups.", "theme": "Mercy, Forgiveness & Justice", "verse": "Do not despair of the mercy of Allah. Indeed, Allah forgives all sins. (39:53)"}, {"num": 40, "name": "Ghafir (Al-Mu'min)", "meaning": "The Forgiver", "juz": "24", "place": "Mecca", "verses": 85, "summary": "Tells of the believing man in Pharaoh's court who boldly defended Musa (AS), and reflects on human creation.", "theme": "Allah's Authority & Justice", "verse": "Whoever does righteousness while being a believer will enter Paradise. (40:40)"}, {"num": 41, "name": "Fussilat", "meaning": "Explained in Detail", "juz": "24–25", "place": "Mecca", "verses": 54, "summary": "Affirms the Quran's divine origin and warns of human ingratitude and denial of resurrection.", "theme": "Signs Around & Within Us", "verse": "We will show them Our signs in the horizons and within themselves. (41:53)"}, {"num": 42, "name": "Ash-Shura", "meaning": "Consultation", "juz": "25", "place": "Mecca", "verses": 53, "summary": "Highlights revelation, unity of faith, justice, mercy, and mutual consultation in community life.", "theme": "Unity, Justice & Consultation", "verse": "There is nothing like unto Him. (42:11)"}, {"num": 43, "name": "Az-Zukhruf", "meaning": "Ornaments", "juz": "25", "place": "Mecca", "verses": 89, "summary": "Critiques idol worship and blind imitation of ancestors, recounting Ibrahim's (AS) and Musa's (AS) debates.", "theme": "Wisdom of Revelation", "verse": "Indeed, Allah is my Lord and your Lord, so worship Him. (43:64)"}, {"num": 44, "name": "Ad-Dukhan", "meaning": "The Smoke", "juz": "25", "place": "Mecca", "verses": 59, "summary": "Mentions the blessed night of revelation, the prophesied smoke before the Hour, and Pharaoh's downfall.", "theme": "Signs of Judgment Day", "verse": "Watch for the Day when the sky will bring a visible smoke. (44:10)"}, {"num": 45, "name": "Al-Jathiyah", "meaning": "The Kneeling", "juz": "25", "place": "Mecca", "verses": 37, "summary": "Reflects on natural signs and closes with every nation kneeling before Allah to be judged by its record.", "theme": "Quranic Authority & Justice", "verse": "This is Our record that speaks about you in truth. (45:29)"}, {"num": 46, "name": "Al-Ahqaf", "meaning": "The Sand Dunes", "juz": "26", "place": "Mecca", "verses": 35, "summary": "Recounts Prophet Hud's (AS) warning to 'Aad, stresses honoring parents, and warns of the Hereafter.", "theme": "Honoring Parents & Accountability", "verse": "We have enjoined upon man goodness to parents. (46:15)"}, {"num": 47, "name": "Muhammad", "meaning": "Muhammad", "juz": "26", "place": "Medina", "verses": 38, "summary": "Guides believers on discipline, sincerity, and conduct in war and peace, promising divine support.", "theme": "Victory Through Faith & Obedience", "verse": "If you support Allah, He will support you. (47:7)"}, {"num": 48, "name": "Al-Fath", "meaning": "The Victory", "juz": "26", "place": "Medina", "verses": 29, "summary": "Celebrates the Treaty of Hudaybiyyah as a clear victory achieved through patience and diplomacy.", "theme": "Victory Through Peace & Patience", "verse": "Indeed, We have given you a clear conquest. (48:1)"}, {"num": 49, "name": "Al-Hujurat", "meaning": "The Chambers", "juz": "26", "place": "Medina", "verses": 18, "summary": "Teaches community ethics: avoiding gossip, mockery, and suspicion, verifying news, and upholding brotherhood.", "theme": "Social Ethics & Brotherhood", "verse": "If there comes to you a disobedient one with information, investigate. (49:6)"}, {"num": 50, "name": "Qaf", "meaning": "The Letter Qaf", "juz": "26", "place": "Mecca", "verses": 45, "summary": "Reminds humanity of past nations, resurrection, and Allah's closeness to every soul.", "theme": "Resurrection & Allah's Nearness", "verse": "We are closer to him than his jugular vein. (50:16)"}, {"num": 51, "name": "Adh-Dhariyat", "meaning": "Those Blown by Dust & Wind", "juz": "26–27", "place": "Mecca", "verses": 60, "summary": "Recounts Ibrahim's (AS) angelic guests and the fate of Lut's people, declaring humanity's purpose.", "theme": "The Purpose of Creation", "verse": "I did not create jinn and mankind except to worship Me. (51:56)"}, {"num": 52, "name": "At-Tur", "meaning": "The Mount", "juz": "27", "place": "Mecca", "verses": 49, "summary": "Contrasts the peaceful eternal rewards of Paradise with the punishment of Hellfire.", "theme": "Paradise, Hell & Divine Justice", "verse": "Indeed, the punishment of your Lord will surely come to pass. (52:7)"}, {"num": 53, "name": "An-Najm", "meaning": "The Star", "juz": "27", "place": "Mecca", "verses": 62, "summary": "Affirms the Prophet's (ﷺ) truthfulness and visions during the miraculous night journey.", "theme": "Authenticity of Revelation", "verse": "Your companion has not strayed, nor has he erred. (53:2)"}, {"num": 54, "name": "Al-Qamar", "meaning": "The Moon", "juz": "27", "place": "Mecca", "verses": 55, "summary": "Opens with the splitting of the moon and recounts repeated warnings ignored by past nations.", "theme": "Warnings & Certainty of the Hour", "verse": "The Hour has come near, and the moon has split. (54:1)"}, {"num": 55, "name": "Ar-Rahman", "meaning": "The Most Merciful", "juz": "27", "place": "Medina", "verses": 78, "summary": "Celebrates Allah's countless blessings on humans and jinn with the refrain reminding us to be grateful.", "theme": "Gratitude for Allah's Blessings", "verse": "So which of the favors of your Lord will you deny? (55:13)"}, {"num": 56, "name": "Al-Waqi'ah", "meaning": "The Event", "juz": "27", "place": "Mecca", "verses": 96, "summary": "Divides people on Judgment Day into three groups: the foremost, the right, and the left.", "theme": "Final Destinations & Deeds", "verse": "When the Event occurs... (56:1)"}, {"num": 57, "name": "Al-Hadid", "meaning": "The Iron", "juz": "27", "place": "Medina", "verses": 29, "summary": "Declares Allah's sovereignty, mentions iron as a blessing, and urges generosity over worldly attachment.", "theme": "Spending for the Hereafter", "verse": "And We sent down iron, in which is strong material. (57:25)"}, {"num": 58, "name": "Al-Mujadila", "meaning": "The Pleading Woman", "juz": "28", "place": "Medina", "verses": 22, "summary": "Addresses a woman's plea against Zihar, protecting women's dignity and promoting honest speech.", "theme": "Justice in Marriage & Speech", "verse": "Allah knows whatever is in the heavens and earth. (58:7)"}, {"num": 59, "name": "Al-Hashr", "meaning": "The Exile", "juz": "28", "place": "Medina", "verses": 24, "summary": "Recounts the exile of Banu Nadir, praises the Ansar, and ends with Allah's majestic Names.", "theme": "Brotherhood & Allah's Names", "verse": "He is Allah, than whom there is no deity but Him. (59:22)"}, {"num": 60, "name": "Al-Mumtahina", "meaning": "The Tested Woman", "juz": "28", "place": "Medina", "verses": 13, "summary": "Guides believers on fairness toward peaceful non-Muslims while prioritizing loyalty to faith.", "theme": "Faith, Boundaries & Fairness", "verse": "Allah does not forbid you from being righteous to those who do not fight you. (60:8)"}, {"num": 61, "name": "As-Saff", "meaning": "The Ranks", "juz": "28", "place": "Medina", "verses": 14, "summary": "Calls believers to stand united in ranks and match their actions to their words.", "theme": "Unity & Sincere Commitment", "verse": "O you who believe, why do you say what you do not do? (61:2)"}, {"num": 62, "name": "Al-Jumu'ah", "meaning": "The Friday", "juz": "28", "place": "Medina", "verses": 11, "summary": "Highlights the sanctity of Friday prayer and prioritizing remembrance over worldly trade.", "theme": "Prioritizing Friday Prayer", "verse": "When the call is made for Friday prayer, proceed to Allah's remembrance. (62:9)"}, {"num": 63, "name": "Al-Munafiqun", "meaning": "The Hypocrites", "juz": "28", "place": "Medina", "verses": 11, "summary": "Exposes the behavior of hypocrites and urges charity before death arrives.", "theme": "Sincerity & Charity", "verse": "They say with their tongues what is not in their hearts. (63:1)"}, {"num": 64, "name": "At-Taghabun", "meaning": "The Day of Deception", "juz": "28", "place": "Medina", "verses": 18, "summary": "Reminds believers that wealth and children are tests, and true gain is in the Hereafter.", "theme": "Tests of Worldly Life", "verse": "Your wealth and your children are but a trial. (64:15)"}, {"num": 65, "name": "At-Talaq", "meaning": "Divorce", "juz": "28", "place": "Medina", "verses": 12, "summary": "Outlines fair rulings on divorce and waiting periods (iddah), urging trust in Allah.", "theme": "Justice & Patience in Divorce", "verse": "Whoever is mindful of Allah, He will make a way out for them. (65:2)"}, {"num": 66, "name": "At-Tahrim", "meaning": "Prohibition", "juz": "28", "place": "Medina", "verses": 12, "summary": "Reminds that only Allah defines what is forbidden and presents lessons from righteous women.", "theme": "Obedience to Allah's Limits", "verse": "Protect yourselves and your families from a Fire. (66:6)"}, {"num": 67, "name": "Al-Mulk", "meaning": "Dominion", "juz": "29", "place": "Mecca", "verses": 30, "summary": "Affirms Allah's absolute sovereignty, the wonders of creation, and life and death as a test.", "theme": "Allah's Sovereignty", "verse": "He who created death and life to test which of you is best in deed. (67:2)"}, {"num": 68, "name": "Al-Qalam", "meaning": "The Pen", "juz": "29", "place": "Mecca", "verses": 52, "summary": "Affirms the Prophet's (ﷺ) noble character and warns against arrogance and greed.", "theme": "Noble Character & Patience", "verse": "And indeed, you are of a great moral character. (68:4)"}, {"num": 69, "name": "Al-Haaqqa", "meaning": "The Inevitable", "juz": "29", "place": "Mecca", "verses": 52, "summary": "Depicts the Day of Judgment when deeds are handed in the right or left hand.", "theme": "Reality of Judgment Day", "verse": "The Inevitable Reality: what is the Inevitable Reality? (69:1)"}, {"num": 70, "name": "Al-Ma'arij", "meaning": "The Stairs", "juz": "29", "place": "Mecca", "verses": 44, "summary": "Describes human impatience and praises those steadfast in prayer and charity.", "theme": "Steadfastness & Afterlife", "verse": "Indeed, mankind was created anxious. (70:19)"}, {"num": 71, "name": "Nuh", "meaning": "Noah", "juz": "29", "place": "Mecca", "verses": 28, "summary": "Recounts Prophet Nuh's (AS) tireless call to his people night and day.", "theme": "Perseverance & Supplication", "verse": "My Lord, I have invited my people night and day. (71:5)"}, {"num": 72, "name": "Al-Jinn", "meaning": "The Jinn", "juz": "29", "place": "Mecca", "verses": 28, "summary": "Records how a group of jinn listened to the Quran, believed, and affirmed Allah's greatness.", "theme": "Accountability of the Jinn", "verse": "Indeed, we have heard an amazing Qur'an. (72:1)"}, {"num": 73, "name": "Al-Muzzammil", "meaning": "The One Who Wraps Himself", "juz": "29", "place": "Mecca", "verses": 20, "summary": "Encourages night prayer (Tahajjud) and slow, reflective Quran recitation.", "theme": "Night Worship & Readiness", "verse": "Arise to pray the night, except for a little. (73:2)"}, {"num": 74, "name": "Al-Muddathir", "meaning": "The One Wrapped in Garments", "juz": "29", "place": "Mecca", "verses": 56, "summary": "Calls the Prophet (ﷺ) to rise and warn, stressing purity and consistency in prayer.", "theme": "Prophetic Mission & Purity", "verse": "O you who covers himself, arise and warn. (74:1–2)"}, {"num": 75, "name": "Al-Qiyamah", "meaning": "The Day of Judgment", "juz": "29", "place": "Mecca", "verses": 40, "summary": "Reminds humanity of resurrection and detailed accountability—even fingertips recreated.", "theme": "Resurrection & Accountability", "verse": "I swear by the Day of Resurrection. (75:1)"}, {"num": 76, "name": "Al-Insan", "meaning": "The Human Being", "juz": "29", "place": "Medina", "verses": 31, "summary": "Reflects on human origins and rewards for selfless charity and patience.", "theme": "Moral Responsibility & Reward", "verse": "We feed you only for the countenance of Allah. (76:9)"}, {"num": 77, "name": "Al-Mursalat", "meaning": "The Sent Ones", "juz": "29", "place": "Mecca", "verses": 50, "summary": "Warns of Judgment Day and the consequences of denying Allah's clear signs.", "theme": "Certainty of Resurrection", "verse": "Woe, that Day, to the deniers. (77:15)"}, {"num": 78, "name": "An-Naba", "meaning": "The Tidings", "juz": "30", "place": "Mecca", "verses": 40, "summary": "Points to natural signs as proof of Allah's power and contrasts Paradise with Hell.", "theme": "The Great News of Resurrection", "verse": "About what are they asking? About the great news. (78:1–2)"}, {"num": 79, "name": "An-Nazi'at", "meaning": "Those Who Drag Forth", "juz": "30", "place": "Mecca", "verses": 46, "summary": "Describes angels taking souls, recalls Pharaoh's arrogance, and affirms only Allah knows the Hour.", "theme": "Resurrection & Humility", "verse": "To your Lord is its finality. (79:44)"}, {"num": 80, "name": "Abasa", "meaning": "He Frowned", "juz": "30", "place": "Mecca", "verses": 42, "summary": "Teaches equal dignity for every soul through the incident of the blind companion.", "theme": "Equality & Human Dignity", "verse": "He frowned and turned away. (80:1)"}, {"num": 81, "name": "At-Takwir", "meaning": "The Overthrowing", "juz": "30", "place": "Mecca", "verses": 29, "summary": "Paints vivid cosmic scenes of Judgment Day and confirms the Quran's heavenly origin.", "theme": "Cosmic Upheaval & Truth", "verse": "When the sun is folded up... (81:1)"}, {"num": 82, "name": "Al-Infitar", "meaning": "The Cleaving", "juz": "30", "place": "Mecca", "verses": 19, "summary": "Reminds humanity that appointed angels record every deed.", "theme": "Recording of Deeds", "verse": "O man, what has deceived you concerning your Lord, the Generous? (82:6)"}, {"num": 83, "name": "Al-Mutaffifin", "meaning": "The Defrauders", "juz": "30", "place": "Mecca", "verses": 36, "summary": "Condemns cheating in weights and measures and contrasts Sijjeen with Illiyyin.", "theme": "Honesty in Trade & Justice", "verse": "Woe to those who give less than due. (83:1)"}, {"num": 84, "name": "Al-Inshiqaq", "meaning": "The Splitting", "juz": "30", "place": "Mecca", "verses": 25, "summary": "Describes the sky splitting open and each soul meeting its Lord with its record.", "theme": "Journey to Accountability", "verse": "When the sky has split open... (84:1)"}, {"num": 85, "name": "Al-Buruj", "meaning": "The Mansions of the Stars", "juz": "30", "place": "Mecca", "verses": 22, "summary": "Consoles persecuted believers with the story of the People of the Ditch.", "theme": "Comfort for the Oppressed", "verse": "Indeed, Allah is Witness over all things. (85:9)"}, {"num": 86, "name": "At-Tariq", "meaning": "The Morning Star", "juz": "30", "place": "Mecca", "verses": 17, "summary": "Swears by the sky and piercing star, reminding humans of their creation and return.", "theme": "Allah's Creative Power", "verse": "By the sky and the night comer. (86:1)"}, {"num": 87, "name": "Al-A'la", "meaning": "The Most High", "juz": "30", "place": "Mecca", "verses": 19, "summary": "Glorifies Allah's perfection and calls believers to purify themselves and prepare for the Hereafter.", "theme": "Purification & Remembrance", "verse": "Exalt the name of your Lord, the Most High. (87:1)"}, {"num": 88, "name": "Al-Ghashiyah", "meaning": "The Overwhelming Event", "juz": "30", "place": "Mecca", "verses": 26, "summary": "Contrasts radiant faces in Paradise with downcast faces, pointing to creation as signs.", "theme": "Contrasting Destinies", "verse": "Do they not look at the camels—how they are created? (88:17)"}, {"num": 89, "name": "Al-Fajr", "meaning": "The Dawn", "juz": "30", "place": "Mecca", "verses": 30, "summary": "Recounts arrogant past nations and invites the tranquil soul to enter Paradise.", "theme": "Tests & the Tranquil Soul", "verse": "O reassured soul, return to your Lord. (89:27–28)"}, {"num": 90, "name": "Al-Balad", "meaning": "The City", "juz": "30", "place": "Mecca", "verses": 20, "summary": "Introduces the 'steep path' of freeing captives, feeding the poor, and showing compassion.", "theme": "Choosing the Steep Path", "verse": "We have certainly created man into hardship. (90:4)"}, {"num": 91, "name": "Ash-Shams", "meaning": "The Sun", "juz": "30", "place": "Mecca", "verses": 15, "summary": "Teaches that true success lies in purifying the soul, citing Thamud as a warning.", "theme": "Purifying the Soul", "verse": "He has succeeded who purifies it. (91:9)"}, {"num": 92, "name": "Al-Layl", "meaning": "The Night", "juz": "30", "place": "Mecca", "verses": 21, "summary": "Contrasts generosity and piety with selfishness, showing how choices shape destiny.", "theme": "Choices & Generosity", "verse": "He who gives and fears Allah, We will ease toward ease. (92:5–7)"}, {"num": 93, "name": "Ad-Duha", "meaning": "The Morning Brightness", "juz": "30", "place": "Mecca", "verses": 11, "summary": "Reassures the Prophet (ﷺ) of Allah's constant care and encourages kindness to orphans.", "theme": "Hope & Care for Orphans", "verse": "Your Lord has not forsaken you, nor has He become displeased. (93:3)"}, {"num": 94, "name": "Ash-Sharh", "meaning": "The Relief", "juz": "30", "place": "Mecca", "verses": 8, "summary": "Consoles believers with the enduring promise that ease accompanies every hardship.", "theme": "Ease With Hardship", "verse": "Indeed, with hardship comes ease. (94:6)"}, {"num": 95, "name": "At-Tin", "meaning": "The Fig", "juz": "30", "place": "Mecca", "verses": 8, "summary": "Affirms human dignity created in the best form and Allah's perfect justice.", "theme": "Human Dignity & Justice", "verse": "We have certainly created man in the best of stature. (95:4)"}, {"num": 96, "name": "Al-'Alaq", "meaning": "The Clot", "juz": "30", "place": "Mecca", "verses": 19, "summary": "Marks the first revelation commanding reading, seeking knowledge, and humility.", "theme": "Knowledge & First Revelation", "verse": "Read! In the name of your Lord who created. (96:1)"}, {"num": 97, "name": "Al-Qadr", "meaning": "The Night of Decree", "juz": "30", "place": "Mecca", "verses": 5, "summary": "Honors Laylat al-Qadr—the night the Quran was sent down, better than a thousand months.", "theme": "Virtue of Laylat al-Qadr", "verse": "The Night of Decree is better than a thousand months. (97:3)"}, {"num": 98, "name": "Al-Bayyina", "meaning": "The Evidence", "juz": "30", "place": "Medina", "verses": 8, "summary": "Clarifies the distinction between sincere believers and those who reject clear proof.", "theme": "Clear Proof & Sincerity", "verse": "Worship Allah, being sincere to Him in religion. (98:5)"}, {"num": 99, "name": "Az-Zalzalah", "meaning": "The Earthquake", "juz": "30", "place": "Medina", "verses": 8, "summary": "Shows that even an atom's weight of good or evil will be revealed on Judgment Day.", "theme": "Accountability of Every Deed", "verse": "Whoever does an atom's weight of good will see it. (99:7)"}, {"num": 100, "name": "Al-Adiyat", "meaning": "The Courser", "juz": "30", "place": "Mecca", "verses": 11, "summary": "Uses galloping steeds to highlight human ingratitude and attachment to wealth.", "theme": "Gratitude vs. Greed", "verse": "Indeed, mankind is ungrateful to his Lord. (100:6)"}, {"num": 101, "name": "Al-Qari'ah", "meaning": "The Striking Calamity", "juz": "30", "place": "Mecca", "verses": 11, "summary": "Describes the weighing of deeds when heavy scales lead to a pleasant life.", "theme": "Weighing of Deeds", "verse": "As for one whose scales are heavy... (101:6)"}, {"num": 102, "name": "At-Takathur", "meaning": "The Competition in Wealth", "juz": "30", "place": "Mecca", "verses": 8, "summary": "Warns against worldly rivalry distracting us from the Hereafter.", "theme": "Avoiding Material Distraction", "verse": "Competition in worldly increase diverts you. (102:1)"}, {"num": 103, "name": "Al-Asr", "meaning": "The Epoch", "juz": "30", "place": "Mecca", "verses": 3, "summary": "Sums up human success: faith, righteous deeds, truth, and patience.", "theme": "The Value of Time", "verse": "By time, indeed, mankind is in loss. (103:1–2)"}, {"num": 104, "name": "Al-Humazah", "meaning": "The Slanderer", "juz": "30", "place": "Mecca", "verses": 9, "summary": "Warns against backbiting, mocking others, and hoarding wealth arrogantly.", "theme": "Against Slander & Arrogance", "verse": "Woe to every scorner and mocker. (104:1)"}, {"num": 105, "name": "Al-Fil", "meaning": "The Elephant", "juz": "30", "place": "Mecca", "verses": 5, "summary": "Recalls Allah protecting the Kaaba from Abraha's army with flocks of birds.", "theme": "Protection of the Kaaba", "verse": "He sent against them birds in flocks. (105:3)"}, {"num": 106, "name": "Quraysh", "meaning": "The Quraysh", "juz": "30", "place": "Mecca", "verses": 4, "summary": "Calls the Quraysh to worship the Lord of the Kaaba in gratitude for safety and provision.", "theme": "Gratitude & Worship", "verse": "Let them worship the Lord of this House. (106:3)"}, {"num": 107, "name": "Al-Ma'un", "meaning": "Small Kindnesses", "juz": "30", "place": "Mecca", "verses": 7, "summary": "Connects true faith to caring for orphans, feeding the poor, and sincerity in prayer.", "theme": "Social Responsibility & Sincerity", "verse": "That is the one who repulses the orphan. (107:2)"}, {"num": 108, "name": "Al-Kawthar", "meaning": "Abundance", "juz": "30", "place": "Mecca", "verses": 3, "summary": "Declares the gift of Al-Kawthar to the Prophet (ﷺ) and calls for prayer and sacrifice.", "theme": "Abundance & Gratitude", "verse": "Indeed, We have granted you Al-Kawthar. (108:1)"}, {"num": 109, "name": "Al-Kafirun", "meaning": "The Disbelievers", "juz": "30", "place": "Mecca", "verses": 6, "summary": "Affirms uncompromising commitment to Tawheed and religious integrity.", "theme": "Religious Integrity", "verse": "For you is your religion, and for me is my religion. (109:6)"}, {"num": 110, "name": "An-Nasr", "meaning": "The Divine Help", "juz": "30", "place": "Medina", "verses": 3, "summary": "Teaches humility, praise, and seeking forgiveness in moments of victory.", "theme": "Humility in Victory", "verse": "When the victory of Allah has come... (110:1)"}, {"num": 111, "name": "Al-Masad", "meaning": "May the Hands Perish", "juz": "30", "place": "Mecca", "verses": 5, "summary": "Declares that wealth and status cannot protect those who oppose truth.", "theme": "Divine Justice", "verse": "May the hands of Abu Lahab be ruined. (111:1)"}, {"num": 112, "name": "Al-Ikhlas", "meaning": "Sincerity", "juz": "30", "place": "Mecca", "verses": 4, "summary": "A pure declaration of Allah's absolute oneness, eternity, and uniqueness.", "theme": "Absolute Oneness of Allah", "verse": "Say: He is Allah, One. (112:1)"}, {"num": 113, "name": "Al-Falaq", "meaning": "The Daybreak", "juz": "30", "place": "Mecca", "verses": 5, "summary": "Seeks Allah's refuge from external harms: darkness, witchcraft, and envy.", "theme": "Protection from External Evils", "verse": "Say: I seek refuge in the Lord of daybreak. (113:1)"}, {"num": 114, "name": "An-Nas", "meaning": "Mankind", "juz": "30", "place": "Mecca", "verses": 6, "summary": "Seeks Allah's refuge from internal whispers of Shaytan among jinn and humankind.", "theme": "Protection from Whispers", "verse": "Say: I seek refuge in the Lord of mankind. (114:1)"}];
+
+
+    const QMS_SURAH_PAGES = {"1": [2], "2": [3, 4, 5, 6, 7, 8, 9, 10], "3": [11, 12, 13], "4": [14, 15, 16], "5": [17, 18], "6": [19, 20], "7": [21, 22], "8": [23, 24], "9": [25, 26], "10": [27], "11": [28], "12": [29, 30], "13": [31], "14": [32], "15": [33], "16": [34], "17": [35], "18": [36, 37], "19": [38], "20": [39], "21": [40], "22": [41], "23": [42], "24": [43], "25": [44, 45], "26": [46], "27": [47, 48], "28": [49], "29": [50], "30": [51], "31": [52], "32": [53], "33": [54, 55], "34": [56], "35": [57], "36": [58, 59], "37": [60], "38": [61], "39": [62, 63], "40": [64], "41": [65, 66], "42": [67], "43": [68], "44": [69], "45": [70], "46": [71], "47": [72], "48": [73], "49": [74], "50": [75], "51": [76, 77], "52": [78], "53": [79], "54": [80], "55": [81], "56": [82], "57": [83], "58": [84], "59": [85], "60": [86], "61": [87], "62": [88], "63": [89], "64": [90], "65": [91], "66": [92], "67": [93], "68": [94], "69": [95], "70": [96], "71": [97], "72": [98], "73": [99], "74": [100], "75": [101], "76": [102], "77": [103], "78": [104], "79": [105], "80": [106], "81": [107], "82": [108], "83": [109], "84": [110], "85": [111], "86": [112], "87": [113], "88": [114], "89": [115], "90": [116], "91": [117], "92": [118], "93": [119], "94": [120], "95": [121], "96": [122], "97": [123], "98": [124], "99": [125], "100": [126], "101": [127], "102": [128], "103": [129], "104": [130], "105": [131], "106": [132], "107": [133], "108": [134], "109": [135], "110": [136], "111": [137], "112": [138], "113": [139], "114": [140]};
+    let qmsModalState = { surahNum: 1, pages: [], index: 0 };
+
+    function openQmsPage(surahNum) {
+      const s = QURAN_SIMPLE_DATA.find(x => x.num === surahNum);
+      const pages = QMS_SURAH_PAGES[surahNum] || [];
+      if (!pages.length) return;
+      qmsModalState = { surahNum, pages, index: 0 };
+      document.getElementById('qmsModalTitle').textContent = s ? `Surah ${s.num} — ${s.name}` : `Surah ${surahNum}`;
+      document.getElementById('qmsModalSub').textContent = s ? `"${s.meaning}" · Juz ${s.juz} · ${s.place}` : 'Quran Made Simple';
+      updateQmsModalView();
+      document.getElementById('qmsPageModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateQmsModalView() {
+      const { pages, index } = qmsModalState;
+      const pNum = pages[index];
+      const imgPath = `pages/page-${String(pNum).padStart(3, '0')}.webp`;
+      const img = document.getElementById('qmsModalImg');
+      img.src = imgPath;
+      img.alt = `Quran Made Simple page ${pNum}`;
+      document.getElementById('qmsPageCounter').textContent = `Page ${index + 1} of ${pages.length} (PDF p.${pNum})`;
+      document.getElementById('qmsPrevPageBtn').disabled = index <= 0;
+      document.getElementById('qmsNextPageBtn').disabled = index >= pages.length - 1;
+    }
+
+    function stepQmsPage(delta) {
+      const next = qmsModalState.index + delta;
+      if (next >= 0 && next < qmsModalState.pages.length) {
+        qmsModalState.index = next;
+        updateQmsModalView();
+      }
+    }
+
+    function closeQmsPageModal() {
+      document.getElementById('qmsPageModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('qmsPageModal').addEventListener('click', (e) => {
+      if (e.target.id === 'qmsPageModal') closeQmsPageModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('qmsPageModal');
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeQmsPageModal();
+      if (e.key === 'ArrowLeft') stepQmsPage(-1);
+      if (e.key === 'ArrowRight') stepQmsPage(1);
+    });
+
+    function openQuranSimple() {
+      stopTimer();
+      const juzSelect = document.getElementById('qmsJuzFilter');
+      if (juzSelect && juzSelect.options.length <= 1) {
+        for (let i = 1; i <= 30; i++) {
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = `Juz ${i}`;
+          juzSelect.appendChild(opt);
+        }
+      }
+      renderQuranSimple();
+      switchScreen('quranSimpleScreen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function qmsMatchesJuz(juzStr, filterVal) {
+      if (filterVal === 'all') return true;
+      const target = parseInt(filterVal, 10);
+      if (juzStr.includes('–')) {
+        const [a, b] = juzStr.split('–').map(x => parseInt(x.trim(), 10));
+        return target >= a && target <= b;
+      }
+      return parseInt(juzStr.trim(), 10) === target;
+    }
+
+    function renderQuranSimple() {
+      const query = (document.getElementById('qmsSearchInput').value || '').trim().toLowerCase();
+      const juzFilter = document.getElementById('qmsJuzFilter').value;
+      const placeFilter = document.getElementById('qmsPlaceFilter').value;
+      const grid = document.getElementById('qmsGrid');
+      const empty = document.getElementById('qmsEmpty');
+      const badge = document.getElementById('qmsCountBadge');
+
+      const filtered = QURAN_SIMPLE_DATA.filter(s => {
+        if (!qmsMatchesJuz(s.juz, juzFilter)) return false;
+        if (placeFilter !== 'all' && s.place !== placeFilter) return false;
+        if (!query) return true;
+        return (
+          String(s.num) === query ||
+          s.name.toLowerCase().includes(query) ||
+          s.meaning.toLowerCase().includes(query) ||
+          s.theme.toLowerCase().includes(query) ||
+          s.summary.toLowerCase().includes(query)
+        );
+      });
+
+      badge.textContent = `${filtered.length} / 114 Surahs`;
+      grid.innerHTML = '';
+      empty.classList.toggle('hidden', filtered.length > 0);
+
+      filtered.forEach(s => {
+        const card = document.createElement('article');
+        card.className = 'glass-card border border-stone-200/90 hover:border-goldWarm/70 rounded-3xl p-5 sm:p-6 shadow-soft transition-all duration-200 flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-emeraldDeep text-goldLight font-bold text-sm flex items-center justify-center shrink-0">${s.num}</span>
+                <div>
+                  <h3 class="font-serifDisplay text-2xl font-bold text-stone-900 leading-tight">Surah ${s.name}</h3>
+                  <p class="text-xs font-medium text-goldWarm">"${s.meaning}"</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-1 shrink-0">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emeraldSoft text-emeraldDeep">Juz ${s.juz}</span>
+                <span class="text-[11px] font-medium text-stone-500">${s.place} · ${s.verses} verses</span>
+              </div>
+            </div>
+            <p class="text-sm text-stone-700 leading-relaxed mb-3">${s.summary}</p>
+            <div class="bg-goldLight/70 border border-goldWarm/30 rounded-2xl p-3.5 text-xs sm:text-sm text-amber-950 italic">
+              "${s.verse}"
+            </div>
+          </div>
+          <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-emeraldDeep/90">✦ ${s.theme}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="openQmsPage(${s.num})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-goldLight border border-goldWarm/40 text-amber-950 font-semibold hover:bg-amber-100 transition-colors">
+                <span>🖼</span>
+                <span>View Page${(QMS_SURAH_PAGES[s.num] || []).length > 1 ? `s (${(QMS_SURAH_PAGES[s.num] || []).length})` : ''}</span>
+              </button>
+              <a href="https://quran.com/${s.num}" target="_blank" rel="noopener noreferrer" class="font-semibold text-emeraldDeep hover:underline px-1">Read ↗</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+  </script>
+</body>
+</html>
