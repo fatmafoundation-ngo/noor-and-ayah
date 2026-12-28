@@ -147,18 +147,9 @@
 
       <!-- Right Side Controls: Language Switcher + Badges -->
       <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
-        <!-- Daily Recite Header Button -->
-        <button type="button" onclick="openDailyRecite()" class="inline-flex items-center gap-1.5 bg-emeraldDeep text-goldLight hover:bg-emeraldHover px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-xs transition-colors">
-          <span>📿</span>
-          <span id="navDailyReciteLabel">Morning Recite</span>
-        </button>
-          <!-- English-only interface -->
-          <button type="button" onclick="openNightRecite()" class="inline-flex items-center gap-1.5 bg-stone-800 text-white hover:bg-stone-700 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold">🌙 Night Recite</button>
-          <button type="button" onclick="openRecommendedRecite()" class="inline-flex items-center gap-1.5 bg-goldLight border border-goldWarm/40 text-amber-950 hover:bg-amber-100 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors">⭐ Recommended Surahs</button>
-          <button type="button" onclick="openQuranSimple()" class="inline-flex items-center gap-1.5 bg-emeraldSoft border border-emeraldDeep/20 text-emeraldDeep hover:bg-emeraldDeep hover:text-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors">📚 Quran Made Simple</button>
         <!-- Streak / Total Score Badges -->
         <div class="flex items-center gap-1.5 bg-goldLight border border-goldWarm/30 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-amber-900 shadow-xs">
-          <span>🔥</span>
+          <span>🌸</span>
           <span id="streakCount">1</span>
           <span id="streakLabel" class="hidden md:inline font-medium text-amber-800/80">day streak</span>
         </div>
@@ -936,18 +927,6 @@
     // Categories
     const CATEGORIES = [
       {
-        id: 'all',
-        icon: '✨',
-        difficulty: 'All Levels',
-        name: { en: 'All Categories' },
-        subtitle: { en: 'Mixed Challenge' },
-        description: {
-          en: 'A balanced mix of questions spanning belief, Quran, Seerah, Fiqh, and Hadith.',
-
-
-        },
-      },
-      {
         id: 'aqeedah',
         icon: '🕌',
         difficulty: 'Beginner',
@@ -1003,8 +982,16 @@
         subtitle: { en: 'Tradition & Heritage' },
         description: {
           en: 'Authentic narrations, the Rightly Guided Caliphs, and pivotal historical events.',
-
-
+        },
+      },
+      {
+        id: 'family',
+        icon: '🏡',
+        difficulty: 'Beginner',
+        name: { en: "Prophet’s (ﷺ) Family & Life" },
+        subtitle: { en: 'Ahl al-Bayt & Lineage' },
+        description: {
+          en: 'Parents, grandfather, wives, daughters, sons, and key milestones from Makkah to Madinah.',
         },
       },
     ];
@@ -1480,6 +1467,295 @@
 
         },
       },
+      // --- Additional Seerah & Prophets ---
+      {
+        id: 'sr5', category: 'seerah', difficulty: 'Beginner', correctIndex: 0,
+        question: { en: 'Which Prophet (peace be upon him) was gifted with a staff that turned into a serpent by Allah’s permission?' },
+        options: { en: ['Prophet Musa (AS)', 'Prophet Isa (AS)', 'Prophet Yusuf (AS)', 'Prophet Nuh (AS)'] },
+        explanation: { en: 'Allah granted Prophet Musa (peace be upon him) the miracle of his staff transforming into a moving serpent as a clear sign before Pharaoh and his court.' },
+        source: { en: 'Surah Taha 20:17–21; Surah Ash-Shu‘ara 26:32' },
+      },
+      {
+        id: 'sr6', category: 'seerah', difficulty: 'Intermediate', correctIndex: 2,
+        question: { en: 'What was the name of the Prophet’s (ﷺ) she-camel that led the way to where Masjid an-Nabawi was built in Madinah?' },
+        options: { en: ['Buraq', 'Duldul', 'Al-Qaswa', 'Ya‘fur'] },
+        explanation: { en: 'Upon arriving in Madinah during the Hijrah, the Prophet (ﷺ) let his camel Al-Qaswa walk freely, saying she was guided by Allah’s command. Where she knelt, Masjid an-Nabawi was built.' },
+        source: { en: 'Sahih al-Bukhari 3906; 428' },
+      },
+      {
+        id: 'sr7', category: 'seerah', difficulty: 'Beginner', correctIndex: 1,
+        question: { en: 'Which Prophet (peace be upon him) is known as "Khalilullah" (the Close Friend of Allah)?' },
+        options: { en: ['Prophet Dawud (AS)', 'Prophet Ibrahim (AS)', 'Prophet Adam (AS)', 'Prophet Sulaiman (AS)'] },
+        explanation: { en: 'Allah explicitly honored Prophet Ibrahim (peace be upon him) with the title Khalilullah because of his complete devotion, sacrifice, and unwavering monotheism.' },
+        source: { en: 'Surah An-Nisa 4:125' },
+      },
+      {
+        id: 'sr8', category: 'seerah', difficulty: 'Intermediate', correctIndex: 3,
+        question: { en: 'For how many years did Prophet Nuh (peace be upon him) preach to his people before the great flood?' },
+        options: { en: ['120 years', '300 years', '500 years', '950 years'] },
+        explanation: { en: 'The Quran mentions that Prophet Nuh (peace be upon him) remained among his people calling them to Allah for one thousand years less fifty years (950 years).' },
+        source: { en: 'Surah Al-Ankabut 29:14' },
+      },
+      {
+        id: 'sr9', category: 'seerah', difficulty: 'Intermediate', correctIndex: 0,
+        question: { en: 'Which Prophet (peace be upon him) was swallowed by a great fish and praised Allah from its belly?' },
+        options: { en: ['Prophet Yunus (AS)', 'Prophet Ayyub (AS)', 'Prophet Ilyas (AS)', 'Prophet Zakariya (AS)'] },
+        explanation: { en: 'After leaving his town before receiving Allah’s command, Prophet Yunus (peace be upon him) was swallowed by a great fish. He made the famous dua: "La ilaha illa Anta, Subhanaka inni kuntu minaz-zalimin."' },
+        source: { en: 'Surah Al-Anbiya 21:87–88; Surah As-Saffat 37:139–144' },
+      },
+      {
+        id: 'sr10', category: 'seerah', difficulty: 'Advanced', correctIndex: 2,
+        question: { en: 'In which Islamic year did the Treaty of Hudaybiyyah take place?' },
+        options: { en: ['2 AH', '4 AH', '6 AH', '8 AH'] },
+        explanation: { en: 'Signed in Dhul Qi‘dah 6 AH (628 CE), the Treaty of Hudaybiyyah established a peaceful truce that allowed Islam to spread widely and was described in the Quran as a "clear victory."' },
+        source: { en: 'Sahih al-Bukhari 2731; Surah Al-Fath 48:1' },
+      },
+
+      // --- Additional Hadith & Islamic History ---
+      {
+        id: 'hd5', category: 'hadith', difficulty: 'Beginner', correctIndex: 1,
+        question: { en: 'Which companion is the most prolific narrator of Hadith, having narrated over 5,300 narrations?' },
+        options: { en: ['Anas ibn Malik (RA)', 'Abu Hurayrah (RA)', 'Abdullah ibn Abbas (RA)', 'Aisha bint Abi Bakr (RA)'] },
+        explanation: { en: 'Abu Hurayrah (may Allah be pleased with him) devoted his life to accompanying the Prophet (ﷺ) and memorizing his sayings, making him the most abundant narrator in authentic Hadith collections.' },
+        source: { en: 'Sahih al-Bukhari 118–119' },
+      },
+      {
+        id: 'hd6', category: 'hadith', difficulty: 'Intermediate', correctIndex: 0,
+        question: { en: 'In the Hadith "The best of you are those who learn the Quran and..." how does it end?' },
+        options: { en: ['"...teach it."', '"...memorize all of it."', '"...recite it loudly."', '"...write it down."'] },
+        explanation: { en: 'Narrated by Uthman ibn Affan (RA), the Prophet (ﷺ) highlighted both learning the Quran and sharing its knowledge with others as the highest virtue.' },
+        source: { en: 'Sahih al-Bukhari 5027' },
+      },
+      {
+        id: 'hd7', category: 'hadith', difficulty: 'Intermediate', correctIndex: 2,
+        question: { en: 'Which battle, fought in 2 AH during Ramadan, was the first major military victory for the Muslims?' },
+        options: { en: ['Battle of Uhud', 'Battle of the Trench (Khandaq)', 'Battle of Badr', 'Battle of Khaybar'] },
+        explanation: { en: 'The Battle of Badr took place on the 17th of Ramadan in 2 AH. Despite being heavily outnumbered, the Muslims achieved a decisive victory by Allah’s help.' },
+        source: { en: 'Surah Aal-Imran 3:123; Sahih al-Bukhari 3953' },
+      },
+      {
+        id: 'hd8', category: 'hadith', difficulty: 'Beginner', correctIndex: 3,
+        question: { en: 'Which phrase completes the Hadith: "None of you truly believes until he loves for his brother..."?' },
+        options: { en: ['"...what he fears for himself."', '"...wealth and status."', '"...victory in debate."', '"...what he loves for himself."'] },
+        explanation: { en: 'Narrated by Anas ibn Malik (RA), this foundational Hadith teaches empathy, sincerity, and wanting goodness for fellow believers just as one desires it for oneself.' },
+        source: { en: 'Sahih al-Bukhari 13; Sahih Muslim 45' },
+      },
+      {
+        id: 'hd9', category: 'hadith', difficulty: 'Intermediate', correctIndex: 1,
+        question: { en: 'Who suggested digging a trench around Madinah before the Battle of the Confederates (Ahzab)?' },
+        options: { en: ['Khalid ibn al-Walid (RA)', 'Salman al-Farisi (RA)', 'Sa‘d ibn Mu‘adh (RA)', 'Bilal ibn Rabah (RA)'] },
+        explanation: { en: 'Salman al-Farisi (RA) proposed the Persian defensive strategy of digging a trench (khandaq) on the exposed northern side of Madinah, which successfully halted the advancing coalition.' },
+        source: { en: 'Sahih al-Bukhari 4101–4102' },
+      },
+      {
+        id: 'hd10', category: 'hadith', difficulty: 'Advanced', correctIndex: 0,
+        question: { en: 'Which Hadith collection is universally recognized alongside Sahih al-Bukhari as the two most authentic books after the Quran?' },
+        options: { en: ['Sahih Muslim', 'Sunan Abu Dawud', 'Jami‘ at-Tirmidhi', 'Sunan an-Nasa’i'] },
+        explanation: { en: 'Compiled by Imam Muslim ibn al-Hajjaj, Sahih Muslim and Sahih al-Bukhari together are known as "as-Sahihayn" (the two authentic collections).' },
+        source: { en: 'Consensus of Hadith Scholars (as-Sahihayn)' },
+      },
+      // --- Additional Foundations & Aqeedah ---
+      {
+        id: 'aq5', category: 'aqeedah', difficulty: 'Beginner', correctIndex: 0,
+        question: { en: 'What is the highest level of faith in Islam, described as worshipping Allah as though you see Him?' },
+        options: { en: ['Ihsan', 'Islam', 'Iman', 'Taqwa'] },
+        explanation: { en: 'In the Hadith of Jibreel, the Prophet (ﷺ) defined Ihsan as worshipping Allah as if you see Him, and knowing that even if you do not see Him, He sees you.' },
+        source: { en: 'Sahih al-Bukhari 50; Sahih Muslim 8' },
+      },
+      {
+        id: 'aq6', category: 'aqeedah', difficulty: 'Beginner', correctIndex: 2,
+        question: { en: 'Which divine scripture was revealed to Prophet Musa (peace be upon him)?' },
+        options: { en: ['Zabur (Psalms)', 'Injeel (Gospel)', 'Tawrah (Torah)', 'Suhuf of Ibrahim'] },
+        explanation: { en: 'Allah revealed the Tawrah to Prophet Musa (AS) as guidance and light for the Children of Israel.' },
+        source: { en: 'Surah Al-Ma’idah 5:44' },
+      },
+      {
+        id: 'aq7', category: 'aqeedah', difficulty: 'Intermediate', correctIndex: 1,
+        question: { en: 'Which angel is responsible for blowing the trumpet (Sur) to signal the Day of Judgment?' },
+        options: { en: ['Angel Mikaeel', 'Angel Israfeel', 'Angel Jibreel', 'Angel Malik'] },
+        explanation: { en: 'Angel Israfeel (peace be upon him) is entrusted with blowing the trumpet (Sur) by Allah’s command to mark the end of the world and the resurrection.' },
+        source: { en: 'Surah Az-Zumar 39:68; Sahih Muslim 770' },
+      },
+      {
+        id: 'aq8', category: 'aqeedah', difficulty: 'Intermediate', correctIndex: 3,
+        question: { en: 'What are the two honourable angels who record a person’s good and bad deeds called in the Quran?' },
+        options: { en: ['Munkar and Nakir', 'Harut and Marut', 'Malik and Ridwan', 'Kiraman Katibin'] },
+        explanation: { en: 'The Quran describes the recording angels as "Kiraman Katibin" (noble recorders) who know and write down all that we do.' },
+        source: { en: 'Surah Al-Infitar 82:10–12' },
+      },
+      {
+        id: 'aq9', category: 'aqeedah', difficulty: 'Intermediate', correctIndex: 0,
+        question: { en: 'What does belief in "Qadar" (Divine Decree) affirm?' },
+        options: { en: ['Allah’s complete knowledge, writing, will, and creation of all things', 'Humans have no moral responsibility', 'Only good events are known to Allah', 'Dua cannot change anything'] },
+        explanation: { en: 'Belief in Qadar affirms that Allah knows everything, has written it, wills what occurs, and created everything, while humans still possess free will and accountability for their choices.' },
+        source: { en: 'Surah Al-Qamar 54:49; Sahih Muslim 8' },
+      },
+      {
+        id: 'aq10', category: 'aqeedah', difficulty: 'Advanced', correctIndex: 2,
+        question: { en: 'How many Names of Allah did the Prophet (ﷺ) mention in the Hadith encouraging believers to learn and act upon them to enter Paradise?' },
+        options: { en: ['40', '77', '99', '114'] },
+        explanation: { en: 'The Prophet (ﷺ) taught that Allah has ninety-nine Names (one hundred less one), and whoever learns, understands, and lives by them will enter Paradise.' },
+        source: { en: 'Sahih al-Bukhari 2736; Sahih Muslim 2677' },
+      },
+
+      // --- Additional Quranic Studies ---
+      {
+        id: 'qr5', category: 'quran', difficulty: 'Beginner', correctIndex: 2,
+        question: { en: 'How many Surahs (chapters) are there in the Noble Quran?' },
+        options: { en: ['99', '110', '114', '120'] },
+        explanation: { en: 'The Noble Quran consists of 114 Surahs arranged across 30 Juz, beginning with Surah Al-Fatihah and ending with Surah An-Nas.' },
+        source: { en: 'Standard Mushaf (Al-Fatihah 1 to An-Nas 114)' },
+      },
+      {
+        id: 'qr6', category: 'quran', difficulty: 'Beginner', correctIndex: 0,
+        question: { en: 'Which Surah is the shortest in the Quran, consisting of only three verses?' },
+        options: { en: ['Surah Al-Kawthar', 'Surah Al-Ikhlas', 'Surah An-Nasr', 'Surah Al-Asr'] },
+        explanation: { en: 'Surah Al-Kawthar (Chapter 108) is the shortest Surah in the Quran by word count and has 3 verses announcing abundant goodness to the Prophet (ﷺ).' },
+        source: { en: 'Surah Al-Kawthar 108:1–3' },
+      },
+      {
+        id: 'qr7', category: 'quran', difficulty: 'Intermediate', correctIndex: 1,
+        question: { en: 'Which Surah is famously described in Hadith as being equivalent to one-third of the Quran in reward?' },
+        options: { en: ['Surah Al-Fatihah', 'Surah Al-Ikhlas', 'Surah Yasin', 'Surah Al-Mulk'] },
+        explanation: { en: 'The Prophet (ﷺ) confirmed that Surah Al-Ikhlas equals one-third of the Quran because it summarizes pure Tawheed (the Oneness of Allah).' },
+        source: { en: 'Sahih al-Bukhari 5013; Sahih Muslim 811' },
+      },
+      {
+        id: 'qr8', category: 'quran', difficulty: 'Intermediate', correctIndex: 3,
+        question: { en: 'Which Surah is uniquely recommended in Hadith to be recited every Friday for light and protection?' },
+        options: { en: ['Surah Ar-Rahman', 'Surah Al-Waqi‘ah', 'Surah Al-Mulk', 'Surah Al-Kahf'] },
+        explanation: { en: 'Authentic narrations encourage reciting Surah Al-Kahf on Fridays, promising a light that shines for the believer from one Friday to the next.' },
+        source: { en: 'Sunan al-Kubra (al-Bayhaqi); Sahih al-Jami‘ 6470' },
+      },
+      {
+        id: 'qr9', category: 'quran', difficulty: 'Intermediate', correctIndex: 0,
+        question: { en: 'In which Surah does the Basmalah ("Bismillahir-Rahmanir-Rahim") appear twice—once at the start and once inside a verse?' },
+        options: { en: ['Surah An-Naml', 'Surah At-Tawbah', 'Surah Hud', 'Surah Al-Baqarah'] },
+        explanation: { en: 'Surah An-Naml (Chapter 27) begins with the Basmalah and also includes it in verse 30 inside Prophet Sulaiman’s (AS) letter to Queen Bilqis.' },
+        source: { en: 'Surah An-Naml 27:30' },
+      },
+      {
+        id: 'qr10', category: 'quran', difficulty: 'Advanced', correctIndex: 2,
+        question: { en: 'Approximately over how many years was the Quran gradually revealed to Prophet Muhammad (ﷺ)?' },
+        options: { en: ['10 years', '15 years', '23 years', '30 years'] },
+        explanation: { en: 'The Quran was revealed gradually over approximately 23 years—13 years in Makkah and 10 years in Madinah—to strengthen hearts and guide real-life situations.' },
+        source: { en: 'Surah Al-Isra 17:106; Sahih al-Bukhari 4986' },
+      },
+
+      // --- Additional Fiqh ---
+      {
+        id: 'fq5', category: 'fiqh', difficulty: 'Beginner', correctIndex: 1,
+        question: { en: 'What is the dry purification performed with clean earth or dust when water is unavailable or harmful?' },
+        options: { en: ['Ghusl', 'Tayammum', 'Masah', 'Istinja'] },
+        explanation: { en: 'Allah made Tayammum a mercy in place of Wudu or Ghusl when a person cannot find water or cannot use it due to illness.' },
+        source: { en: 'Surah Al-Ma’idah 5:6; Sahih al-Bukhari 335' },
+      },
+      {
+        id: 'fq6', category: 'fiqh', difficulty: 'Beginner', correctIndex: 0,
+        question: { en: 'Which obligatory charity is paid at the end of Ramadan before the Eid al-Fitr prayer?' },
+        options: { en: ['Zakat al-Fitr (Fitrana)', 'Kaffarah', 'Ushr', 'Sadaqah Jariyah'] },
+        explanation: { en: 'Zakat al-Fitr purifies the fasting person’s fast from idle speech and ensures the poor can also celebrate Eid with food.' },
+        source: { en: 'Sahih al-Bukhari 1503; Sunan Abu Dawud 1609' },
+      },
+      {
+        id: 'fq7', category: 'fiqh', difficulty: 'Intermediate', correctIndex: 2,
+        question: { en: 'What is the name of the special nightly voluntary prayer performed during the month of Ramadan?' },
+        options: { en: ['Duha', 'Istikhara', 'Tarawih', 'Kusuf'] },
+        explanation: { en: 'Tarawih is performed after the Isha prayer during Ramadan. The Prophet (ﷺ) taught that whoever stands in prayer during Ramadan with faith and hope of reward will have past sins forgiven.' },
+        source: { en: 'Sahih al-Bukhari 37; 2008' },
+      },
+      {
+        id: 'fq8', category: 'fiqh', difficulty: 'Intermediate', correctIndex: 3,
+        question: { en: 'In Hajj, standing in the plain of Arafah (Wuquf) takes place on which day of Dhul Hijjah?' },
+        options: { en: ['7th of Dhul Hijjah', '8th of Dhul Hijjah', '10th of Dhul Hijjah', '9th of Dhul Hijjah'] },
+        explanation: { en: 'Standing at Arafah on the 9th of Dhul Hijjah is the essential pillar of Hajj; the Prophet (ﷺ) stated, "Hajj is Arafah."' },
+        source: { en: 'Jami‘ at-Tirmidhi 889; Sunan Abu Dawud 1949' },
+      },
+      {
+        id: 'fq9', category: 'fiqh', difficulty: 'Intermediate', correctIndex: 1,
+        question: { en: 'Which prayer is performed specifically to seek Allah’s guidance when facing a difficult or important decision?' },
+        options: { en: ['Salat al-Hajah', 'Salat al-Istikhara', 'Salat al-Witr', 'Salat al-Awwabin'] },
+        explanation: { en: 'The Prophet (ﷺ) taught his companions the two-rak‘ah prayer and dua of Istikhara so believers ask Allah for what is best in their worldly life and Hereafter.' },
+        source: { en: 'Sahih al-Bukhari 1166' },
+      },
+      {
+        id: 'fq10', category: 'fiqh', difficulty: 'Advanced', correctIndex: 0,
+        question: { en: 'What is the Arabic term for a continuous charity whose reward remains even after a person passes away?' },
+        options: { en: ['Sadaqah Jariyah', 'Fard Kifayah', 'Nisab', 'Fidyah'] },
+        explanation: { en: 'The Prophet (ﷺ) taught that when a person dies, their deeds end except for three things: ongoing charity (Sadaqah Jariyah), beneficial knowledge, or a righteous child who prays for them.' },
+        source: { en: 'Sahih Muslim 1631' },
+      },
+      // --- Prophet's (ﷺ) Family & Lineage ---
+      {
+        id: 'fm1', category: 'family', difficulty: 'Beginner', correctIndex: 1,
+        question: { en: 'What was the name of Prophet Muhammad’s (ﷺ) father?' },
+        options: { en: ['Abu Talib', 'Abdullah ibn Abdul-Muttalib', 'Abdul-Muttalib', 'Hamzah'] },
+        explanation: { en: 'Prophet Muhammad’s (ﷺ) father was Abdullah ibn Abdul-Muttalib, who passed away before the Prophet (ﷺ) was born.' },
+        source: { en: 'Sahih Muslim 203; Sahih al-Bukhari 3860' },
+      },
+      {
+        id: 'fm2', category: 'family', difficulty: 'Beginner', correctIndex: 2,
+        question: { en: 'What was the name of Prophet Muhammad’s (ﷺ) mother?' },
+        options: { en: ['Halimah as-Sa‘diyah', 'Fatimah bint Asad', 'Aminah bint Wahb', 'Khadijah bint Khuwaylid'] },
+        explanation: { en: 'His noble mother was Aminah bint Wahb. She passed away at al-Abwa when the Prophet (ﷺ) was about six years old.' },
+        source: { en: 'Sahih Muslim 976' },
+      },
+      {
+        id: 'fm3', category: 'family', difficulty: 'Beginner', correctIndex: 0,
+        question: { en: 'What was the name of Prophet Muhammad’s (ﷺ) paternal grandfather who cared for him after his mother passed away?' },
+        options: { en: ['Abdul-Muttalib (Shaybah)', 'Abu Talib', 'Al-Abbas', 'Hashim'] },
+        explanation: { en: 'His grandfather was Abdul-Muttalib, the respected leader of Quraysh. He took care of the Prophet (ﷺ) until he passed away when the Prophet (ﷺ) was eight years old.' },
+        source: { en: 'Sahih al-Bukhari 3860; Sahih Muslim 1775' },
+      },
+      {
+        id: 'fm4', category: 'family', difficulty: 'Beginner', correctIndex: 3,
+        question: { en: 'How many daughters did Prophet Muhammad (ﷺ) have?' },
+        options: { en: ['Two', 'Three', 'Five', 'Four'] },
+        explanation: { en: 'The Prophet (ﷺ) had four noble daughters, all from Khadijah (RA): Zaynab, Ruqayyah, Umm Kulthum, and Fatimah (may Allah be pleased with them all).' },
+        source: { en: 'Sahih al-Bukhari 2997; 3624; 3720' },
+      },
+      {
+        id: 'fm5', category: 'family', difficulty: 'Intermediate', correctIndex: 1,
+        question: { en: 'Which of the following is the correct list of the four daughters of Prophet Muhammad (ﷺ)?' },
+        options: { en: ['Aisha, Hafsah, Zaynab, Fatimah', 'Zaynab, Ruqayyah, Umm Kulthum, Fatimah', 'Maryam, Fatimah, Ruqayyah, Asiyah', 'Khadijah, Zaynab, Umm Kulthum, Safiyyah'] },
+        explanation: { en: 'All four daughters of the Prophet (ﷺ) were Zaynab (the eldest), Ruqayyah, Umm Kulthum, and Fatimah (the youngest), may Allah be pleased with them.' },
+        source: { en: 'Sahih al-Bukhari 1253; 3110; 3720' },
+      },
+      {
+        id: 'fm6', category: 'family', difficulty: 'Beginner', correctIndex: 0,
+        question: { en: 'Which daughter of the Prophet (ﷺ) was the mother of Al-Hasan and Al-Husayn (RA)?' },
+        options: { en: ['Fatimah (RA)', 'Zaynab (RA)', 'Ruqayyah (RA)', 'Umm Kulthum (RA)'] },
+        explanation: { en: 'Fatimah az-Zahra (RA) was married to Ali ibn Abi Talib (RA), and their sons Al-Hasan and Al-Husayn (RA) were beloved grandsons of the Prophet (ﷺ).' },
+        source: { en: 'Sahih al-Bukhari 3746; 3747' },
+      },
+      {
+        id: 'fm7', category: 'family', difficulty: 'Intermediate', correctIndex: 2,
+        question: { en: 'How many sons did Prophet Muhammad (ﷺ) have (all of whom passed away in childhood)?' },
+        options: { en: ['One', 'Two', 'Three', 'Four'] },
+        explanation: { en: 'The Prophet (ﷺ) had three sons: Al-Qasim and Abdullah (from Khadijah RA), and Ibrahim (from Mariyah al-Qibtiyah RA). All three passed away young.' },
+        source: { en: 'Sahih al-Bukhari 1303; 3539; 6194' },
+      },
+      {
+        id: 'fm8', category: 'family', difficulty: 'Intermediate', correctIndex: 1,
+        question: { en: 'Which uncle protected and raised Prophet Muhammad (ﷺ) for over 40 years after his grandfather passed away?' },
+        options: { en: ['Hamzah (RA)', 'Abu Talib', 'Al-Abbas (RA)', 'Abu Lahab'] },
+        explanation: { en: 'Abu Talib raised the Prophet (ﷺ) from the age of eight and sheltered him throughout the early years of prophethood in Makkah.' },
+        source: { en: 'Sahih al-Bukhari 1360; 3883' },
+      },
+      {
+        id: 'fm9', category: 'family', difficulty: 'Intermediate', correctIndex: 0,
+        question: { en: 'Who was the Prophet’s (ﷺ) foster mother (wet nurse) who cared for him in the desert of Banu Sa‘d?' },
+        options: { en: ['Halimah as-Sa‘diyah', 'Umm Ayman', 'Thuwaybah', 'Safiyyah'] },
+        explanation: { en: 'While Thuwaybah nursed him briefly first, Halimah as-Sa‘diyah was the foster mother who raised him in the countryside of Banu Sa‘d, bringing immense blessings to her household.' },
+        source: { en: 'Sahih Muslim 162 (event of opening the chest); Classical Seerah' },
+      },
+      {
+        id: 'fm10', category: 'family', difficulty: 'Beginner', correctIndex: 3,
+        question: { en: 'At what age and in which year did Prophet Muhammad (ﷺ) migrate (Hijrah) from Makkah to Madinah?' },
+        options: { en: ['Age 40 (610 CE)', 'Age 45 (615 CE)', 'Age 50 (620 CE)', 'Age 53 (622 CE)'] },
+        explanation: { en: 'The Prophet (ﷺ) migrated from Makkah to Madinah at the age of 53 (in 622 CE, 1 AH) after spending 13 years calling people to Islam in Makkah.' },
+        source: { en: 'Sahih al-Bukhari 3902; 3906' },
+      },
     ];
 
 
@@ -1584,6 +1860,206 @@
         q: 'کس خلیفۂ راشد نے اسلامی علاقوں میں بھیجے گئے قرآن کے تحریری نسخوں کو یکساں (معیاری) بنایا؟',
         opts: ['حضرت ابوبکر صدیقؓ', 'حضرت عمر فاروقؓ', 'حضرت عثمان غنیؓ', 'حضرت علیؓ'],
         exp: 'حضرت عثمان غنیؓ نے اپنے دورِ خلافت میں حضرت زید بن ثابتؓ اور دیگر صحابہ کی کمیٹی کے ذریعے قریشی لہجے میں معیاری مصاحف تیار کروائے۔'
+      },
+      sr5: {
+        q: 'کس نبی علیہ السلام کو اللہ کے حکم سے وہ عصا عطا ہوا جو اژدھا (سانپ) بن جاتا تھا؟',
+        opts: ['حضرت موسیٰؑ', 'حضرت عیسیٰؑ', 'حضرت یوسفؑ', 'حضرت نوحؑ'],
+        exp: 'اللہ تعالیٰ نے حضرت موسیٰؑ کو فرعون اور اس کے دربار کے سامنے کھلی نشانی کے طور پر عصا کے اژدھا بننے کا معجزہ عطا فرمایا۔'
+      },
+      sr6: {
+        q: 'نبی اکرم ﷺ کی اس اونٹنی کا نام کیا تھا جو مدینہ میں مسجد نبوی کی جگہ پر بیٹھی تھی؟',
+        opts: ['براق', 'دلدل', 'القصواء', 'یعفور'],
+        exp: 'ہجرت کے وقت مدینہ پہنچ کر نبی ﷺ نے اپنی اونٹنی القصواء کو آزاد چھوڑ دیا اور فرمایا کہ وہ اللہ کے حکم سے چل رہی ہے۔ جہاں وہ بیٹھی وہیں مسجد نبوی تعمیر کی گئی۔'
+      },
+      sr7: {
+        q: 'کس نبی علیہ السلام کو "خلیل اللہ" (اللہ کا گہرا دوست) کہا جاتا ہے؟',
+        opts: ['حضرت داؤدؑ', 'حضرت ابراہیمؑ', 'حضرت آدمؑ', 'حضرت سلیمانؑ'],
+        exp: 'اللہ تعالیٰ نے حضرت ابراہیمؑ کی خالص توحید، قربانی اور فرمانبرداری کی وجہ سے انہیں خلیل اللہ کا لقب عطا فرمایا۔'
+      },
+      sr8: {
+        q: 'عظیم طوفان سے پہلے حضرت نوحؑ نے کتنے سال اپنی قوم کو تبلیغ کی؟',
+        opts: ['120 سال', '300 سال', '500 سال', '950 سال'],
+        exp: 'قرآن کریم کے مطابق حضرت نوحؑ اپنی قوم میں پچاس سال کم ایک ہزار سال (950 سال) تک دعوت دیتے رہے۔'
+      },
+      sr9: {
+        q: 'کس نبی علیہ السلام کو ایک بڑی مچھلی نے نگل لیا تھا اور انہوں نے اس کے پیٹ سے اللہ کی تسبیح کی؟',
+        opts: ['حضرت یونسؑ', 'حضرت ایوبؑ', 'حضرت الیاسؑ', 'حضرت زکریاؑ'],
+        exp: 'حضرت یونسؑ کو بڑی مچھلی نے نگل لیا تو انہوں نے یہ دعا کی: "لا إِلَهَ إِلا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ"۔'
+      },
+      sr10: {
+        q: 'صلحِ حدیبیہ کس ہجری سال میں واقع ہوئی؟',
+        opts: ['2 ہجری', '4 ہجری', '6 ہجری', '8 ہجری'],
+        exp: 'صلح حدیبیہ ذوالقعدہ 6 ہجری (628ء) میں ہوئی، جسے قرآن میں "فتحِ مبین" قرار دیا گیا۔'
+      },
+      hd5: {
+        q: 'کون سے صحابی سب سے زیادہ احادیث (5,300 سے زائد) روایت کرنے والے ہیں؟',
+        opts: ['حضرت انس بن مالکؓ', 'حضرت ابوہریرہؓ', 'حضرت عبداللہ بن عباسؓ', 'حضرت عائشہؓ'],
+        exp: 'حضرت ابوہریرہؓ نے اپنی زندگی نبی ﷺ کی صحبت اور احادیث یاد کرنے کے لیے وقف کر دی، اس لیے ان کی روایات سب سے زیادہ ہیں۔'
+      },
+      hd6: {
+        q: 'مشہور حدیث "تم میں سے سب سے بہتر وہ ہے جو قرآن سیکھے اور..." کا اختتام کیسے ہوتا ہے؟',
+        opts: ['"...اسے سکھائے۔"', '"...اسے پورا حفظ کرے۔"', '"...اسے بلند آواز سے پڑھے۔"', '"...اسے لکھ لے۔"'],
+        exp: 'حضرت عثمانؓ سے مروی اس حدیث میں نبی ﷺ نے قرآن سیکھنے اور دوسروں کو سکھانے دونوں کو بہترین عمل قرار دیا۔'
+      },
+      hd7: {
+        q: '2 ہجری میں رمضان کے مہینے میں لڑی گئی کون سی جنگ مسلمانوں کی پہلی بڑی فتح تھی؟',
+        opts: ['غزوہ احد', 'غزوہ خندق (احزاب)', 'غزوہ بدر', 'غزوہ خیبر'],
+        exp: 'غزوہ بدر 17 رمضان 2 ہجری کو ہوا۔ تعداد میں کم ہونے کے باوجود اللہ کی مدد سے مسلمانوں کو واضح فتح ملی۔'
+      },
+      hd8: {
+        q: 'اس حدیث کو مکمل کریں: "تم میں سے کوئی اس وقت تک مومن نہیں ہو سکتا جب تک اپنے بھائی کے لیے وہی پسند نہ کرے..."',
+        opts: ['"...جس سے وہ خود ڈرتا ہے۔"', '"...مال و دولت اور مقام۔"', '"...بحث میں فتح۔"', '"...جو وہ اپنے لیے پسند کرتا ہے۔"'],
+        exp: 'حضرت انس بن مالکؓ سے مروی یہ حدیث ہمدردی، اخلاص اور دوسروں کے لیے بھلائی چاہنے کی تعلیم دیتی ہے۔'
+      },
+      hd9: {
+        q: 'غزوہ احزاب (خندق) سے پہلے مدینہ کے گرد خندق کھودنے کا مشورہ کس صحابی نے دیا تھا؟',
+        opts: ['حضرت خالد بن ولیدؓ', 'حضرت سلمان فارسیؓ', 'حضرت سعد بن معاذؓ', 'حضرت بلالؓ'],
+        exp: 'حضرت سلمان فارسیؓ نے فارسی دفاعی طریقہ اختیار کرتے ہوئے خندق کھودنے کا مشورہ دیا، جس سے دشمن کی فوج رک گئی۔'
+      },
+      hd10: {
+        q: 'صحیح بخاری کے ساتھ کون سی حدیث کی کتاب قرآن کے بعد سب سے زیادہ مستند کتابوں میں شمار ہوتی ہے؟',
+        opts: ['صحیح مسلم', 'سنن ابوداؤد', 'جامع ترمذی', 'سنن نسائی'],
+        exp: 'امام مسلمؒ کی مرتب کردہ صحیح مسلم اور صحیح بخاری دونوں کو مجموعی طور پر "صحیحین" کہا جاتا ہے۔'
+      },
+      aq5: {
+        q: 'اسلام میں ایمان کا سب سے بلند درجہ کون سا ہے، جس میں اللہ کی عبادت ایسے کی جاتی ہے گویا آپ اسے دیکھ رہے ہوں؟',
+        opts: ['احسان', 'اسلام', 'ایمان', 'تقویٰ'],
+        exp: 'حدیثِ جبریل میں نبی ﷺ نے احسان کی تعریف یوں فرمائی کہ تم اللہ کی عبادت اس طرح کرو گویا تم اسے دیکھ رہے ہو، اور اگر تم نہیں دیکھ سکتے تو وہ تمہیں دیکھ رہا ہے۔'
+      },
+      aq6: {
+        q: 'حضرت موسیٰ علیہ السلام پر کون سی آسمانی کتاب نازل ہوئی؟',
+        opts: ['زبور', 'انجیل', 'تورات', 'صحائفِ ابراہیم'],
+        exp: 'اللہ تعالیٰ نے بنی اسرائیل کے لیے ہدایت اور روشنی بنا کر حضرت موسیٰؑ پر تورات نازل فرمائی۔'
+      },
+      aq7: {
+        q: 'قیامت کے دن صور پھونکنے کی ذمہ داری کس فرشتے کے سپرد ہے؟',
+        opts: ['حضرت میکائیلؑ', 'حضرت اسرافیلؑ', 'حضرت جبریلؑ', 'حضرت مالکؑ'],
+        exp: 'حضرت اسرافیلؑ اللہ کے حکم سے صور پھونکیں گے جو اس دنیا کے خاتمے اور دوبارہ جی اٹھنے کی علامت ہے۔'
+      },
+      aq8: {
+        q: 'انسان کے اچھے اور برے اعمال لکھنے والے دو معزز فرشتوں کو قرآن میں کیا کہا گیا ہے؟',
+        opts: ['منکر نکیر', 'ہاروت و ماروت', 'مالک و رضوان', 'کراماً کاتبین'],
+        exp: 'قرآن کریم میں اعمال لکھنے والے فرشتوں کو "کراماً کاتبین" (معزز لکھنے والے) کہا گیا ہے جو ہمارے تمام اعمال جانتے اور لکھتے ہیں۔'
+      },
+      aq9: {
+        q: 'تقدیر (قدر) پر ایمان کا کیا مطلب ہے؟',
+        opts: ['اللہ کا مکمل علم، لوحِ محفوظ پر لکھنا، مشیت اور ہر چیز کی تخلیق', 'انسان اپنے اعمال کا ذمہ دار نہیں', 'صرف اچھی باتیں اللہ کے علم میں ہیں', 'دعا سے کچھ نہیں بدل سکتا'],
+        exp: 'تقدیر پر ایمان کا مطلب یہ ہے کہ اللہ سب جانتا ہے، سب لکھ چکا ہے، جو وہ چاہتا ہے وہی ہوتا ہے، جبکہ انسان کو اختیار اور ذمہ داری دی گئی ہے۔'
+      },
+      aq10: {
+        q: 'صحیح بخاری کی حدیث کے مطابق اللہ تعالیٰ کے کتنے اسمائے حسنیٰ ہیں جنہیں سیکھنے اور ان پر عمل کرنے سے جنت کی بشارت دی گئی ہے؟',
+        opts: ['40', '77', '99', '114'],
+        exp: 'نبی ﷺ نے فرمایا کہ اللہ کے ننانوے (99) نام ہیں؛ جو انہیں یاد کرے، سمجھے اور ان کے مطابق عمل کرے وہ جنت میں داخل ہوگا۔'
+      },
+      qr5: {
+        q: 'قرآن مجید میں کل کتنی سورتیں ہیں؟',
+        opts: ['99', '110', '114', '120'],
+        exp: 'قرآن مجید میں 114 سورتیں ہیں جو 30 پاروں میں تقسیم ہیں؛ یہ سورہ الفاتحہ سے شروع ہو کر سورہ الناس پر ختم ہوتا ہے۔'
+      },
+      qr6: {
+        q: 'قرآن کی سب سے چھوٹی سورہ کون سی ہے جس میں صرف تین آیات ہیں؟',
+        opts: ['سورہ الکوثر', 'سورہ الاخلاص', 'سورہ النصر', 'سورہ العصر'],
+        exp: 'الفاظ کے اعتبار سے سورہ الکوثر قرآن کی سب سے مختصر سورہ ہے اور اس کی 3 آیات ہیں۔'
+      },
+      qr7: {
+        q: 'حدیث کے مطابق کون سی سورہ ثواب کے لحاظ سے ایک تہائی قرآن کے برابر ہے؟',
+        opts: ['سورہ الفاتحہ', 'سورہ الاخلاص', 'سورہ یٰس', 'سورہ الملک'],
+        exp: 'نبی اکرم ﷺ نے فرمایا کہ سورہ الاخلاص ایک تہائی قرآن کے برابر ہے کیونکہ اس میں خالص توحید کا بیان ہے۔'
+      },
+      qr8: {
+        q: 'ہر جمعہ کو کس سورہ کی تلاوت کی خاص فضیلت احادیث میں آئی ہے؟',
+        opts: ['سورہ الرحمٰن', 'سورہ الواقعہ', 'سورہ الملک', 'سورہ الکہف'],
+        exp: 'صحیح روایات کے مطابق جمعہ کے دن سورہ الکہف پڑھنے والے کے لیے ایک جمعہ سے دوسرے جمعہ تک نور روشن ہو جاتا ہے۔'
+      },
+      qr9: {
+        q: 'کس سورہ میں "بسم اللہ الرحمٰن الرحیم" دو بار آیا ہے—ایک بار آغاز میں اور ایک بار آیت کے اندر؟',
+        opts: ['سورہ النمل', 'سورہ التوبہ', 'سورہ ہود', 'سورہ البقرہ'],
+        exp: 'سورہ النمل کے آغاز میں بسم اللہ ہے اور آیت 30 میں حضرت سلیمانؑ کے خط کے اندر بھی بسم اللہ موجود ہے۔'
+      },
+      qr10: {
+        q: 'قرآن مجید تقریباً کتنے سال کے عرصے میں بتدریج نازل ہوا؟',
+        opts: ['10 سال', '15 سال', '23 سال', '30 سال'],
+        exp: 'قرآن مجید تقریباً 23 سال کے عرصے میں نازل ہوا—13 سال مکہ میں اور 10 سال مدینہ میں۔'
+      },
+      fq5: {
+        q: 'جب پانی دستیاب نہ ہو یا نقصان دہ ہو تو پاک مٹی سے کی جانے والی طہارت کو کیا کہتے ہیں؟',
+        opts: ['غسل', 'تیمم', 'مسح', 'استنجا'],
+        exp: 'اللہ تعالیٰ نے آسانی اور رحمت کے طور پر پانی نہ ملنے کی صورت میں وضو یا غسل کے بدلے تیمم کا حکم دیا ہے۔'
+      },
+      fq6: {
+        q: 'رمضان کے اختتام پر نمازِ عید سے پہلے ادا کیا جانے والا فرض صدقہ کیا کہلاتا ہے؟',
+        opts: ['صدقۂ فطر (فطرانہ)', 'کفارہ', 'عشر', 'صدقہ جاریہ'],
+        exp: 'صدقۂ فطر روزے کی کوتاہیوں کا کفارہ بنتا ہے اور غریبوں کو عید کی خوشیوں میں شریک کرنے کا ذریعہ ہے۔'
+      },
+      fq7: {
+        q: 'رمضان المبارک میں عشاء کے بعد ادا کی جانے والی خاص نفل نماز کا نام کیا ہے؟',
+        opts: ['چاشت (ضحیٰ)', 'استخارہ', 'تراویح', 'کسوف'],
+        exp: 'تراویح رمضان میں عشاء کے بعد پڑھی جاتی ہے۔ حدیث کے مطابق جو ایمان اور ثواب کی نیت سے رمضان میں قیام کرے اس کے پچھلے گناہ معاف ہو جاتے ہیں۔'
+      },
+      fq8: {
+        q: 'حج کے دوران وقوفِ عرفہ ذوالحجہ کی کس تاریخ کو ہوتا ہے؟',
+        opts: ['7 ذوالحجہ', '8 ذوالحجہ', '10 ذوالحجہ', '9 ذوالحجہ'],
+        exp: '9 ذوالحجہ کو عرفات کے میدان میں وقوف حج کا سب سے اہم رکن ہے؛ نبی ﷺ نے فرمایا: "الحج عرفة" (حج عرفہ ہے)۔'
+      },
+      fq9: {
+        q: 'کسی اہم فیصلے کے وقت اللہ سے خیر اور رہنمائی طلب کرنے کے لیے کون سی نماز پڑھی جاتی ہے؟',
+        opts: ['صلاۃ الحاجۃ', 'صلاۃ الاستخارہ', 'وتر', 'اوابین'],
+        exp: 'نبی ﷺ نے صحابہ کو اہم معاملات میں دو رکعت نمازِ استخارہ اور اس کی دعا سکھائی تاکہ اللہ سے بہترین رہنمائی طلب کی جائے۔'
+      },
+      fq10: {
+        q: 'اس جاری صدقے کو عربی میں کیا کہتے ہیں جس کا ثواب انسان کے وفات کے بعد بھی ملتا رہتا ہے؟',
+        opts: ['صدقہ جاریہ', 'فرضِ کفایہ', 'نصاب', 'فدیہ'],
+        exp: 'حدیث کے مطابق موت کے بعد انسان کے عمل رک جاتے ہیں سوائے تین چیزوں کے: صدقہ جاریہ، نفع بخش علم، اور نیک اولاد جو اس کے لیے دعا کرے۔'
+      },
+      fm1: {
+        q: 'نبی اکرم ﷺ کے والد ماجد کا نام کیا تھا؟',
+        opts: ['ابو طالب', 'عبداللہ بن عبدالمطلب', 'عبدالمطلب', 'حمزہؓ'],
+        exp: 'نبی اکرم ﷺ کے والد کا نام عبداللہ بن عبدالمطلب تھا، جن کا انتقال آپ ﷺ کی ولادت سے پہلے ہو گیا تھا۔'
+      },
+      fm2: {
+        q: 'نبی اکرم ﷺ کی والدہ محترمہ کا نام کیا تھا؟',
+        opts: ['حلیمہ سعدیہؓ', 'فاطمہ بنتِ اسدؓ', 'آمنہ بنتِ وہب', 'خدیجہ بنتِ خویلدؓ'],
+        exp: 'آپ ﷺ کی والدہ کا نام آمنہ بنتِ وہب تھا۔ ان کا انتقال ابواء کے مقام پر اس وقت ہوا جب آپ ﷺ تقریباً چھ سال کے تھے۔'
+      },
+      fm3: {
+        q: 'نبی اکرم ﷺ کے دادا کا نام کیا تھا جنہوں نے والدہ کے انتقال کے بعد آپ کی پرورش کی؟',
+        opts: ['عبدالمطلب (شیبہ)', 'ابو طالب', 'عباسؓ', 'ہاشم'],
+        exp: 'آپ ﷺ کے دادا عبدالمطلب قریش کے معزز سردار تھے۔ انہوں نے آٹھ سال کی عمر تک آپ ﷺ کی کفالت کی۔'
+      },
+      fm4: {
+        q: 'نبی اکرم ﷺ کی کتنی صاحبزادیاں (بیٹیاں) تھیں؟',
+        opts: ['دو', 'تین', 'پانچ', 'چار'],
+        exp: 'نبی اکرم ﷺ کی چار بیٹیاں تھیں (سب حضرت خدیجہؓ سے): زینبؓ، رقیہؓ، ام کلثومؓ اور فاطمہؓ۔'
+      },
+      fm5: {
+        q: 'درج ذیل میں سے نبی اکرم ﷺ کی چاروں بیٹیوں کے ناموں کی درست فہرست کون سی ہے؟',
+        opts: ['عائشہؓ، حفصہؓ، زینبؓ، فاطمہؓ', 'زینبؓ، رقیہؓ، ام کلثومؓ، فاطمہؓ', 'مریم، فاطمہؓ، رقیہؓ، آسیہ', 'خدیجہؓ، زینبؓ، ام کلثومؓ، صفیہؓ'],
+        exp: 'آپ ﷺ کی چاروں بیٹیاں حضرت زینبؓ (سب سے بڑی)، رقیہؓ، ام کلثومؓ اور فاطمہؓ (سب سے چھوٹی) تھیں۔'
+      },
+      fm6: {
+        q: 'نبی اکرم ﷺ کی کون سی صاحبزادی حضرت حسنؓ اور حضرت حسینؓ کی والدہ تھیں؟',
+        opts: ['حضرت فاطمہؓ', 'حضرت زینبؓ', 'حضرت رقیہؓ', 'حضرت ام کلثومؓ'],
+        exp: 'حضرت فاطمہ الزہراؓ کا نکاح حضرت علیؓ سے ہوا اور ان کے دو فرزند حضرت حسنؓ اور حضرت حسینؓ نبی ﷺ کے پیارے نواسے تھے۔'
+      },
+      fm7: {
+        q: 'نبی اکرم ﷺ کے کتنے صاحبزادے (بیٹے) تھے جو سب بچپن میں وفات پا گئے؟',
+        opts: ['ایک', 'دو', 'تین', 'چار'],
+        exp: 'نبی اکرم ﷺ کے تین بیٹے تھے: قاسم اور عبداللہ (حضرت خدیجہؓ سے) اور ابراہیم (حضرت ماریہ قبطیہؓ سے)۔'
+      },
+      fm8: {
+        q: 'دادا کے انتقال کے بعد کس چچا نے 40 سال سے زائد عرصہ نبی اکرم ﷺ کی کفالت اور حفاظت کی؟',
+        opts: ['حضرت حمزہؓ', 'ابو طالب', 'حضرت عباسؓ', 'ابو لہب'],
+        exp: 'آپ ﷺ کے چچا ابو طالب نے آٹھ سال کی عمر سے آپ کی پرورش کی اور مکہ میں نبوت کے ابتدائی مشکل دور میں آپ کی حفاظت کی۔'
+      },
+      fm9: {
+        q: 'نبی اکرم ﷺ کی اس رضاعی والدہ کا نام کیا تھا جنہوں نے بنو سعد میں آپ کی پرورش کی؟',
+        opts: ['حضرت حلیمہ سعدیہؓ', 'حضرت ام ایمنؓ', 'ثویبہ', 'حضرت صفیہؓ'],
+        exp: 'ثویبہ کے بعد حضرت حلیمہ سعدیہؓ نے آپ ﷺ کو دودھ پلایا اور بنو سعد میں پرورش کی، جس سے ان کے گھر میں بڑی برکتیں نازل ہوئیں۔'
+      },
+      fm10: {
+        q: 'نبی اکرم ﷺ نے کس عمر اور کس سال میں مکہ سے مدینہ ہجرت فرمائی؟',
+        opts: ['40 سال (610ء)', '45 سال (615ء)', '50 سال (620ء)', '53 سال (622ء)'],
+        exp: 'مکہ میں 13 سال تبلیغ کے بعد نبی اکرم ﷺ نے 53 سال کی عمر میں (622ء / 1 ہجری) مکہ سے مدینہ ہجرت فرمائی۔'
       }
     };
 
@@ -1636,7 +2112,6 @@ function applyTranslations() {
       const t = UI_TEXT[state.lang];
       document.getElementById('brandTitle').textContent = t.brandTitle;
       document.getElementById('brandSubtitle').textContent = t.brandSubtitle;
-      document.getElementById('navDailyReciteLabel').textContent = t.navDailyRecite;
       document.getElementById('dailyBannerBadge').textContent = t.dailyBannerBadge;
       document.getElementById('dailyBannerTitle').textContent = t.dailyBannerTitle;
       document.getElementById('dailyBannerDesc').textContent = t.dailyBannerDesc;
